@@ -20,14 +20,9 @@ export function Navbar() {
           <div className="relative flex flex-wrap items-center justify-between gap-6 py-3 md:gap-0 md:py-4 lg:py-8">
             <div className="relative z-40 flex w-full items-center justify-between lg:w-max lg:flex-shrink-0">
               <Link href="/" className="relative z-50">
-                <img
-                  src="https://www.rabiaahmed.me/apple-icon.png"
-                  alt="Rabia Ahmed logo"
-                  loading="lazy"
-                  className="h-14 w-14 object-cover"
-                  width={56}
-                  height={56}
-                />
+                <span className="text-2xl font-bold" style={{ color: "var(--accent)" }}>
+                  Prithwiraj Mukherjee
+                </span>
               </Link>
 
               <div className="relative z-40 flex items-center gap-2 lg:hidden">
