@@ -185,11 +185,11 @@ export function HomePage() {
                 Hi, I'm&nbsp;Prithwiraj
                 <span className="group inline-block">
                   <img
-                    src="https://www.rabiaahmed.me/images/people/rabia.webp"
+                    src="/manus-storage/Screenshot2026-04-22at16.44.55_50d32bbb.png"
                     loading="lazy"
                     width={70}
                     height={70}
-                    alt="Rabia Ahmed portrait"
+                    alt="Prithwiraj portrait"
                     className="size-12 ml-2 rounded-xl md:size-16 hover:scale-150 duration-300 hover:rotate-6 rotate-2 ease-in-out"
                   />
                 </span>
