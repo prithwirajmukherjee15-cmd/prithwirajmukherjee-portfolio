@@ -18,7 +18,7 @@ export function Navbar() {
       <nav className="absolute w-full lg:bg-transparent dark:lg:bg-transparent">
         <div className="max-w-7xl mx-auto px-6 md:px-12 xl:px-6">
           <div className="relative flex flex-wrap items-center justify-between gap-6 py-3 md:gap-0 md:py-4 lg:py-8">
-            <div className="relative z-40 flex w-full items-center justify-between lg:w-max lg:flex-shrink-0">
+            <div className="relative z-40 flex w-full items-center justify-between">
               <Link href="/" className="relative z-50">
                 <svg
                   width="48"
@@ -48,7 +48,7 @@ export function Navbar() {
                 </svg>
               </Link>
 
-              <div className="relative z-40 flex items-center gap-2 lg:hidden">
+              <div className="relative z-40 flex items-center gap-2 lg:hidden ml-auto">
                 <ThemeToggle />
                 <button
                   onClick={() => setMobileOpen(!mobileOpen)}
@@ -110,30 +110,28 @@ export function Navbar() {
                         ))}
                       </ul>
                     </div>
-                    <div className="mt-4 w-full border-t border-gray-200 pt-4 dark:border-gray-700">
+                    <div className="mt-4 w-full border-t border-gray-200 pt-4 dark:border-gray-700 space-y-3">
                       <Link
                         href="/contact"
-                        className="block w-full rounded-lg bg-[#ffdd6d] px-4 py-2 text-center text-black hover:bg-[#ebcb63]"
+                        className="block w-full rounded-lg bg-[#ffdd6d] px-4 py-2 text-center text-black hover:bg-[#ebcb63] font-medium"
                         onClick={() => setMobileOpen(false)}
                       >
-                        Book an intro call
+                        Schedule eCoffee ☕
                       </Link>
                     </div>
                   </div>
                 </>
               )}
 
-              <div className="relative z-50 hidden lg:flex lg:flex-shrink-0 lg:justify-end">
-                <div className="mr-4">
-                  <ThemeToggle />
-                </div>
-                <Link
-                  href="/contact"
-                  className="rounded-lg bg-[#ffdd6d] px-4 py-2 text-black hover:bg-[#ebcb63] font-medium text-sm"
-                >
-                  Schedule eCoffee ☕
-                </Link>
-              </div>
+            </div>
+            <div className="relative z-50 hidden lg:flex lg:flex-shrink-0 lg:justify-end lg:gap-4 lg:items-center">
+              <ThemeToggle />
+              <Link
+                href="/contact"
+                className="rounded-lg bg-[#ffdd6d] px-4 py-2 text-black hover:bg-[#ebcb63] font-medium text-sm"
+              >
+                Schedule eCoffee ☕
+              </Link>
             </div>
           </div>
         </div>
