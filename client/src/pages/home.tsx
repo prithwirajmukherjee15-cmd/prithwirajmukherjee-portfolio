@@ -182,7 +182,7 @@ export function HomePage() {
           <div className="relative pt-32 sm:pt-44 flex flex-col items-center text-center">
             <h1 className="leading-tight">
               <span className="inline-flex items-center pb-4 gap-2 text-4xl sm:text-5xl md:text-4xl lg:text-6xl" style={{ color: "var(--text)" }}>
-                Hi, I'm&nbsp;Rabia
+                Hi, I'm&nbsp;Prithwiraj
                 <span className="group inline-block">
                   <img
                     src="https://www.rabiaahmed.me/images/people/rabia.webp"
