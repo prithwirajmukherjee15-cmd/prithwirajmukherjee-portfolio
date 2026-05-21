@@ -1,0 +1,37 @@
+{
+  "build_command": "pnpm run build",
+  "capabilities": [],
+  "dev_command": "pnpm run dev",
+  "env_vars": {},
+  "experiments": [
+    "no_db_push"
+  ],
+  "git_remote": {
+    "repo_url": "s3://vida-prod-gitrepo/webdev-git/310519663484082319/LfwEPSPqXwAkfaReC7wNQm",
+    "access_key_id": "ASIAZV3A2ECZGPKQVJUB",
+    "secret_access_key": "391H+t6GlaxXtWWLlSTqmpiN+VZGpiULqsmU4VCq",
+    "session_token": "IQoJb3JpZ2luX2VjED4aCXVzLWVhc3QtMSJHMEUCIQDf9AFe/suxnGppszhIzwXoccLmvZcLoxpfUBQXfM3nxAIgej9WcOD8TunFUhd0w11EoXFOQMp973okIIBEfmO+w4cq9gMIBxAEGgw2NjUzODYwOTg4NjYiDD4vbL3Vhp226l8lcirTAyQATuKQMwmFRa4o3mCfhY5molvE9LOHb57e5Kb7YhxY87JUyIzWridfHOMNK6U8BI6Wjq46PKFvnQnRKweojRVCJNw926z/lPSqMRy51ljBEM7j2qmECA1T1kbVlFHp3OgPGeX2boCkEANlLMJSxNA84nYDaF02Q+F41fKv9yayDre4Nl/HpxaqTeYK9SOo07aQKjsOc1+V93fcxpeYYfrVcUAVW+Jny90hOcV4pmMMPqln8twUux+p4HJAmu/+BKLxKxiAm/ByoEqFarHfUDxjwmMVBTnHAhed0SMCaGA89cH1VA1ezvMNxcRZusw489nUGBtngimztDXAqZN+irFSJHAHBOO0FgFkIJqEBVtL9zxfJPjeHP4b6HKi8L+CzQkkdbLzvEngkT9LMBO0CLnk2ka+u9U/B/EYr1YdMQwXJUWcXosO8VT/nAaoCRT0+14ZC7k0KlM2O+P7kqLEc3pqO0CZtaWMaAGGxwwfqqyKHDmtO5jcdrGilWUMwOdMZdMq5lN0sr2D7nHr0d7odlul3P80iBE8b5eJbFxAI4cWUofn3Scoje5yBWyVvFr8pZtGXPMkxrmWR1pj+6rHU1dMjVM/rQFvXh3kQ6OComZuCJR5MPiPvNAGOp0BZ6Cn3moKJkxq1v4QF6m4aQII1jm6LVNzanX8w/l/ZJQ95A4Gnduo7XTggju3QW0ZT0gIzVx/fGkGlWyBXdv2+9MaNJZC9ximmoEeTryB6IRuEpyA1pTddzeTTS9BBY93SqSa/PMQ+pfcITnXxwJ7qM7xIl5Sp+myRiGD6jBiZV3VUb1gkovkLSgTFIaO8sX9RCe4liDHu114/GnMNg==",
+    "expiration": "2026-05-22T01:26:16.000Z"
+  },
+  "name": "rabia-portfolio",
+  "path": "/home/ubuntu/rabia-portfolio",
+  "port": 3000,
+  "secrets": {
+    "BUILT_IN_FORGE_API_KEY": "XKF8ZLYobNfoZhtDm92Zvf",
+    "BUILT_IN_FORGE_API_URL": "https://forge.manus.ai",
+    "JWT_SECRET": "ZqTSD2staLexrAVEQWhfNh",
+    "OAUTH_SERVER_URL": "https://api.manus.im",
+    "OWNER_NAME": "PRITHWIRAJ MUKHERJEE",
+    "OWNER_OPEN_ID": "MadEUERC5snKANLyPeBg73",
+    "VITE_ANALYTICS_ENDPOINT": "https://manus-analytics.com",
+    "VITE_ANALYTICS_WEBSITE_ID": "dfe6a586-8a51-4de2-89c2-9c55c7cad26b",
+    "VITE_APP_ID": "LfwEPSPqXwAkfaReC7wNQm",
+    "VITE_APP_LOGO": "https://files.manuscdn.com/user_upload_by_module/web_dev_logo/310519663484082319/gbwuoUYifngEeSdz.png",
+    "VITE_APP_TITLE": "Rabia Ahmed Portfolio",
+    "VITE_FRONTEND_FORGE_API_KEY": "nvk3dZUZd8RuW4MCR2ifKg",
+    "VITE_FRONTEND_FORGE_API_URL": "https://forge.manus.ai",
+    "VITE_OAUTH_PORTAL_URL": "https://manus.im"
+  },
+  "template_id": "web-static",
+  "test_command": "pnpm test"
+}

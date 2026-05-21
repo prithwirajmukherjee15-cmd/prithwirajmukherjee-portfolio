@@ -20,32 +20,9 @@ export function Navbar() {
           <div className="relative flex items-center justify-between py-3 md:py-4 lg:py-8">
             {/* Logo on the left */}
             <Link href="/" className="relative z-50 flex-shrink-0">
-              <svg
-                width="48"
-                height="48"
-                viewBox="0 0 48 48"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="hover:scale-110 transition-transform"
-              >
-                {/* Lion Head */}
-                <circle cx="24" cy="24" r="16" fill="var(--accent)" />
-                {/* Mane */}
-                <circle cx="16" cy="16" r="6" fill="var(--accent)" opacity="0.8" />
-                <circle cx="32" cy="16" r="6" fill="var(--accent)" opacity="0.8" />
-                <circle cx="12" cy="24" r="5" fill="var(--accent)" opacity="0.8" />
-                <circle cx="36" cy="24" r="5" fill="var(--accent)" opacity="0.8" />
-                <circle cx="14" cy="32" r="4" fill="var(--accent)" opacity="0.8" />
-                <circle cx="34" cy="32" r="4" fill="var(--accent)" opacity="0.8" />
-                {/* Eyes */}
-                <circle cx="20" cy="22" r="2" fill="#1b1b1b" />
-                <circle cx="28" cy="22" r="2" fill="#1b1b1b" />
-                {/* Nose */}
-                <circle cx="24" cy="26" r="1.5" fill="#1b1b1b" />
-                {/* Mouth */}
-                <path d="M 24 26 Q 22 28 20 27" stroke="#1b1b1b" strokeWidth="1" fill="none" strokeLinecap="round" />
-                <path d="M 24 26 Q 26 28 28 27" stroke="#1b1b1b" strokeWidth="1" fill="none" strokeLinecap="round" />
-              </svg>
+              <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-[var(--accent)] hover:scale-110 transition-transform font-bold text-lg" style={{ color: "#1b1b1b" }}>
+                PM
+              </div>
             </Link>
 
             {/* Center navigation - hidden on mobile */}
