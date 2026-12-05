@@ -4,6 +4,9 @@ A pixel-for-pixel copy of https://designedbybhupesh.in, reverse engineered with
 [REA](https://github.com/morluto/rea) and served by a small Express server that
 re-implements the original site's backend.
 
+**Live:** https://prithwirajmukherjee.netlify.app (labelled as an unofficial
+copy and kept out of search engines until the content is replaced).
+
 > **Before you publish this as your own portfolio:** every name, photo, case
 > study, testimonial, résumé, song and 3D model in `site/` belongs to Bhupesh
 > Parmar and the people credited there. Replace them with your own content.
@@ -19,6 +22,8 @@ re-implements the original site's backend.
 | `scripts/mirror-site.py` | Crawler that re-downloads the site into `site/` |
 | `scripts/sanitize-site.py` | Removes the original owner's Google Analytics, Clarity and Vercel Insights |
 | `scripts/verify-site.mjs` | Playwright sweep: every page at 1440px and 390px, fails on any missing asset or page error |
+| `scripts/inspect-interactions.mjs` | Interaction audit: hovers and clicks every wired-up element on the original and on the copy and reports where they behave differently |
+| `scripts/build-netlify.mjs`, `netlify/functions/` | Netlify build (adds the unofficial-copy label) and the same APIs as Netlify Functions |
 
 The original owner's analytics IDs were stripped, so visits to this copy are not
 reported to them.

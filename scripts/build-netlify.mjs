@@ -11,6 +11,14 @@ const out = "dist-netlify";
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(src, out, { recursive: true });
 
+// The original host answers /about with the page itself; Netlify would 301 it
+// to /about/. A sibling about.html makes Netlify serve /about directly.
+for (const file of fs.readdirSync(out, { recursive: true })) {
+  const rel = String(file);
+  if (path.basename(rel) !== "index.html" || rel === "index.html") continue;
+  fs.copyFileSync(path.join(out, rel), path.join(out, `${path.dirname(rel)}.html`));
+}
+
 // ---- LABEL ---------------------------------------------------------------
 const meta = '<meta name="robots" content="noindex, nofollow">';
 const notice =
