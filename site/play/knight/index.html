@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Knight &amp; the Princess</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pirata+One&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/play/knight/assets/index-C95TCs5s.js"></script>
+    <link rel="stylesheet" crossorigin href="/play/knight/assets/index-D3BclsyK.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="vignette"></div>
+
+    <div id="overlay">
+      <div class="title-block">
+        <div class="ornament">⚜</div>
+        <h1>The Knight <span>&amp;</span> the Princess</h1>
+        <p class="sub">A royal silver knight, a stolen princess, and a wyrm upon the castle.</p>
+        <button id="begin" disabled>Loading…</button>
+        <p class="keys">
+          <b>W A S D</b> move &nbsp;·&nbsp; <b>Mouse</b> look &nbsp;·&nbsp; <b>Shift</b> run &nbsp;·&nbsp; <b>Space</b> jump<br />
+          <b>Click</b> attack (chain three) &nbsp;·&nbsp; <b>Right-click</b> block / parry &nbsp;·&nbsp; <b>C</b> dodge &nbsp;·&nbsp; <b>1 / 2</b> sword / bow<br />
+          <b>Q</b> Crimson Lance &nbsp;·&nbsp; <b>R</b> Chains of Binding &nbsp;·&nbsp; <b>X</b> Judgement<br />
+          <b>H</b> whistle for your horse &nbsp;·&nbsp; <b>E</b> mount / speak &nbsp;·&nbsp; <b>M</b> music
+        </p>
+      </div>
+    </div>
+
+    <div id="hud" class="hidden">
+      <div id="place">The Vale</div>
+      <div id="objective"></div>
+      <div id="music">♪ <span id="musicLabel">M — load your music</span></div>
+      <div id="boss" class="hidden">
+        <div class="bossname">The Crownscale Wyrm</div>
+        <div class="bar"><div id="bossfill"></div></div>
+      </div>
+      <div id="crosshair" class="hidden"></div>
+      <div id="status">
+        <div class="bar hp"><div id="hpfill"></div></div>
+        <div class="bar mp"><div id="mpfill"></div></div>
+        <div id="weapon">⚔ Sword</div>
+        <div id="powers">
+          <span id="pw-lance"><b>Q</b> Crimson Lance</span>
+          <span id="pw-chains"><b>R</b> Chains</span>
+          <span id="pw-judge"><b>X</b> Judgement</span>
+        </div>
+      </div>
+      <div id="prompt" class="hidden"></div>
+      <div id="caption" class="hidden"></div>
+      <div id="hurt"></div>
+      <div id="fallen" class="hidden">You have fallen</div>
+    </div>
+    <div id="bars"><i></i><i></i></div>
+    <div id="card" class="hidden"><small></small><span></span></div>
+    <input id="musicFile" type="file" accept="audio/*" hidden />
+
+  </body>
+</html>

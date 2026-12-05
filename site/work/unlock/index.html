@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-3uoxl33w><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><!-- Native POST forms need their same-origin Origin header for CSRF protection. --><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="TBS client app case study. Password required."><meta name="theme-color" content="#ffffff"><title>TBS Client app · Bhupesh Parmar</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/reading-time.gebsbC3A.css"><link rel="stylesheet" href="/_astro/unlock.D9Am81MZ.css"></head><body data-astro-cid-3uoxl33w><main class="gate" data-accent="gold" data-study="tbs" data-astro-cid-3uoxl33w><a class="gate__back" href="/#work" data-astro-cid-3uoxl33w>← All work</a><header class="gate__head" data-astro-cid-3uoxl33w><h1 class="gate__hook" data-astro-cid-3uoxl33w>Today&#39;s plan, <em data-astro-cid-3uoxl33w>one tap away</em></h1><p class="gate__plain" data-astro-cid-3uoxl33w>Bikki Singh is a fitness coach whose clients got their meal and workout plans on WhatsApp, where things got lost. I designed the app they use instead.</p><p class="gate__note" data-astro-cid-3uoxl33w>This one’s private. Enter the password to open it.</p></header><div class="gate__room" data-astro-cid-3uoxl33w><div class="gate__split" aria-hidden="true" inert data-astro-cid-3uoxl33w><div class="gate__half gate__half--board" data-astro-cid-3uoxl33w><span class="gate__cue" data-astro-cid-3uoxl33w><svg viewBox="0 0 600 400" preserveAspectRatio="none" data-astro-cid-3uoxl33w><path d="M-20 300 C 110 150, 230 330, 340 210 S 520 70, 640 130" data-astro-cid-3uoxl33w></path></svg></span><span class="gate__word" data-astro-cid-3uoxl33w>Interactive</span><span class="gate__desc" data-astro-cid-3uoxl33w>Just scroll, I’ll show you around · 3 min</span></div><div class="gate__half gate__half--read" data-astro-cid-3uoxl33w><span class="gate__cue" data-astro-cid-3uoxl33w></span><span class="gate__word" data-astro-cid-3uoxl33w>Read</span><span class="gate__desc" data-astro-cid-3uoxl33w>Read it all, at your own pace · 9 min</span></div></div><div class="gate__clasp" data-astro-cid-3uoxl33w><form class="lock" method="POST" action="/work/unlock" data-lock data-astro-cid-3uoxl33w><input type="hidden" name="next" value="/work/tbs" data-astro-cid-3uoxl33w><div class="lock__pill" data-astro-cid-3uoxl33w><svg class="lock__icon" viewBox="0 0 20 20" aria-hidden="true" data-astro-cid-3uoxl33w><path class="lock__shackle" d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9" data-astro-cid-3uoxl33w></path><rect class="lock__body" x="4" y="9" width="12" height="9" rx="2.5" data-astro-cid-3uoxl33w></rect><circle class="lock__key" cx="10" cy="13.5" r="1.2" data-astro-cid-3uoxl33w></circle></svg><label class="lock__label" for="password" data-astro-cid-3uoxl33w>Password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256" placeholder="Password" spellcheck="false" aria-describedby="lock-msg" data-astro-cid-3uoxl33w><button type="submit" aria-label="Open the case study" data-astro-cid-3uoxl33w><svg class="lock__go" viewBox="0 0 20 20" aria-hidden="true" data-astro-cid-3uoxl33w><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5" data-astro-cid-3uoxl33w></path></svg><svg class="lock__ok" viewBox="0 0 20 20" aria-hidden="true" data-astro-cid-3uoxl33w><path d="m5 10.5 3.2 3.2L15 7" data-astro-cid-3uoxl33w></path></svg><span class="lock__spin" aria-hidden="true" data-astro-cid-3uoxl33w></span></button></div><p class="lock__msg" id="lock-msg" role="alert" data-astro-cid-3uoxl33w></p></form><p class="lock__ask" data-astro-cid-3uoxl33w>No password? <a href="mailto:designs.bhupesh@gmail.com?subject=TBS%20portfolio%20walkthrough%20access&amp;body=Hi%20Bhupesh%2C%0A%0AI%E2%80%99m%20reviewing%20your%20portfolio%20for%20a%20design%20role%20and%20would%20love%20to%20take%20a%20closer%20look%20at%20the%20TBS%20case%20studies." data-astro-cid-3uoxl33w>Ask me for one</a></p></div></div></main><script>
+      (() => {
+        const form = document.querySelector('[data-lock]');
+        if (!form) return;
+        const nextField = form.querySelector('input[name="next"]');
+        if (location.hash) nextField.value = nextField.value.split('#')[0] + location.hash;
+
+        const field = form.querySelector('#password');
+        const msg = form.querySelector('.lock__msg');
+        const gate = document.querySelector('.gate');
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const wait = (ms) => new Promise((r) => setTimeout(r, still ? 0 : ms));
+        let busy = false;
+
+        field.addEventListener('input', () => {
+          if (!form.classList.contains('is-wrong')) return;
+          form.classList.remove('is-wrong');
+          field.removeAttribute('aria-invalid');
+        });
+
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          if (busy || !field.value) return;
+          busy = true;
+          form.classList.remove('is-wrong');
+          form.classList.add('is-busy');
+          msg.textContent = '';
+          let res, body = {};
+          try {
+            res = await fetch(form.action, {
+              method: 'POST', body: new FormData(form), credentials: 'same-origin',
+              headers: { Accept: 'application/json' },
+            });
+            body = await res.json().catch(() => ({}));
+          } catch {
+            // Offline or blocked: hand over to the plain form post.
+            form.submit();
+            return;
+          }
+          form.classList.remove('is-busy');
+
+          if (res.ok && body.next) {
+            form.classList.add('is-open');
+            field.blur();
+            await wait(520);
+            gate.classList.add('is-open');
+            await wait(640);
+            location.assign(body.next);
+            return;
+          }
+
+          busy = false;
+          msg.textContent = body.error || 'Something went wrong. Please try again.';
+          field.setAttribute('aria-invalid', 'true');
+          // Restart the shake even on a second wrong try in a row.
+          void form.offsetWidth;
+          form.classList.add('is-wrong');
+          field.focus();
+          field.select();
+        });
+      })();
+    </script></body></html>

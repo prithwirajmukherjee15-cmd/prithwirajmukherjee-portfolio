@@ -1,0 +1,1 @@
+import{n as e}from"./velaris.CTVZlGsq.js";var t=document.querySelector(`[data-ft-canvas]`),n=t?.parentElement??null,r=t&&n?e(t,n):null;if(r&&n){let e=!1;new IntersectionObserver(t=>{for(let n of t)e=n.isIntersecting,e?r.start():r.stop()},{rootMargin:`200px`}).observe(n),document.addEventListener(`visibilitychange`,()=>{document.hidden?r.stop():e&&r.start()})}
