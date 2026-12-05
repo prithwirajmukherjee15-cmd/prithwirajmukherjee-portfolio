@@ -115,3 +115,7 @@ client/public/__manus__/version.json
 data/
 # Unlocked case-study pages (served only after the password)
 private/
+
+# Netlify
+.netlify/
+dist-netlify/

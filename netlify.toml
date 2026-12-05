@@ -1,0 +1,20 @@
+[build]
+  command = "node scripts/build-netlify.mjs"
+  publish = "dist-netlify"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  # Unlocked case-study pages, served by netlify/functions/case-study.mts.
+  included_files = ["private/**"]
+
+# Keep this unofficial copy out of search engines (see scripts/build-netlify.mjs).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

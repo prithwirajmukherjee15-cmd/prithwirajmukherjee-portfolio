@@ -1,6 +1,13 @@
 {
-  "include": ["server/**/*"],
-  "exclude": ["node_modules", "dist"],
+  "include": [
+    "server/**/*",
+    "lib/**/*",
+    "netlify/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ],
   "compilerOptions": {
     "noEmit": true,
     "target": "ES2022",
@@ -9,7 +16,11 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "lib": ["ES2023"],
-    "types": ["node"]
+    "lib": [
+      "ES2023"
+    ],
+    "types": [
+      "node"
+    ]
   }
 }
