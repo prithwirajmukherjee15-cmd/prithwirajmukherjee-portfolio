@@ -131,7 +131,9 @@ async function exercise(page, base, route, target) {
   try {
     await loc.scrollIntoViewIfNeeded({ timeout: 2000 });
   } catch {}
-  await page.waitForTimeout(150);
+  // Park the pointer away from the target so the hover starts fresh.
+  await page.mouse.move(1, 1);
+  await page.waitForTimeout(350);
   const before = await page.evaluate(`(${STATE_FN})()`);
   const box = await loc.boundingBox();
   if (!box) return { ...result, hidden: true };
