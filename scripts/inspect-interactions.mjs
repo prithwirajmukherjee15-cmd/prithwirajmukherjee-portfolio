@@ -135,7 +135,7 @@ async function exercise(page, base, route, target) {
   await page.mouse.move(1, 1);
   await page.waitForTimeout(350);
   const before = await page.evaluate(`(${STATE_FN})()`);
-  const box = await loc.boundingBox();
+  const box = await loc.boundingBox({ timeout: 3000 }).catch(() => null);
   if (!box) return { ...result, hidden: true };
   const clip = { x: Math.max(0, box.x - 12), y: Math.max(0, box.y - 12), width: Math.min(box.width + 24, 1440), height: Math.min(box.height + 24, 900) };
   const shotBefore = await page.screenshot({ clip }).catch(() => null);
