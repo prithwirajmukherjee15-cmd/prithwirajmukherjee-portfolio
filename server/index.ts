@@ -11,6 +11,7 @@ import {
   DEFAULT_CHAT_MODEL,
   DEFAULT_CONTACT_EMAIL,
   GUESTBOOK_PAGE,
+  LOCKED_SLUGS,
   type GuestEntry,
   chatEvents,
   chatMessages,
@@ -23,6 +24,9 @@ import {
   safeNext,
   signAccess,
   systemPrompt,
+  unlockTarget,
+  unlockUrl,
+  withNext,
 } from "../lib/core";
 
 /*
@@ -209,16 +213,21 @@ async function startServer() {
     else res.redirect(303, next);
   });
 
-  // A locked page is swapped for private/work/<slug>/index.html once the
-  // visitor holds the access cookie.
+  // Locked case studies, as on the original host: with the access cookie
+  // /work/<slug> serves private/work/<slug>/index.html; without it, a 302 to
+  // /work/unlock?next=/work/<slug>, which shows that study's lock screen.
+  app.get(["/work/unlock", "/work/unlock/"], (req, res) => {
+    const { slug, next } = unlockTarget(new URL(req.originalUrl, "http://local").search);
+    const lock = fs.readFileSync(path.join(SITE_DIR, "work", slug, "index.html"), "utf8");
+    res.set("Cache-Control", "private, no-store").type("html").send(withNext(lock, next));
+  });
   app.get(["/work/:slug", "/work/:slug/"], (req, res, nextFn) => {
     const slug = String(req.params.slug);
-    if (!/^[a-z0-9-]+$/i.test(slug)) return nextFn();
+    if (!LOCKED_SLUGS.includes(slug)) return nextFn();
     const privateFile = path.join(PRIVATE_DIR, "work", slug, "index.html");
-    if (hasAccess(req.headers.cookie, COOKIE_SECRET) && fs.existsSync(privateFile)) {
-      return void res.set("Cache-Control", "private, no-store").sendFile(privateFile);
-    }
-    nextFn();
+    res.set("Cache-Control", "private, no-store");
+    if (hasAccess(req.headers.cookie, COOKIE_SECRET) && fs.existsSync(privateFile)) return void res.sendFile(privateFile);
+    res.redirect(302, unlockUrl(req.path));
   });
 
   // Static site ------------------------------------------------------------

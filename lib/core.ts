@@ -192,3 +192,25 @@ export function safeNext(value: unknown): string {
 }
 
 export const ACCESS_MAX_AGE_S = 30 * 24 * 60 * 60;
+
+export const LOCKED_SLUGS = ["tbs", "tbs-dashboard"];
+
+/** Where the original sends a visitor without access: /work/unlock?next=<path>. */
+export function unlockUrl(pathname: string): string {
+  return `/work/unlock?next=${encodeURIComponent(pathname)}`;
+}
+
+/**
+ * GET /work/unlock?next=… shows the lock screen of the study named in
+ * `next` (tbs by default), with `next` carried in the form.
+ */
+export function unlockTarget(search: string): { slug: string; next: string } {
+  const raw = new URLSearchParams(search).get("next");
+  const next = raw ? safeNext(raw) : "/work/tbs";
+  const slug = next.split("/")[2]?.split("#")[0] ?? "";
+  return LOCKED_SLUGS.includes(slug) ? { slug, next } : { slug: "tbs", next: "/work/tbs" };
+}
+
+export function withNext(lockHtml: string, next: string): string {
+  return lockHtml.replace(/(<input type="hidden" name="next" value=")[^"]*"/, `$1${next.replace(/[&"<>]/g, "")}"`);
+}
