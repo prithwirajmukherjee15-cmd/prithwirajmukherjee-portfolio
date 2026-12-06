@@ -199,9 +199,8 @@ for (const route of pages) {
       fs.writeFileSync(path.join(outDir, `${id}-clone.png`), b.afterShot);
       row.shots = id;
     }
-    process.stdout.write(issues.length ? "x" : ".");
+    console.log(`${issues.length ? "x" : "."} ${route} ${t.tag} ${t.label.slice(0, 40)}`);
   }
-  process.stdout.write("\n");
   await refCtx.close();
   await cloneCtx.close();
 }
