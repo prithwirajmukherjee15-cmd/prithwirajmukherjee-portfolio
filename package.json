@@ -9,7 +9,8 @@
     "start": "NODE_ENV=production node dist/index.js",
     "check": "tsc --noEmit",
     "mirror": "python3 -I scripts/mirror-site.py site && python3 -I scripts/sanitize-site.py site",
-    "test:e2e": "node scripts/verify-site.mjs"
+    "test:e2e": "node scripts/verify-site.mjs",
+    "build:game": "node games/last-bench/build.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
@@ -22,6 +23,7 @@
     "@types/node": "^24.7.0",
     "esbuild": "^0.25.0",
     "prettier": "^3.6.2",
+    "three": "0.187.0",
     "tsx": "^4.19.1",
     "typescript": "5.6.3"
   },
