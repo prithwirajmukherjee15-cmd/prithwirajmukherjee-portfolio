@@ -1,32 +1,22 @@
 import Anthropic from "@anthropic-ai/sdk";
 import express, { type Request } from "express";
-import crypto from "node:crypto";
 import fs from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  ACCESS_MAX_AGE_S,
   CONTEXT_PAGES,
   DEFAULT_CHAT_MODEL,
   DEFAULT_CONTACT_EMAIL,
   GUESTBOOK_PAGE,
-  LOCKED_SLUGS,
   type GuestEntry,
   chatEvents,
   chatMessages,
   clean,
   forwardContact,
-  hasAccess,
   makeContactMessage,
   makeGuestEntry,
-  safeEqual,
-  safeNext,
-  signAccess,
   systemPrompt,
-  unlockTarget,
-  unlockUrl,
-  withNext,
 } from "../lib/core";
 
 /*
@@ -36,19 +26,15 @@ import {
  *   POST     /api/contact    contact sheet
  *   POST     /api/chat       "Ask Scout" blob (streamed answers)
  *   POST     /api/speak      voice for the blob (optional, see below)
- *   POST     /work/unlock    password gate on locked case studies
  * The same routes exist as Netlify Functions in netlify/functions/.
  */
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = fs.existsSync(path.resolve(here, "..", "site")) ? path.resolve(here, "..") : path.resolve(here);
 const SITE_DIR = process.env.SITE_DIR ?? path.join(repoRoot, "site");
-const PRIVATE_DIR = process.env.PRIVATE_DIR ?? path.join(repoRoot, "private");
 const DATA_DIR = process.env.DATA_DIR ?? path.join(repoRoot, "data");
 
 const CONTACT_EMAIL = process.env.CONTACT_EMAIL ?? DEFAULT_CONTACT_EMAIL;
-const CASE_PASSWORD = process.env.CASE_STUDY_PASSWORD ?? "";
-const COOKIE_SECRET = process.env.COOKIE_SECRET ?? crypto.randomBytes(32).toString("hex");
 const CHAT_MODEL = process.env.CHAT_MODEL ?? DEFAULT_CHAT_MODEL;
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -178,58 +164,6 @@ async function startServer() {
     }
   });
 
-  // Password-gated case studies -------------------------------------------
-  // The gate's script posts `new FormData(form)` (multipart); the no-JS
-  // fallback posts urlencoded. Parse multipart with the platform parser.
-  const unlockLimit = limiter(10, 10 * 60 * 1000);
-  app.post("/work/unlock", express.raw({ type: "multipart/form-data", limit: "16kb" }), async (req, res) => {
-    if (Buffer.isBuffer(req.body)) {
-      try {
-        const form = await new globalThis.Request("http://local/", {
-          method: "POST",
-          headers: { "content-type": req.get("content-type") ?? "" },
-          body: req.body,
-        }).formData();
-        req.body = { next: form.get("next"), password: form.get("password") };
-      } catch {
-        req.body = {};
-      }
-    }
-    const wantsJson = (req.get("accept") ?? "").includes("application/json");
-    const next = safeNext(req.body?.next);
-    const fail = (status: number, error: string) =>
-      wantsJson ? res.status(status).json({ error }) : res.redirect(303, `${next.split("#")[0]}?locked=1`);
-    if (!unlockLimit(req)) return void fail(429, "Too many tries. Wait a few minutes.");
-    const given = clean(req.body?.password, 256);
-    if (!CASE_PASSWORD || !given || !safeEqual(given, CASE_PASSWORD)) return void fail(401, "That’s not it. Try again?");
-    res.cookie("case_access", signAccess(COOKIE_SECRET), {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: req.secure,
-      maxAge: ACCESS_MAX_AGE_S * 1000,
-      path: "/",
-    });
-    if (wantsJson) res.json({ next });
-    else res.redirect(303, next);
-  });
-
-  // Locked case studies, as on the original host: with the access cookie
-  // /work/<slug> serves private/work/<slug>/index.html; without it, a 302 to
-  // /work/unlock?next=/work/<slug>, which shows that study's lock screen.
-  app.get(["/work/unlock", "/work/unlock/"], (req, res) => {
-    const { slug, next } = unlockTarget(new URL(req.originalUrl, "http://local").search);
-    const lock = fs.readFileSync(path.join(SITE_DIR, "work", slug, "index.html"), "utf8");
-    res.set("Cache-Control", "private, no-store").type("html").send(withNext(lock, next));
-  });
-  app.get(["/work/:slug", "/work/:slug/"], (req, res, nextFn) => {
-    const slug = String(req.params.slug);
-    if (!LOCKED_SLUGS.includes(slug)) return nextFn();
-    const privateFile = path.join(PRIVATE_DIR, "work", slug, "index.html");
-    res.set("Cache-Control", "private, no-store");
-    if (hasAccess(req.headers.cookie, COOKIE_SECRET) && fs.existsSync(privateFile)) return void res.sendFile(privateFile);
-    res.redirect(302, unlockUrl(req.path));
-  });
-
   // Static site ------------------------------------------------------------
   app.use(
     express.static(SITE_DIR, {
@@ -257,7 +191,6 @@ async function startServer() {
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
     if (!anthropic) console.log("ANTHROPIC_API_KEY not set: /api/chat answers with an offline message.");
-    if (!CASE_PASSWORD) console.log("CASE_STUDY_PASSWORD not set: locked case studies stay locked.");
   });
 }
 

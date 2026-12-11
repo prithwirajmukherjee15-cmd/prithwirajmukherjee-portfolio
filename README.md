@@ -36,7 +36,6 @@ reported to them.
 | Contact sheet | `POST /api/contact` | Appended to `data/contact.jsonl`; optional `CONTACT_WEBHOOK_URL` forwards each message |
 | "Ask Scout" AI chat blob | `POST /api/chat` | Streams answers from Claude using the site's own page text as context; needs `ANTHROPIC_API_KEY` |
 | Scout's voice | `POST /api/speak` | Optional TTS proxy (`TTS_ENDPOINT`), must return `{ audio: base64, marks: [{ t, w }] }`; without it the chat stays silent |
-| Password-gated case studies (`/work/tbs`, `/work/tbs-dashboard`) | `POST /work/unlock` | Checks `CASE_STUDY_PASSWORD`, sets a signed cookie, then serves `private/work/<slug>/index.html` |
 
 Everything else (Lenis smooth scroll, WebGL water surface, liquid-metal and
 reflective buttons, music blob with four tracks, contact-sheet shader,
@@ -63,16 +62,11 @@ Development with auto-reload: `pnpm dev`.
 | `CHAT_MODEL` | `claude-opus-5-5` | Model for the chat |
 | `CONTACT_EMAIL` | the original's address | Shown in chat fallback messages |
 | `CONTACT_WEBHOOK_URL` | unset | Forward contact messages |
-| `CASE_STUDY_PASSWORD` | unset (gate never opens) | Password for locked case studies |
-| `COOKIE_SECRET` | random per start | Set it so unlocks survive restarts |
 | `TTS_ENDPOINT`, `TTS_API_KEY` | unset | Voice for the chat |
-| `DATA_DIR`, `PRIVATE_DIR`, `SITE_DIR` | `data/`, `private/`, `site/` | Storage locations |
+| `DATA_DIR`, `SITE_DIR` | `data/`, `site/` | Storage locations |
 
 ## Known gaps
 
-- The two TBS case studies are password-protected on the original, so only
-  their lock screens could be copied. Put your own unlocked pages in
-  `private/work/tbs/index.html` and `private/work/tbs-dashboard/index.html`.
 - The original's chat system prompt and voice provider are server-side and
   were not observable; the chat here is a re-implementation.
 - Three knight-game files (`Floor_C.jpg`, `golden-brown.mp3`, `track.mp3`) are

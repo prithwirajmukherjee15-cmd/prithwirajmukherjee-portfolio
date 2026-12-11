@@ -151,7 +151,7 @@ export function htmlToText(html: string): string {
     .trim();
 }
 
-export const CONTEXT_PAGES = ["/", "/about/", "/playground/", "/work/ikarus-configurator/", "/work/ikarus-nest/"];
+export const CONTEXT_PAGES = ["/", "/about/", "/playground/", "/work/dropdial/", "/work/dapperden/", "/work/traackly/", "/work/svaagat/"];
 
 /** Builds the chat assistant's instructions from the site's own page text. */
 export function systemPrompt(pages: { path: string; html: string }[], contactEmail: string): string {
@@ -165,52 +165,4 @@ export function systemPrompt(pages: { path: string; html: string }[], contactEma
     "",
     text,
   ].join("\n");
-}
-
-// ------------------------------------------------------------ password gate
-
-export function safeEqual(a: string, b: string): boolean {
-  const ha = crypto.createHash("sha256").update(a).digest();
-  const hb = crypto.createHash("sha256").update(b).digest();
-  return crypto.timingSafeEqual(ha, hb);
-}
-
-export function signAccess(secret: string): string {
-  const mac = crypto.createHmac("sha256", secret).update("granted").digest("hex");
-  return `granted.${mac}`;
-}
-
-export function hasAccess(cookieHeader: string | null | undefined, secret: string): boolean {
-  const match = /(?:^|;\s*)case_access=([^;]+)/.exec(cookieHeader ?? "");
-  return !!match && safeEqual(decodeURIComponent(match[1]), signAccess(secret));
-}
-
-/** Only allow redirects back to a case-study page. */
-export function safeNext(value: unknown): string {
-  const next = clean(value, 200);
-  return /^\/work\/[a-z0-9-]+\/?(#[\w-]*)?$/i.test(next) ? next : "/";
-}
-
-export const ACCESS_MAX_AGE_S = 30 * 24 * 60 * 60;
-
-export const LOCKED_SLUGS = ["tbs", "tbs-dashboard"];
-
-/** Where the original sends a visitor without access: /work/unlock?next=<path>. */
-export function unlockUrl(pathname: string): string {
-  return `/work/unlock?next=${encodeURIComponent(pathname)}`;
-}
-
-/**
- * GET /work/unlock?next=… shows the lock screen of the study named in
- * `next` (tbs by default), with `next` carried in the form.
- */
-export function unlockTarget(search: string): { slug: string; next: string } {
-  const raw = new URLSearchParams(search).get("next");
-  const next = raw ? safeNext(raw) : "/work/tbs";
-  const slug = next.split("/")[2]?.split("#")[0] ?? "";
-  return LOCKED_SLUGS.includes(slug) ? { slug, next } : { slug: "tbs", next: "/work/tbs" };
-}
-
-export function withNext(lockHtml: string, next: string): string {
-  return lockHtml.replace(/(<input type="hidden" name="next" value=")[^"]*"/, `$1${next.replace(/[&"<>]/g, "")}"`);
 }

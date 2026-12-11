@@ -5,8 +5,6 @@
 
 [functions]
   node_bundler = "esbuild"
-  # Unlocked case-study pages, served by netlify/functions/case-study.mts.
-  included_files = ["private/**"]
 
 # Keep this unofficial copy out of search engines (see scripts/build-netlify.mjs).
 [[headers]]

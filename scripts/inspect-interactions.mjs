@@ -18,7 +18,7 @@ if (!refBase || !cloneBase || !outDir) {
   console.error("usage: inspect-interactions.mjs <referenceUrl> <cloneUrl> <outDir>");
   process.exit(2);
 }
-const pages = (process.env.PAGES ?? "/,/about/,/playground/,/work/ikarus-configurator/,/work/ikarus-nest/,/work/tbs/,/work/tbs-dashboard/,/play/knight/,/play/pen-fight/").split(",");
+const pages = (process.env.PAGES ?? "/,/about/,/playground/,/work/dropdial/,/work/dapperden/,/work/traackly/,/work/svaagat/,/play/knight/,/play/pen-fight/").split(",");
 fs.mkdirSync(outDir, { recursive: true });
 
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: "localhost,127.0.0.1" } : undefined;
