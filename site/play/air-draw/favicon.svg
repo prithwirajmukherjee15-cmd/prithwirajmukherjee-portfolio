@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Air draw · Prithwiraj Mukherjee</title>
+  <defs>
+    <filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset="1" stop-color="#a56bff"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#08090c"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 49V15h9.5a9.5 9.5 0 0 1 0 19H11M31 49V15l11 22 11-22v34" stroke="url(#c)" stroke-width="7" opacity=".55" filter="url(#g)"/>
+    <path d="M11 49V15h9.5a9.5 9.5 0 0 1 0 19H11M31 49V15l11 22 11-22v34" stroke="url(#c)" stroke-width="5.5"/>
+    <path d="M11 49V15h9.5a9.5 9.5 0 0 1 0 19H11M31 49V15l11 22 11-22v34" stroke="#ffe3f8" stroke-width="1.8"/>
+  </g>
+</svg>
