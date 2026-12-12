@@ -59,7 +59,12 @@
   .loading .bar { display: block; }
   @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(340%); } }
   .hidden { display: none !important; }
+  .cur { display: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: var(--ink); box-shadow: 0 0 12px var(--ink); cursor: pointer; padding: 0; }
   @media (max-width: 640px) {
+    .cur { display: block; }
+    .sw { display: none; position: absolute; right: calc(100% + 8px); top: 10px; padding: 10px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(14px); grid-template-columns: repeat(4, 26px); gap: 10px; }
+    .sw button { width: 26px; height: 26px; }
+    .sw.open { display: grid; }
     .panel { top: auto; bottom: 84px; transform: none; right: 10px; width: 64px; gap: 8px; padding: 10px 6px; }
     input[type=range] { height: 56px; }
     .hud { bottom: 14px; }
@@ -85,6 +90,7 @@
 
 <aside class="panel" aria-label="Brush">
   <h6>Colour</h6>
+  <button class="cur" id="cur" aria-label="Choose colour" aria-expanded="false"></button>
   <div class="sw" id="sw"></div>
   <h6>Size</h6>
   <input id="size" type="range" min="2" max="24" value="7" aria-label="Line thickness">
@@ -169,10 +175,12 @@ function setColor(c) {
 for (const c of COLORS) {
   const b = document.createElement('button');
   b.style.setProperty('--c', c); b.dataset.c = c; b.ariaLabel = 'Colour ' + c;
-  b.onclick = () => { setColor(c); sfx.click(); };
+  b.onclick = () => { setColor(c); sfx.click(); $('sw').classList.remove('open'); $('cur').ariaExpanded = 'false'; };
   $('sw').appendChild(b);
 }
 setColor(COLORS[0]);
+$('cur').onclick = (e) => { e.stopPropagation(); const o = $('sw').classList.toggle('open'); $('cur').ariaExpanded = String(o); };
+addEventListener('pointerdown', (e) => { if (!$('sw').contains(e.target) && e.target !== $('cur')) $('sw').classList.remove('open'); });
 $('size').oninput = (e) => { S.size = +e.target.value; $('sizeV').textContent = S.size + 'px'; };
 $('glow').oninput = (e) => { S.glow = e.target.value / 100; $('glowV').textContent = e.target.value + '%'; redraw(); };
 $('undo').onclick = () => { if (S.strokes.length) { S.strokes.pop(); redraw(); sfx.lift(); } };
