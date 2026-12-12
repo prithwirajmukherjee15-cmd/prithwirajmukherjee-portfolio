@@ -15,6 +15,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
     "@netlify/blobs": "^11.1.12",
+    "@vercel/blob": "2.9.0",
     "express": "^4.21.2"
   },
   "devDependencies": {

@@ -119,3 +119,6 @@ private/
 # Netlify
 .netlify/
 dist-netlify/
+
+# Vercel
+.vercel/
