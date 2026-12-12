@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08090c">
 <title>Air draw · Prithwiraj Mukherjee</title>
-<meta name="description" content="Write in the air with your finger. Your webcam tracks your hand: point to draw, sweep a palm to erase, pinch to move a line.">
+<meta name="description" content="Write in the air with your finger. Point to draw, sweep a palm to erase, pinch to move a line. Record clips, try brushes and games, and sign the guestbook in the air.">
 <style>
-  :root { --ink: #ff4fd8; --bg: #08090c; --panel: rgba(18, 20, 26, .78); --line: rgba(255,255,255,.12); --txt: #eceef2; --mut: #9aa0ab; }
+  :root { --ink: #ff4fd8; --bg: #08090c; --panel: rgba(18, 20, 26, .8); --line: rgba(255,255,255,.12); --txt: #eceef2; --mut: #9aa0ab; --rec: #ff3b4e; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--txt); font: 14px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; -webkit-user-select: none; user-select: none; }
   #stage { position: fixed; inset: 0; }
@@ -16,58 +16,121 @@
   #ui { pointer-events: none; }
   #pad { touch-action: none; cursor: crosshair; display: none; }
   body.mouse #pad { display: block; }
+  button { font: inherit; color: inherit; }
 
-  .panel { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); width: 76px; padding: 12px 10px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(14px); display: flex; flex-direction: column; align-items: center; gap: 11px; z-index: 5; }
-  .panel h6 { margin: 0; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); font-weight: 600; }
+  .panel { position: fixed; top: 50%; transform: translateY(-50%); width: 72px; padding: 11px 8px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(14px); display: flex; flex-direction: column; align-items: center; gap: 9px; z-index: 5; max-height: calc(100vh - 150px); overflow-y: auto; scrollbar-width: none; }
+  .panel::-webkit-scrollbar { display: none; }
+  .panel.r { right: 16px; }
+  .panel.l { left: 16px; }
+  .panel h6 { margin: 2px 0 0; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); font-weight: 600; }
   .sw { display: grid; grid-template-columns: repeat(2, 22px); gap: 7px; }
   .sw button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; background: var(--c); box-shadow: 0 0 10px var(--c); cursor: pointer; padding: 0; }
   .sw button.on { border-color: #fff; }
-  input[type=range] { writing-mode: vertical-lr; direction: rtl; width: 22px; height: 76px; accent-color: #fff; }
+  .cur { display: none; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: var(--ink); box-shadow: 0 0 12px var(--ink); cursor: pointer; padding: 0; }
+  input[type=range] { writing-mode: vertical-lr; direction: rtl; width: 22px; height: 64px; accent-color: #fff; }
   .val { font-size: 10px; color: var(--mut); margin-top: -6px; }
-  .tool { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--txt); cursor: pointer; display: grid; place-items: center; padding: 0; }
+  .tool { position: relative; width: 44px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.06); cursor: pointer; display: grid; place-items: center; padding: 0; flex: none; }
   .tool:hover { background: rgba(255,255,255,.14); }
-  .tool.on { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.35); }
+  .tool.on { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.5); box-shadow: 0 0 14px -4px var(--ink); }
   .tool svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tool .tag { position: absolute; right: 3px; bottom: 1px; font-size: 9px; font-weight: 700; color: var(--mut); }
+  .tool.on .tag { color: #fff; }
 
-  .top { position: fixed; left: 18px; top: 16px; display: flex; align-items: center; gap: 10px; z-index: 5; flex-wrap: wrap; }
-  .pill { color: var(--txt); text-decoration: none; padding: 8px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px); font: inherit; cursor: pointer; }
-  .pill.mut { color: var(--mut); cursor: default; }
-  .hud { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(12px); z-index: 5; transition: border-color .2s, box-shadow .2s; }
+  .top { position: fixed; left: 16px; right: 16px; top: 14px; display: flex; align-items: center; gap: 8px; z-index: 6; flex-wrap: wrap; pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .pill { color: var(--txt); text-decoration: none; padding: 8px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .pill:hover { border-color: rgba(255,255,255,.3); }
+  .pill.on { border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.14); }
+  .pill .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rec); }
+  .pill.recording { background: var(--rec); border-color: var(--rec); color: #fff; }
+  .pill.recording .dot { background: #fff; border-radius: 2px; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .grow { flex: 1; }
+
+  .hud { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(12px); z-index: 5; transition: border-color .2s, box-shadow .2s; max-width: calc(100vw - 200px); }
   .hud .ic { font-size: 22px; line-height: 1; width: 28px; text-align: center; }
   .hud b { font-weight: 600; }
   .hud span { color: var(--mut); font-size: 12px; }
   .hud.draw { border-color: var(--ink); box-shadow: 0 0 18px -4px var(--ink); }
   .hud.erase { border-color: #ff5a6e; box-shadow: 0 0 18px -4px #ff5a6e; }
   .hud.grab { border-color: #ffd54f; box-shadow: 0 0 18px -4px #ffd54f; }
+  .toast { position: fixed; left: 50%; top: 70px; transform: translate(-50%, -8px); padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.92); color: #111; font-weight: 600; z-index: 7; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  .overlay { position: fixed; inset: 0; display: grid; place-items: center; z-index: 10; background: radial-gradient(ellipse at center, rgba(8,9,12,.65), rgba(8,9,12,.96)); }
-  .card { width: min(480px, calc(100vw - 32px)); padding: 26px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(16px); text-align: center; }
-  .card h1 { margin: 0 0 6px; font-size: 34px; letter-spacing: -.02em; text-shadow: 0 0 18px var(--ink); }
-  .card p { margin: 0 0 16px; color: var(--mut); }
-  .moves { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0 0 20px; text-align: left; }
-  .moves div { padding: 12px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
-  .moves i { font-style: normal; font-size: 22px; display: block; margin-bottom: 4px; }
+  .count { position: fixed; inset: 0; display: grid; place-items: center; z-index: 8; pointer-events: none; font-size: 160px; font-weight: 800; color: #fff; text-shadow: 0 0 40px var(--ink); }
+  .flash { position: fixed; inset: 0; background: #fff; z-index: 9; pointer-events: none; opacity: 0; transition: opacity .5s; }
+  .flash.on { opacity: .85; transition: none; }
+
+  .game { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 16px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(12px); z-index: 6; flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 32px); }
+  .game b { font-size: 15px; }
+  .game .t { font-variant-numeric: tabular-nums; color: var(--mut); min-width: 44px; }
+  .game .sc { font-variant-numeric: tabular-nums; }
+  .game .word { padding: 4px 10px; border-radius: 10px; background: rgba(255,255,255,.1); font-weight: 700; letter-spacing: .02em; }
+  .mini { border: 1px solid var(--line); background: rgba(255,255,255,.08); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .mini.go { background: #fff; color: #111; border-color: #fff; font-weight: 600; }
+  .big { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 7; text-align: center; pointer-events: none; }
+  .big .k { color: var(--mut); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; }
+  .big .v { font-size: 64px; font-weight: 800; text-shadow: 0 0 30px var(--ink); line-height: 1.1; }
+
+  .overlay { position: fixed; inset: 0; display: grid; place-items: center; z-index: 10; background: radial-gradient(ellipse at center, rgba(8,9,12,.65), rgba(8,9,12,.96)); overflow-y: auto; padding: 16px 0; }
+  .card { width: min(500px, calc(100vw - 32px)); padding: 24px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(16px); text-align: center; position: relative; }
+  .card h1 { margin: 0 0 6px; font-size: 32px; letter-spacing: -.02em; text-shadow: 0 0 18px var(--ink); }
+  .card h2 { margin: 0 0 6px; font-size: 22px; }
+  .card p { margin: 0 0 14px; color: var(--mut); }
+  .card .x { position: absolute; right: 12px; top: 10px; border: 0; background: none; color: var(--mut); font-size: 22px; cursor: pointer; }
+  .moves { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 0 0 14px; text-align: left; }
+  .moves div { padding: 11px 12px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+  .moves i { font-style: normal; font-size: 22px; display: block; margin-bottom: 3px; }
   .moves b { display: block; }
   .moves small { color: var(--mut); }
-  .btn { display: inline-block; border: 0; border-radius: 999px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; background: #fff; color: #111; }
+  .extras { font-size: 12px; color: var(--mut); margin: 0 0 16px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 11px 18px; font-weight: 600; cursor: pointer; background: #fff; color: #111; text-decoration: none; }
   .btn:disabled { opacity: .6; cursor: progress; }
-  .btn.ghost { background: transparent; color: var(--txt); border: 1px solid var(--line); margin-left: 8px; }
-  .note { display: block; margin-top: 14px; color: var(--mut); font-size: 12px; }
+  .btn.ghost { background: transparent; color: var(--txt); border: 1px solid var(--line); }
+  .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .note { display: block; margin-top: 12px; color: var(--mut); font-size: 12px; }
   .err { color: #ff7a8a; }
   .bar { height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; margin: 14px 0 0; display: none; }
   .bar i { display: block; height: 100%; width: 30%; background: var(--ink); border-radius: 4px; animation: slide 1.1s ease-in-out infinite; }
   .loading .bar { display: block; }
   @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(340%); } }
+  .media { width: 100%; max-height: 52vh; border-radius: 14px; background: #000; display: block; margin: 0 0 14px; object-fit: contain; }
+  .games { display: grid; gap: 10px; margin: 6px 0 4px; }
+  .games button { text-align: left; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.05); cursor: pointer; }
+  .games button:hover { background: rgba(255,255,255,.1); }
+  .games b { display: block; font-size: 16px; }
+  .games small { color: var(--mut); }
+  form.pin { text-align: left; display: grid; gap: 10px; }
+  form.pin label { display: grid; gap: 4px; font-size: 12px; color: var(--mut); }
+  form.pin input, form.pin select, form.pin textarea { font: inherit; color: var(--txt); background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; -webkit-user-select: text; user-select: text; }
+  form.pin textarea { resize: vertical; min-height: 54px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sig { height: 84px; border-radius: 12px; background: #f6f1e6; display: grid; place-items: center; }
+  .sig svg { width: 210px; height: 84px; fill: none; stroke: #1a1a1a; stroke-width: 1.7px; stroke-linecap: round; stroke-linejoin: round; }
   .hidden { display: none !important; }
-  .cur { display: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: var(--ink); box-shadow: 0 0 12px var(--ink); cursor: pointer; padding: 0; }
-  @media (max-width: 640px) {
+
+  @media (max-height: 820px) and (min-width: 761px) {
+    .panel { gap: 6px; padding: 9px 7px; max-height: calc(100vh - 130px); }
+    .panel h6 { display: none; }
+    .tool { height: 34px; }
+    input[type=range] { height: 46px; }
+    .sw { gap: 5px; grid-template-columns: repeat(2, 20px); }
+    .sw button { width: 20px; height: 20px; }
+  }
+  @media (max-width: 760px) {
+    .panel { top: auto; bottom: 78px; transform: none; width: 60px; gap: 7px; padding: 9px 6px; max-height: calc(100vh - 210px); }
+    .panel.r { right: 8px; } .panel.l { left: 8px; }
+    .panel h6, .val { display: none; }
+    .tool { width: 40px; height: 36px; }
+    input[type=range] { height: 52px; }
     .cur { display: block; }
-    .sw { display: none; position: absolute; right: calc(100% + 8px); top: 10px; padding: 10px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(14px); grid-template-columns: repeat(4, 26px); gap: 10px; }
+    .sw { display: none; position: fixed; right: 76px; bottom: 140px; padding: 10px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(14px); grid-template-columns: repeat(4, 26px); gap: 10px; }
     .sw button { width: 26px; height: 26px; }
     .sw.open { display: grid; }
-    .panel { top: auto; bottom: 84px; transform: none; right: 10px; width: 64px; gap: 8px; padding: 10px 6px; }
-    input[type=range] { height: 56px; }
-    .hud { bottom: 14px; }
+    .hud { bottom: 12px; max-width: calc(100vw - 24px); }
+    .pill { padding: 7px 10px; font-size: 13px; }
+    .big .v { font-size: 44px; }
+    .count { font-size: 110px; }
   }
 </style>
 </head>
@@ -83,12 +146,27 @@
 <div class="top">
   <a class="pill" href="/playground/">‹ Playground</a>
   <button class="pill" id="camMode" title="Camera: on, dim or dark (V)">Camera on</button>
-  <button class="pill" id="help" title="How to play">How to play</button>
+  <span class="grow"></span>
+  <button class="pill" id="rec" title="Record a clip (R)"><span class="dot"></span><span id="recLabel">Record</span></button>
+  <button class="pill" id="mic" title="Record your voice too">🎙 Mic off</button>
+  <button class="pill" id="photo" title="Photo with you in it (P)">📸 Photo</button>
+  <button class="pill" id="gamesBtn">🎮 Games</button>
+  <button class="pill" id="help" title="How to play">?</button>
 </div>
 
-<div class="hud" id="hud"><div class="ic" id="hudIc">👋</div><div><b id="hudLabel">Show your hand</b><br><span id="hudHint">Hold it up in front of the camera</span></div></div>
+<aside class="panel l" aria-label="Brush and modes">
+  <h6>Brush</h6>
+  <button class="tool on" data-brush="neon" title="Neon (B)"><svg viewBox="0 0 24 24"><path d="M4 18c4-1 5-11 9-11s3 8 7 7"/></svg></button>
+  <button class="tool" data-brush="rainbow" title="Rainbow (B)"><svg viewBox="0 0 24 24"><path d="M3 18a9 9 0 0 1 18 0" stroke="#ff5a5a"/><path d="M6.5 18a5.5 5.5 0 0 1 11 0" stroke="#ffe14f"/><path d="M10 18a2 2 0 0 1 4 0" stroke="#4fe3ff"/></svg></button>
+  <button class="tool" data-brush="spray" title="Spray (B)"><svg viewBox="0 0 24 24"><circle cx="7" cy="8" r=".8"/><circle cx="12" cy="6" r=".8"/><circle cx="16" cy="10" r=".8"/><circle cx="9" cy="13" r=".8"/><circle cx="14" cy="15" r=".8"/><circle cx="18" cy="16" r=".8"/><circle cx="6" cy="17" r=".8"/><circle cx="11" cy="19" r=".8"/></svg></button>
+  <button class="tool" data-brush="dotted" title="Dotted (B)"><svg viewBox="0 0 24 24"><circle cx="5" cy="16" r="1.6"/><circle cx="10" cy="11" r="1.6"/><circle cx="15" cy="9" r="1.6"/><circle cx="20" cy="7" r="1.6"/></svg></button>
+  <h6>Modes</h6>
+  <button class="tool" id="mirror" title="Mirror: off, mirror, kaleidoscope (K)"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 7 4 12l4 5"/><path d="m16 7 4 5-4 5"/></svg><span class="tag" id="mirrorTag"></span></button>
+  <button class="tool" id="depth" title="Depth: closer to the camera draws thicker (D)"><svg viewBox="0 0 24 24"><path d="M4 17c3 0 4-2 6-5s3-5 6-5"/><path d="M16 7c2 0 3 .5 4 1.5" stroke-width="4"/></svg></button>
+  <button class="tool" id="snap" title="Shape snap: rough circles, lines and polygons tidy up (G)"><svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="5"/><path d="M14 19h7M17.5 15.5v7" /></svg></button>
+</aside>
 
-<aside class="panel" aria-label="Brush">
+<aside class="panel r" aria-label="Colour and tools">
   <h6>Colour</h6>
   <button class="cur" id="cur" aria-label="Choose colour" aria-expanded="false"></button>
   <div class="sw" id="sw"></div>
@@ -100,9 +178,25 @@
   <div class="val" id="glowV">65%</div>
   <button class="tool" id="undo" title="Undo (Z)"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
   <button class="tool" id="clear" title="Clear (X)"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg></button>
-  <button class="tool" id="save" title="Save PNG (S)"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></button>
+  <button class="tool" id="save" title="Save drawing as PNG (S)"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></button>
+  <button class="tool" id="pin" title="Pin to Prithwiraj's guestbook"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg></button>
   <button class="tool" id="sound" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg></button>
 </aside>
+
+<div class="hud" id="hud"><div class="ic" id="hudIc">👋</div><div><b id="hudLabel">Show your hand</b><br><span id="hudHint">Hold it up in front of the camera</span></div></div>
+<div class="toast" id="toast"></div>
+<div class="count hidden" id="count"></div>
+<div class="flash" id="flash"></div>
+
+<div class="game hidden" id="game">
+  <b id="gTitle"></b><span class="word hidden" id="gWord"></span><span class="t" id="gTime"></span><span class="sc" id="gScore"></span>
+  <button class="mini hidden" id="gPeek">Hold to peek</button>
+  <button class="mini go hidden" id="gGot">Got it ✓</button>
+  <button class="mini hidden" id="gSkip">Skip</button>
+  <button class="mini go hidden" id="gDone">Done</button>
+  <button class="mini" id="gQuit">Quit</button>
+</div>
+<div class="big hidden" id="big"><div class="k" id="bigK"></div><div class="v" id="bigV"></div></div>
 
 <div class="overlay" id="intro">
   <div class="card" id="card">
@@ -114,45 +208,103 @@
       <div><i>🤏</i><b>Move</b><small>Pinch near a line, then drag it</small></div>
       <div><i>✊</i><b>Rest</b><small>Make a fist to stop</small></div>
     </div>
-    <button class="btn" id="start">Turn on camera</button><button class="btn ghost" id="mouse">Draw with mouse</button>
+    <div class="extras">Also: record a clip, snap a photo with you in it, four brushes, mirror and kaleidoscope, depth pressure, shape snap, two air games, and you can sign the guestbook with your finger.</div>
+    <div class="row"><button class="btn" id="start">Turn on camera</button><button class="btn ghost" id="mouse">Draw with mouse</button></div>
     <div class="bar"><i></i></div>
-    <span class="note" id="note">Hand tracking runs in your browser. The video never leaves your device.</span>
+    <span class="note" id="note">Hand tracking runs in your browser. The video never leaves your device unless you save or share it.</span>
+  </div>
+</div>
+
+<div class="overlay hidden" id="preview">
+  <div class="card">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2 id="pvTitle">Your clip</h2>
+    <div id="pvMedia"></div>
+    <div class="row">
+      <a class="btn" id="pvDownload" download>Download</a>
+      <button class="btn ghost" id="pvShare">Share</button>
+      <button class="btn ghost" data-close>Close</button>
+    </div>
+    <span class="note" id="pvNote"></span>
+  </div>
+</div>
+
+<div class="overlay hidden" id="gamesDlg">
+  <div class="card">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2>Air games</h2>
+    <div class="games">
+      <button id="playTrace"><b>✏️ Trace it</b><small>Five shapes appear. Trace each one in the air before the clock runs out. Best score: <span id="bestTrace">–</span></small></button>
+      <button id="playGuess"><b>🎭 Draw this</b><small>For a room full of people: you get a word, they shout guesses while you draw it. 90 seconds. Best: <span id="bestGuess">–</span></small></button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="pinDlg">
+  <div class="card">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div id="pinForm">
+      <h2>Pin it to the guestbook</h2>
+      <p>Your drawing becomes the signature on your guestbook card.</p>
+      <form class="pin" id="pinF">
+        <div class="sig"><svg viewBox="0 0 100 40" aria-hidden="true"><path id="pinSig"/></svg></div>
+        <label>Name<input id="pinName" maxlength="40" required autocomplete="name" placeholder="Your name"></label>
+        <div class="two">
+          <label>You’re here to<select id="pinReason"><option>Hiring</option><option>Collaboration</option><option selected>Just exploring</option><option>Industry buddy</option><option>Other</option></select></label>
+          <label>Card<select id="pinFinish"></select></label>
+        </div>
+        <label>A quick note (optional)<textarea id="pinNote" maxlength="280"></textarea></label>
+        <span class="note err hidden" id="pinErr"></span>
+        <div class="row"><button class="btn" id="pinGo" type="submit">Pin it to the wall</button></div>
+      </form>
+    </div>
+    <div id="pinDone" class="hidden">
+      <h2>Pinned 📌</h2>
+      <p>Your card is on the guestbook wall now.</p>
+      <div class="row"><a class="btn" href="/#guestbook">See the guestbook</a><button class="btn ghost" data-close>Keep drawing</button></div>
+    </div>
   </div>
 </div>
 
 <script type="module">
 const $ = (id) => document.getElementById(id);
 const COLORS = ['#ff4fd8', '#4fe3ff', '#8bff5a', '#ffe14f', '#ff5a5a', '#a56bff', '#ff9a3c', '#ffffff'];
+const BRUSHES = ['neon', 'rainbow', 'spray', 'dotted'];
 const camC = $('cam'), ink = $('ink'), ui = $('ui'), pad = $('pad'), video = $('video');
 const cctx = camC.getContext('2d'), ictx = ink.getContext('2d'), uctx = ui.getContext('2d');
 let W = 0, H = 0;
 const DPR = Math.min(2, devicePixelRatio || 1);
 
 const S = {
-  color: COLORS[0], size: 7, glow: 0.65, sound: true,
-  strokes: [],            // { color, size, pts: [{x, y}] } in CSS pixels
-  cur: null,
+  color: COLORS[0], size: 7, glow: 0.65, sound: true, brush: 'neon', mirror: 0, depth: false, snap: false,
+  strokes: [],            // { color, size, brush, seed, g, pts: [{x, y, w}] } in CSS pixels
+  cur: null, group: 0,
   particles: [],
-  camMode: 0,             // 0 on, 1 dim, 2 dark
+  camMode: 0, camLive: false,
   gesture: 'none', candidate: 'none', candidateN: 0, since: 0,
-  tip: null, smooth: null,
-  grab: null,             // { idx, last: {x, y} }
+  smooth: null, depthRef: 0, wSmooth: 1,
+  grab: null, rec: null, mic: false, game: null,
   started: false,
 };
 const CAM_ALPHA = [0.42, 0.14, 0];
 const CAM_LABEL = ['Camera on', 'Camera dim', 'Dark canvas'];
+const MIRRORS = [0, 2, 6];
 
-// ---------- sound ----------
-let actx = null;
+// ---------- sound (also fed into recordings) ----------
+let actx = null, master = null, recDest = null;
+function audio() {
+  if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); master = actx.createGain(); master.connect(actx.destination); }
+  if (actx.state === 'suspended') actx.resume();
+  return actx;
+}
 function tone(freq, dur, type = 'sine', vol = 0.05, slide = 0) {
   if (!S.sound) return;
   try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    const a = audio(), t = a.currentTime, o = a.createOscillator(), g = a.createGain();
     o.type = type; o.frequency.setValueAtTime(freq, t);
     if (slide) o.frequency.exponentialRampToValueAtTime(freq * slide, t + dur);
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
   } catch {}
 }
 const sfx = {
@@ -165,9 +317,22 @@ const sfx = {
   click: () => tone(1000, 0.05, 'sine', 0.03),
   clear: () => tone(320, 0.2, 'triangle', 0.04, 0.5),
   save: () => tone(880, 0.12, 'sine', 0.04, 1.5),
+  snap: () => { tone(660, 0.07, 'sine', 0.04); setTimeout(() => tone(990, 0.1, 'sine', 0.04), 70); },
+  tick: () => tone(880, 0.06, 'square', 0.03),
+  go: () => tone(1320, 0.18, 'square', 0.035),
+  shutter: () => { tone(2400, 0.03, 'square', 0.04); setTimeout(() => tone(1200, 0.05, 'square', 0.03), 40); },
+  win: () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.18, 'triangle', 0.045), i * 90)),
+  miss: () => tone(220, 0.25, 'sawtooth', 0.025, 0.7),
 };
 
-// ---------- UI ----------
+// ---------- small UI helpers ----------
+let toastT = 0;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1600); }
+function openDlg(id) { $(id).classList.remove('hidden'); }
+function closeDlg(id) { $(id).classList.add('hidden'); }
+for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => closeDlg(b.closest('.overlay').id);
+const dlgOpen = () => [...document.querySelectorAll('.overlay')].some(o => !o.classList.contains('hidden'));
+
 function setColor(c) {
   S.color = c; document.documentElement.style.setProperty('--ink', c);
   for (const x of $('sw').children) x.classList.toggle('on', x.dataset.c === c);
@@ -183,17 +348,34 @@ $('cur').onclick = (e) => { e.stopPropagation(); const o = $('sw').classList.tog
 addEventListener('pointerdown', (e) => { if (!$('sw').contains(e.target) && e.target !== $('cur')) $('sw').classList.remove('open'); });
 $('size').oninput = (e) => { S.size = +e.target.value; $('sizeV').textContent = S.size + 'px'; };
 $('glow').oninput = (e) => { S.glow = e.target.value / 100; $('glowV').textContent = e.target.value + '%'; redraw(); };
-$('undo').onclick = () => { if (S.strokes.length) { S.strokes.pop(); redraw(); sfx.lift(); } };
+$('undo').onclick = undo;
 $('clear').onclick = () => { S.strokes.length = 0; S.cur = null; S.particles.length = 0; redraw(); sfx.clear(); };
-$('save').onclick = save;
-$('sound').onclick = () => { S.sound = !S.sound; $('sound').classList.toggle('on', !S.sound); $('sound').title = S.sound ? 'Sound (M)' : 'Sound off (M)'; };
+$('save').onclick = saveDrawing;
+$('sound').onclick = () => { S.sound = !S.sound; $('sound').classList.toggle('on', !S.sound); toast(S.sound ? 'Sound on' : 'Sound off'); };
 $('camMode').onclick = () => { S.camMode = (S.camMode + 1) % 3; $('camMode').textContent = CAM_LABEL[S.camMode]; sfx.click(); };
-$('help').onclick = () => { $('intro').classList.remove('hidden'); };
+$('help').onclick = () => openDlg('intro');
+function setBrush(b) {
+  S.brush = b;
+  for (const x of document.querySelectorAll('[data-brush]')) x.classList.toggle('on', x.dataset.brush === b);
+}
+for (const x of document.querySelectorAll('[data-brush]')) x.onclick = () => { setBrush(x.dataset.brush); sfx.click(); toast(x.title.replace(/ \(.*/, '') + ' brush'); };
+function cycleMirror() {
+  S.mirror = MIRRORS[(MIRRORS.indexOf(S.mirror) + 1) % MIRRORS.length];
+  $('mirror').classList.toggle('on', S.mirror > 0); $('mirrorTag').textContent = S.mirror ? '×' + S.mirror : '';
+  sfx.click(); toast(S.mirror === 0 ? 'Mirror off' : S.mirror === 2 ? 'Mirror' : 'Kaleidoscope ×6');
+}
+$('mirror').onclick = cycleMirror;
+$('depth').onclick = () => { S.depth = !S.depth; $('depth').classList.toggle('on', S.depth); sfx.click(); toast(S.depth ? 'Depth on: move closer for thicker lines' : 'Depth off'); };
+$('snap').onclick = () => { S.snap = !S.snap; $('snap').classList.toggle('on', S.snap); sfx.click(); toast(S.snap ? 'Shape snap on' : 'Shape snap off'); };
 addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT') return;
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.metaKey || e.ctrlKey) return;
   const k = e.key.toLowerCase();
-  if (k === 'z') $('undo').click(); else if (k === 'x') $('clear').click(); else if (k === 's') save();
-  else if (k === 'v') $('camMode').click(); else if (k === 'm') $('sound').click();
+  if (k === 'escape') { for (const o of document.querySelectorAll('.overlay')) if (o.id !== 'intro' || S.started) o.classList.add('hidden'); return; }
+  if (dlgOpen()) return;
+  const act = { z: undo, x: () => $('clear').click(), s: saveDrawing, v: () => $('camMode').click(), m: () => $('sound').click(),
+    r: () => $('rec').click(), p: () => $('photo').click(), k: cycleMirror, d: () => $('depth').click(), g: () => $('snap').click(),
+    b: () => setBrush(BRUSHES[(BRUSHES.indexOf(S.brush) + 1) % BRUSHES.length]) }[k];
+  if (act) { e.preventDefault(); act(); }
 });
 
 const HUD = {
@@ -217,9 +399,7 @@ function resize() {
   W = innerWidth; H = innerHeight;
   for (const c of [camC, ink, ui, pad]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
   for (const g of [cctx, ictx, uctx]) g.setTransform(DPR, 0, 0, DPR, 0, 0);
-  if (oW && oH && (oW !== W || oH !== H)) {
-    for (const s of S.strokes) for (const p of s.pts) { p.x *= W / oW; p.y *= H / oH; }
-  }
+  if (oW && oH && (oW !== W || oH !== H)) for (const s of S.strokes) for (const p of s.pts) { p.x *= W / oW; p.y *= H / oH; }
   redraw();
 }
 addEventListener('resize', resize);
@@ -229,43 +409,132 @@ function lighten(hex, k) {
   const m = (v) => Math.round(v + (255 - v) * k);
   return `rgb(${m(r)},${m(g)},${m(b)})`;
 }
-function path(ctx, p) {
+const hash = (a, b, c) => { let h = (a * 374761393 + b * 668265263 + c * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+function smoothPath(ctx, p) {
   ctx.beginPath(); ctx.moveTo(p[0].x, p[0].y);
   for (let i = 1; i < p.length - 1; i++) ctx.quadraticCurveTo(p[i].x, p[i].y, (p[i].x + p[i + 1].x) / 2, (p[i].y + p[i + 1].y) / 2);
   ctx.lineTo(p[p.length - 1].x, p[p.length - 1].y);
 }
+// pieces of a stroke for when width or colour changes along it
+function* chunks(p, n = 4) {
+  let len = 0;
+  for (let i = 0; i < p.length - 1; i += n) {
+    const seg = p.slice(i, Math.min(p.length, i + n + 1));
+    let w = 0; for (const q of seg) w += q.w || 1;
+    yield { seg, w: w / seg.length, len };
+    for (let k = 1; k < seg.length; k++) len += Math.hypot(seg[k].x - seg[k - 1].x, seg[k].y - seg[k - 1].y);
+  }
+}
+const uniform = (p) => p.every(q => !q.w || Math.abs(q.w - 1) < 0.02);
+
 function drawStroke(ctx, s, glow) {
   const p = s.pts;
   if (p.length < 2) return;
-  ctx.save(); ctx.lineCap = ctx.lineJoin = 'round'; ctx.shadowColor = s.color;
-  if (glow > 0) {
-    path(ctx, p); ctx.strokeStyle = s.color; ctx.lineWidth = s.size * 3; ctx.globalAlpha = 0.12 * glow; ctx.shadowBlur = 34 * glow; ctx.stroke();
-    path(ctx, p); ctx.lineWidth = s.size * 1.7; ctx.globalAlpha = 0.4 * glow; ctx.shadowBlur = 16 * glow; ctx.stroke();
+  ctx.save(); ctx.lineCap = ctx.lineJoin = 'round';
+  if (s.brush === 'spray') {
+    ctx.fillStyle = s.color; ctx.shadowColor = s.color; ctx.shadowBlur = 6 * glow;
+    const k = Math.max(2, Math.round(s.size / 2.2));
+    p.forEach((q, i) => {
+      for (let j = 0; j < k; j++) {
+        const r = s.size * 1.7 * (q.w || 1) * Math.sqrt(hash(s.seed, i, j)), a = hash(s.seed, j, i) * 6.283;
+        ctx.globalAlpha = 0.45 + 0.5 * hash(i, s.seed, j);
+        ctx.beginPath(); ctx.arc(q.x + Math.cos(a) * r, q.y + Math.sin(a) * r, 0.6 + s.size * 0.12 * hash(j, i, s.seed), 0, 7); ctx.fill();
+      }
+    });
+  } else if (s.brush === 'dotted') {
+    ctx.fillStyle = s.color; ctx.shadowColor = s.color; ctx.shadowBlur = 12 * glow;
+    let carry = 0;
+    for (let i = 1; i < p.length; i++) {
+      const a = p[i - 1], b = p[i], d = Math.hypot(b.x - a.x, b.y - a.y);
+      const gap = s.size * 2.3 * ((a.w || 1) + (b.w || 1)) / 2;
+      let t = gap - carry;
+      while (t <= d) {
+        const x = a.x + (b.x - a.x) * t / d, y = a.y + (b.y - a.y) * t / d, w = (a.w || 1) + ((b.w || 1) - (a.w || 1)) * t / d;
+        ctx.beginPath(); ctx.arc(x, y, s.size * 0.55 * w, 0, 7); ctx.fill();
+        ctx.save(); ctx.shadowBlur = 0; ctx.fillStyle = lighten(s.color, 0.7); ctx.beginPath(); ctx.arc(x, y, s.size * 0.22 * w, 0, 7); ctx.fill(); ctx.restore();
+        t += gap;
+      }
+      carry = d - (t - gap);
+    }
+  } else if (s.brush === 'rainbow') {
+    const hue0 = (s.seed * 360) | 0;
+    for (const pass of [[3, 0.12, 30], [1.7, 0.4, 14], [1, 1, 6]]) {
+      if (pass[1] < 1 && glow <= 0) continue;
+      for (const c of chunks(p)) {
+        const col = `hsl(${(hue0 + c.len * 0.5) % 360} 100% 60%)`;
+        ctx.strokeStyle = col; ctx.shadowColor = col; ctx.lineWidth = s.size * pass[0] * c.w;
+        ctx.globalAlpha = pass[1] < 1 ? pass[1] * glow : 1; ctx.shadowBlur = pass[2] * glow;
+        smoothPath(ctx, c.seg); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 0.85; ctx.shadowBlur = 0; ctx.strokeStyle = '#fff';
+    for (const c of chunks(p)) { ctx.lineWidth = Math.max(1, s.size * 0.32 * c.w); smoothPath(ctx, c.seg); ctx.stroke(); }
+  } else {
+    ctx.shadowColor = s.color;
+    const passes = [[3, 0.12 * glow, 34 * glow, s.color], [1.7, 0.4 * glow, 16 * glow, s.color], [1, 1, 8 * glow, s.color], [0.38, 1, 0, lighten(s.color, 0.7)]];
+    const flat = uniform(p);
+    for (const [wk, alpha, blur, col] of passes) {
+      if (alpha <= 0) continue;
+      ctx.strokeStyle = col; ctx.globalAlpha = alpha; ctx.shadowBlur = blur;
+      if (flat) { ctx.lineWidth = Math.max(1.2, s.size * wk); smoothPath(ctx, p); ctx.stroke(); }
+      else for (const c of chunks(p)) { ctx.lineWidth = Math.max(1.2, s.size * wk * c.w); smoothPath(ctx, c.seg); ctx.stroke(); }
+    }
   }
-  path(ctx, p); ctx.strokeStyle = s.color; ctx.lineWidth = s.size; ctx.globalAlpha = 1; ctx.shadowBlur = 8 * glow; ctx.stroke();
-  path(ctx, p); ctx.strokeStyle = lighten(s.color, 0.7); ctx.lineWidth = Math.max(1.2, s.size * 0.38); ctx.shadowBlur = 0; ctx.stroke();
   ctx.restore();
 }
 function redraw() {
   ictx.clearRect(0, 0, W, H);
-  for (const s of S.strokes) drawStroke(ictx, s, S.glow);
+  for (const s of S.strokes) if (s !== S.cur) drawStroke(ictx, s, S.glow);
+}
+
+// ---------- mirror / kaleidoscope ----------
+function mirrorTransforms() {
+  const cx = W / 2, cy = H / 2;
+  if (S.mirror === 2) return [(p) => ({ ...p, x: 2 * cx - p.x })];
+  const out = [];
+  for (let k = 1; k < S.mirror; k++) {
+    const a = k * 2 * Math.PI / S.mirror, c = Math.cos(a), s = Math.sin(a);
+    out.push((p) => ({ ...p, x: cx + (p.x - cx) * c - (p.y - cy) * s, y: cy + (p.x - cx) * s + (p.y - cy) * c }));
+  }
+  return out;
 }
 
 // ---------- drawing ----------
-function beginStroke() { S.cur = { color: S.color, size: S.size, pts: [] }; S.strokes.push(S.cur); }
-function endStroke() { if (S.cur && S.cur.pts.length < 2) S.strokes.splice(S.strokes.indexOf(S.cur), 1); S.cur = null; redraw(); }
-function addPoint(x, y) {
+function beginStroke() {
+  S.cur = { color: S.color, size: S.size, brush: S.brush, seed: Math.random(), g: ++S.group, pts: [] };
+  S.strokes.push(S.cur); S.wSmooth = 1;
+}
+function endStroke() {
+  const s = S.cur;
+  S.cur = null;
+  if (!s) return;
+  const i = S.strokes.indexOf(s);
+  if (s.pts.length < 2) { if (i >= 0) S.strokes.splice(i, 1); redraw(); return; }
+  if (S.snap && s.brush !== 'spray') {
+    const shape = recognise(s.pts);
+    if (shape) { s.pts = shape.pts; toast('Snapped: ' + shape.name); sfx.snap(); spark(shape.pts[0].x, shape.pts[0].y, s.color, 14); }
+  }
+  if (S.mirror) for (const f of mirrorTransforms()) S.strokes.push({ ...s, seed: s.seed, pts: s.pts.map(f) });
+  if (S.game) S.game.drawn.push(s);
+  redraw();
+}
+function addPoint(x, y, w = 1) {
   const p = S.cur.pts, l = p[p.length - 1];
   if (l && Math.hypot(x - l.x, y - l.y) < 1.5) return;
-  p.push({ x, y });
-  spark(x, y, S.color, 2);
-  redraw();
+  p.push({ x, y, w });
+  spark(x, y, S.brush === 'rainbow' ? `hsl(${Math.random() * 360} 100% 60%)` : S.color, 2);
+}
+function undo() {
+  if (!S.strokes.length) return;
+  const g = S.strokes[S.strokes.length - 1].g;
+  S.strokes = S.strokes.filter(s => s.g !== g);
+  redraw(); sfx.lift();
 }
 function spark(x, y, color, n) {
   for (let i = 0; i < n; i++) S.particles.push({ x, y, vx: (Math.random() - 0.5) * 2.6, vy: (Math.random() - 0.5) * 2.6 - 0.3, life: 1, decay: 0.025 + Math.random() * 0.03, r: 1.5 + Math.random() * 2.5, color });
 }
 
-// erase: everything within the palm's circle is cut out; a line cut in the
+// erase: everything inside the palm's circle is cut out; a line cut in the
 // middle becomes two lines
 function eraseAt(cx, cy, r) {
   let hit = false;
@@ -278,7 +547,7 @@ function eraseAt(cx, cy, r) {
     }
     if (run.length >= 2) parts.push(run);
     if (parts.length === 1 && parts[0].length === s.pts.length) out.push(s);
-    else for (const pts of parts) out.push({ color: s.color, size: s.size, pts });
+    else for (const pts of parts) out.push({ ...s, pts });
   }
   if (hit) { S.strokes = out; redraw(); spark(cx, cy, '#ffffff', 1); if (Math.random() < 0.3) sfx.rub(); }
 }
@@ -288,11 +557,334 @@ function nearestStroke(x, y, max) {
   return best;
 }
 
-function save() {
+// ---------- shape snap ----------
+function pathLen(p) { let l = 0; for (let i = 1; i < p.length; i++) l += Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y); return l; }
+function rdp(p, eps) {
+  if (p.length < 3) return p.slice();
+  const a = p[0], b = p[p.length - 1], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1e-6;
+  let idx = -1, md = 0;
+  for (let i = 1; i < p.length - 1; i++) {
+    const d = L > 1e-3 ? Math.abs(dy * p[i].x - dx * p[i].y + b.x * a.y - b.y * a.x) / L : Math.hypot(p[i].x - a.x, p[i].y - a.y);
+    if (d > md) { md = d; idx = i; }
+  }
+  if (md <= eps) return [a, b];
+  return rdp(p.slice(0, idx + 1), eps).slice(0, -1).concat(rdp(p.slice(idx), eps));
+}
+function resampleEdges(verts, closed, w, step = 4) {
+  const out = [], v = closed ? verts.concat([verts[0]]) : verts;
+  for (let i = 0; i < v.length - 1; i++) {
+    const a = v[i], b = v[i + 1], n = Math.max(1, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / step));
+    for (let k = 0; k < n; k++) out.push({ x: a.x + (b.x - a.x) * k / n, y: a.y + (b.y - a.y) * k / n, w });
+  }
+  out.push({ ...v[v.length - 1], w });
+  return out;
+}
+function recognise(pts) {
+  if (pts.length < 8) return null;
+  const L = pathLen(pts); if (L < 50) return null;
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const D = Math.hypot(x1 - x0, y1 - y0);
+  const A = pts[0], B = pts[pts.length - 1], chord = Math.hypot(B.x - A.x, B.y - A.y);
+  const w = pts.reduce((a, p) => a + (p.w || 1), 0) / pts.length;
+  if (chord > 0.9 * L) return { name: 'line', pts: resampleEdges([A, B], false, w) };
+  if (chord > Math.max(30, 0.22 * L)) return null;              // open squiggle: leave it
+  // closed: circle or ellipse?
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2, ry = (y1 - y0) / 2;
+  const r = pts.map(p => Math.hypot((p.x - cx) / (rx || 1), (p.y - cy) / (ry || 1)));
+  const mean = r.reduce((a, b) => a + b, 0) / r.length;
+  const sd = Math.sqrt(r.reduce((a, b) => a + (b - mean) ** 2, 0) / r.length) / mean;
+  const loop = pts.concat([A]);
+  const poly = rdp(loop, D * 0.07); poly.pop();
+  if (sd < 0.1 && poly.length >= 5) {
+    const round = Math.abs(rx - ry) / Math.max(rx, ry) < 0.2, R = (rx + ry) / 2, out = [];
+    for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2; out.push({ x: cx + Math.cos(a) * (round ? R : rx), y: cy + Math.sin(a) * (round ? R : ry), w }); }
+    return { name: round ? 'circle' : 'ellipse', pts: out };
+  }
+  if (poly.length === 3) return { name: 'triangle', pts: resampleEdges(poly, true, w) };
+  if (poly.length === 4) {
+    const straight = poly.every((p, i) => { const q = poly[(i + 1) % 4], a = Math.abs(Math.atan2(q.y - p.y, q.x - p.x)) % (Math.PI / 2); return a < 0.26 || a > Math.PI / 2 - 0.26; });
+    if (straight) return { name: Math.abs((x1 - x0) - (y1 - y0)) / Math.max(x1 - x0, y1 - y0) < 0.15 ? 'square' : 'rectangle', pts: resampleEdges([{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }], true, w) };
+    return { name: 'four sides', pts: resampleEdges(poly, true, w) };
+  }
+  if (poly.length >= 5 && poly.length <= 12) return { name: poly.length === 10 ? 'star' : poly.length + ' sides', pts: resampleEdges(poly, true, w) };
+  return null;
+}
+
+// ---------- compositing (photo, recording, save) ----------
+function compose(ctx, w, h, photo) {
+  ctx.save();
+  ctx.fillStyle = '#08090c'; ctx.fillRect(0, 0, w, h);
+  if (photo && S.camLive && video.readyState >= 2) {
+    const vw = video.videoWidth, vh = video.videoHeight, s = Math.max(w / vw, h / vh);
+    ctx.save(); ctx.globalAlpha = 0.85; ctx.translate(w, 0); ctx.scale(-1, 1);
+    ctx.drawImage(video, (w - vw * s) / 2, (h - vh * s) / 2, vw * s, vh * s); ctx.restore();
+  } else ctx.drawImage(camC, 0, 0, w, h);
+  ctx.drawImage(ink, 0, 0, w, h);
+  if (!photo) ctx.drawImage(ui, 0, 0, w, h);
+  const fs = Math.max(11, Math.round(h * 0.022));
+  ctx.font = `600 ${fs}px ui-sans-serif, system-ui, sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 6;
+  ctx.fillText('Air draw · prithwirajmukherjee.netlify.app', Math.round(fs * 1.2), h - Math.round(fs * 1.2));
+  ctx.restore();
+}
+function sized() { const k = Math.min(1, 1280 / Math.max(W, H)) * Math.max(1, Math.min(DPR, 1280 / Math.max(W, H))); return [Math.round(W * k / 2) * 2, Math.round(H * k / 2) * 2]; }
+const stamp = () => new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
+
+function showPreview(kind, blob, ext) {
+  const url = URL.createObjectURL(blob);
+  const box = $('pvMedia'); box.innerHTML = '';
+  const el = document.createElement(kind === 'video' ? 'video' : 'img');
+  el.className = 'media'; el.src = url;
+  if (kind === 'video') { el.controls = true; el.autoplay = true; el.loop = true; el.playsInline = true; el.muted = false; }
+  box.appendChild(el);
+  $('pvTitle').textContent = kind === 'video' ? 'Your clip' : 'Your photo';
+  const name = `air-draw-${stamp()}.${ext}`;
+  $('pvDownload').href = url; $('pvDownload').download = name;
+  const file = new File([blob], name, { type: blob.type });
+  const can = navigator.canShare && navigator.canShare({ files: [file] });
+  $('pvShare').classList.toggle('hidden', !can);
+  $('pvShare').onclick = () => navigator.share({ files: [file], title: 'Air draw' }).catch(() => {});
+  $('pvNote').textContent = kind === 'video' && ext === 'webm' ? 'Saved as WebM. Most phones and editors play it; some apps want MP4.' : '';
+  openDlg('preview');
+}
+$('preview').addEventListener('click', (e) => { if (e.target.dataset.close !== undefined || e.target.id === 'preview') { const v = $('pvMedia').querySelector('video'); v && v.pause(); } });
+
+function saveDrawing() {
   const c = document.createElement('canvas'); c.width = ink.width; c.height = ink.height;
   const g = c.getContext('2d'); g.fillStyle = '#08090c'; g.fillRect(0, 0, c.width, c.height); g.drawImage(ink, 0, 0);
-  const a = document.createElement('a'); a.download = `air-draw-${Date.now()}.png`; a.href = c.toDataURL('image/png'); a.click();
+  const a = document.createElement('a'); a.download = `air-draw-${stamp()}.png`; a.href = c.toDataURL('image/png'); a.click();
   sfx.save();
+}
+
+function countdown(n, done) {
+  const el = $('count'); el.classList.remove('hidden');
+  const step = () => {
+    if (n === 0) { el.classList.add('hidden'); sfx.go(); done(); return; }
+    el.textContent = n; sfx.tick(); n--; setTimeout(step, 750);
+  };
+  step();
+}
+
+// ---------- photo ----------
+$('photo').onclick = () => {
+  if (S.rec || !$('count').classList.contains('hidden')) return;
+  countdown(3, () => {
+    const [w, h] = sized(), c = document.createElement('canvas'); c.width = w; c.height = h;
+    compose(c.getContext('2d'), w, h, true);
+    sfx.shutter(); const f = $('flash'); f.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.remove('on')));
+    c.toBlob((b) => b && setTimeout(() => showPreview('image', b, 'png'), 350), 'image/png');
+  });
+};
+
+// ---------- recorder ----------
+const MIMES = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+$('mic').onclick = async () => {
+  if (S.rec) { toast('Turn the mic on before you start recording'); return; }
+  S.mic = !S.mic; $('mic').classList.toggle('on', S.mic); $('mic').textContent = S.mic ? '🎙 Mic on' : '🎙 Mic off';
+};
+$('rec').onclick = () => {
+  if (S.rec) return stopRec();
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { toast('This browser can’t record. Try Chrome, Edge, Firefox or Safari 14.1+'); return; }
+  if (!$('count').classList.contains('hidden')) return;
+  countdown(3, startRec);
+};
+async function startRec() {
+  const [w, h] = sized(), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  compose(ctx, w, h, false);
+  const stream = c.captureStream(30);
+  let mic = null;
+  try {
+    const a = audio();
+    recDest = a.createMediaStreamDestination(); master.connect(recDest);
+    if (S.mic) {
+      mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      a.createMediaStreamSource(mic).connect(recDest);
+    }
+    stream.addTrack(recDest.stream.getAudioTracks()[0]);
+  } catch (err) { console.warn(err); if (S.mic) toast('No mic: recording without your voice'); }
+  const mime = MIMES.find(m => MediaRecorder.isTypeSupported(m)) || '';
+  let mr;
+  try { mr = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 5_000_000 } : undefined); }
+  catch (err) { console.warn(err); toast('Recording isn’t available here'); return; }
+  const chunks = [];
+  mr.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  mr.onstop = () => {
+    const type = mr.mimeType || mime || 'video/webm';
+    const blob = new Blob(chunks, { type });
+    mic && mic.getTracks().forEach(t => t.stop());
+    try { master.disconnect(recDest); } catch {}
+    recDest = null;
+    showPreview('video', blob, type.includes('mp4') ? 'mp4' : 'webm');
+  };
+  mr.start(500);
+  S.rec = { mr, ctx, w, h, t0: performance.now() };
+  $('rec').classList.add('recording');
+  toast('Recording. Press R or the button to stop');
+}
+function stopRec() {
+  if (!S.rec) return;
+  const r = S.rec; S.rec = null;
+  $('rec').classList.remove('recording'); $('recLabel').textContent = 'Record';
+  r.mr.state !== 'inactive' && r.mr.stop();
+  sfx.save();
+}
+function recFrame() {
+  const r = S.rec; if (!r) return;
+  compose(r.ctx, r.w, r.h, false);
+  const t = (performance.now() - r.t0) / 1000;
+  $('recLabel').textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')} / 1:00`;
+  if (t >= 60) stopRec();
+}
+
+// ---------- guestbook pin ----------
+const FINISHES = ['paper', 'ink', 'blue', 'butter', 'ember', 'forest', 'grape', 'lilac', 'mint', 'rose', 'sky'];
+const THEMES = ['waves', 'contour', 'orbit', 'stars', 'weave', 'bloom', 'rain', 'ripple', 'helix', 'plasma', 'bubbles', 'heart'];
+const FINISH_FOR = { '#ff4fd8': 'rose', '#4fe3ff': 'sky', '#8bff5a': 'mint', '#ffe14f': 'butter', '#ff5a5a': 'ember', '#a56bff': 'grape', '#ff9a3c': 'ember', '#ffffff': 'paper' };
+for (const f of FINISHES) { const o = document.createElement('option'); o.value = f; o.textContent = f[0].toUpperCase() + f.slice(1); $('pinFinish').appendChild(o); }
+// the guestbook keeps a signature as one SVG path in a 100 x 40 box, at most 1400 characters
+function toSign(strokes) {
+  const ss = strokes.filter(s => s.pts.length > 1);
+  const all = ss.flatMap(s => s.pts);
+  if (all.length < 4) return '';
+  const xs = all.map(p => p.x), ys = all.map(p => p.y);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), sw = Math.max(Math.max(...xs) - x0, 1), sh = Math.max(Math.max(...ys) - y0, 1);
+  const k = Math.min(96 / sw, 36 / sh), ox = (100 - sw * k) / 2, oy = (40 - sh * k) / 2;
+  const scaled = ss.map(s => s.pts.map(p => ({ x: ox + (p.x - x0) * k, y: oy + (p.y - y0) * k })));
+  const f = (v) => (Math.round(v * 10) / 10).toString();
+  for (let eps = 0.15; eps < 8; eps *= 1.4) {
+    const parts = scaled.map(p => rdp(p, eps)).filter(p => p.length > 1 && pathLen(p) > 0.6);
+    const d = parts.map(p => 'M' + p.map(q => f(q.x) + ' ' + f(q.y)).join('L')).join('');
+    if (d.length <= 1400) return d;
+  }
+  return '';
+}
+$('pin').onclick = () => {
+  const d = toSign(S.strokes);
+  if (!d) { toast('Draw something first, then pin it'); return; }
+  $('pinSig').setAttribute('d', d);
+  $('pinFinish').value = FINISH_FOR[S.color] || 'paper';
+  $('pinForm').classList.remove('hidden'); $('pinDone').classList.add('hidden'); $('pinErr').classList.add('hidden');
+  openDlg('pinDlg'); setTimeout(() => $('pinName').focus(), 50);
+};
+$('pinF').onsubmit = async (e) => {
+  e.preventDefault();
+  const name = $('pinName').value.trim(); if (!name) return;
+  const go = $('pinGo'); go.disabled = true; go.textContent = 'Pinning it up…';
+  const body = { name, reason: $('pinReason').value, note: $('pinNote').value.trim(), sign: $('pinSig').getAttribute('d'),
+    art: { theme: THEMES[Math.floor(Math.random() * THEMES.length)], seed: Math.floor(Math.random() * 997), finish: $('pinFinish').value } };
+  try {
+    const r = await fetch('/api/guestbook', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'The guestbook didn’t take it. Try again in a minute.');
+    $('pinForm').classList.add('hidden'); $('pinDone').classList.remove('hidden'); sfx.win();
+  } catch (err) { $('pinErr').textContent = err.message || 'Couldn’t reach the guestbook.'; $('pinErr').classList.remove('hidden'); }
+  go.disabled = false; go.textContent = 'Pin it to the wall';
+};
+
+// ---------- games ----------
+const best = (k) => +localStorage.getItem('airdraw.best.' + k) || 0;
+$('gamesBtn').onclick = () => { $('bestTrace').textContent = best('trace') ? best('trace') + ' / 500' : '–'; $('bestGuess').textContent = best('guess') || '–'; openDlg('gamesDlg'); };
+const SHAPES = {
+  circle: () => Array.from({ length: 73 }, (_, i) => { const a = i / 72 * Math.PI * 2; return [Math.cos(a), Math.sin(a)]; }),
+  square: () => [[-0.85, -0.85], [0.85, -0.85], [0.85, 0.85], [-0.85, 0.85], [-0.85, -0.85]],
+  triangle: () => [[0, -0.95], [0.95, 0.75], [-0.95, 0.75], [0, -0.95]],
+  star: () => Array.from({ length: 11 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 0.42 : 1; return [Math.cos(a) * r, Math.sin(a) * r]; }),
+  heart: () => Array.from({ length: 81 }, (_, i) => { const t = i / 80 * Math.PI * 2; return [16 * Math.sin(t) ** 3 / 17, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17]; }),
+  spiral: () => Array.from({ length: 120 }, (_, i) => { const t = i / 119, a = t * Math.PI * 5; return [Math.cos(a) * t, Math.sin(a) * t]; }),
+  zigzag: () => [[-1, 0.4], [-0.6, -0.4], [-0.2, 0.4], [0.2, -0.4], [0.6, 0.4], [1, -0.4]],
+  infinity: () => Array.from({ length: 97 }, (_, i) => { const t = i / 96 * Math.PI * 2, d = 1 + Math.sin(t) ** 2; return [Math.cos(t) / d, Math.sin(t) * Math.cos(t) / d * 1.3]; }),
+};
+const WORDS = ['cat', 'house', 'sun', 'tree', 'fish', 'star', 'car', 'boat', 'flower', 'moon', 'cloud', 'apple', 'pizza', 'rocket', 'umbrella', 'ice cream', 'guitar', 'glasses', 'key', 'bird', 'snake', 'rainbow', 'mountain', 'cup of chai', 'kite', 'cricket bat', 'mango', 'lightning', 'crown', 'ghost', 'spider', 'balloon', 'clock', 'phone', 'book', 'butterfly', 'eye', 'hat', 'shoe', 'chair', 'lamp', 'camera', 'bicycle', 'banana', 'train', 'snowman', 'anchor', 'diamond', 'flag', 'bell', 'candle', 'leaf', 'mushroom', 'cactus', 'dinosaur', 'robot', 'castle', 'whale', 'Eiffel Tower', 'samosa'];
+
+function gameUI(cfg) {
+  $('game').classList.remove('hidden');
+  for (const id of ['gWord', 'gPeek', 'gGot', 'gSkip', 'gDone']) $(id).classList.toggle('hidden', !cfg.includes(id));
+}
+function bigMsg(k, v, ms = 1400) {
+  $('bigK').textContent = k; $('bigV').textContent = v; $('big').classList.remove('hidden');
+  clearTimeout(bigMsg.t); bigMsg.t = setTimeout(() => $('big').classList.add('hidden'), ms);
+}
+function startGame(kind) {
+  closeDlg('gamesDlg');
+  S.saved = S.strokes; S.strokes = []; redraw();
+  const g = S.game = { kind, drawn: [], score: 0, round: 0, t: 0, shapes: Object.keys(SHAPES).sort(() => Math.random() - 0.5).slice(0, 5), words: WORDS.slice().sort(() => Math.random() - 0.5), wi: 0, pause: 0 };
+  if (kind === 'trace') { $('gTitle').textContent = 'Trace it'; gameUI(['gDone']); nextTrace(); }
+  else { $('gTitle').textContent = 'Draw this'; gameUI(['gWord', 'gPeek', 'gGot', 'gSkip']); g.t = 90; nextWord(true); }
+  updateGameBar();
+}
+function endGame(show = true) {
+  const g = S.game; if (!g) return;
+  S.game = null; $('game').classList.add('hidden'); $('gWord').classList.add('hidden');
+  if (show) {
+    const k = g.kind, sc = g.score, prev = best(k), top = sc > prev;
+    if (top) localStorage.setItem('airdraw.best.' + k, sc);
+    bigMsg(top ? 'New best!' : k === 'trace' ? 'Final score' : 'Words guessed', k === 'trace' ? `${sc} / 500` : String(sc), 2600);
+    top ? sfx.win() : sfx.save();
+  }
+  S.strokes = S.saved || []; S.saved = null; redraw();
+}
+$('gQuit').onclick = () => endGame(false);
+$('playTrace').onclick = () => startGame('trace');
+$('playGuess').onclick = () => startGame('guess');
+function traceTarget(name) {
+  const R = Math.min(W, H) * 0.26, cx = W / 2, cy = H / 2 + 10;
+  const raw = SHAPES[name]().map(([x, y]) => ({ x: cx + x * R, y: cy + y * R }));
+  const dense = []; for (let i = 0; i < raw.length - 1; i++) { const a = raw[i], b = raw[i + 1], n = Math.max(1, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 6)); for (let k = 0; k < n; k++) dense.push({ x: a.x + (b.x - a.x) * k / n, y: a.y + (b.y - a.y) * k / n }); }
+  dense.push(raw[raw.length - 1]);
+  return { name, pts: dense, R };
+}
+function nextTrace() {
+  const g = S.game;
+  if (g.round >= g.shapes.length) return endGame(true);
+  g.target = traceTarget(g.shapes[g.round]); g.round++; g.t = 14; g.drawn = []; S.strokes = []; redraw();
+  bigMsg('Round ' + g.round + ' of 5', g.target.name, 1100); sfx.tick();
+}
+function scoreTrace() {
+  const g = S.game, T = g.target.pts, P = g.drawn.flatMap(s => s.pts).concat(S.cur ? S.cur.pts : []);
+  if (P.length < 6) return 0;
+  const tol = Math.max(16, g.target.R * 0.09), near = (p, set, t) => set.some(q => (q.x - p.x) ** 2 + (q.y - p.y) ** 2 < t * t);
+  const cov = T.filter(p => near(p, P, tol)).length / T.length;
+  const prec = P.filter(p => near(p, T, tol * 1.4)).length / P.length;
+  return Math.round(100 * (0.6 * cov + 0.4 * prec));
+}
+function finishTrace() {
+  const g = S.game; if (!g || g.kind !== 'trace' || g.pause) return;
+  if (S.cur) endStroke();
+  const sc = scoreTrace(); g.score += sc; g.pause = 1.3;
+  bigMsg(g.target.name, sc + ' / 100', 1200); sc >= 70 ? sfx.win() : sc >= 40 ? sfx.save() : sfx.miss();
+  updateGameBar();
+}
+$('gDone').onclick = finishTrace;
+function nextWord(first) {
+  const g = S.game; g.word = g.words[g.wi++ % g.words.length]; S.strokes = []; g.drawn = []; redraw();
+  $('gWord').textContent = '• • •';
+  bigMsg(first ? 'Your word (only you look!)' : 'Next word', g.word, 1800);
+}
+$('gGot').onclick = () => { const g = S.game; if (!g) return; g.score++; sfx.win(); toast('+1'); nextWord(); updateGameBar(); };
+$('gSkip').onclick = () => { if (!S.game) return; sfx.miss(); nextWord(); };
+const peek = (on) => { if (S.game && S.game.kind === 'guess') $('gWord').textContent = on ? S.game.word : '• • •'; };
+for (const [ev, on] of [['pointerdown', 1], ['pointerup', 0], ['pointerleave', 0], ['pointercancel', 0]]) $('gPeek').addEventListener(ev, () => peek(on));
+function updateGameBar() {
+  const g = S.game; if (!g) return;
+  $('gTime').textContent = Math.max(0, Math.ceil(g.t)) + 's';
+  $('gScore').textContent = g.kind === 'trace' ? `Round ${g.round}/5 · ${g.score} pts` : `${g.score} guessed`;
+}
+function gameTick(dt) {
+  const g = S.game; if (!g) return;
+  if (g.pause > 0) { g.pause -= dt; if (g.pause <= 0) { g.pause = 0; nextTrace(); } updateGameBar(); return; }
+  const before = Math.ceil(g.t);
+  g.t -= dt;
+  if (Math.ceil(g.t) !== before && g.t <= 5 && g.t > 0) sfx.tick();
+  if (g.t <= 0) { if (g.kind === 'trace') finishTrace(); else endGame(true); }
+  updateGameBar();
+}
+function drawGuide() {
+  const g = S.game; if (!g || g.kind !== 'trace' || !g.target) return;
+  const p = g.target.pts;
+  uctx.save(); uctx.setLineDash([3, 9]); uctx.lineCap = 'round'; uctx.strokeStyle = 'rgba(255,255,255,.55)'; uctx.lineWidth = 3;
+  uctx.beginPath(); uctx.moveTo(p[0].x, p[0].y); for (const q of p) uctx.lineTo(q.x, q.y); uctx.stroke();
+  uctx.setLineDash([]); uctx.fillStyle = 'rgba(255,255,255,.9)'; uctx.beginPath(); uctx.arc(p[0].x, p[0].y, 6, 0, 7); uctx.fill(); uctx.restore();
 }
 
 // ---------- hand tracking ----------
@@ -356,14 +948,15 @@ $('start').onclick = async () => {
         minHandDetectionConfidence: 0.6, minHandPresenceConfidence: 0.6, minTrackingConfidence: 0.5 });
       try { landmarker = await mod.HandLandmarker.createFromOptions(files, opts('GPU')); }
       catch { landmarker = await mod.HandLandmarker.createFromOptions(files, opts('CPU')); }
+      S.camLive = true;
     }
     document.body.classList.remove('mouse');
-    $('intro').classList.add('hidden'); $('card').classList.remove('loading');
+    if (S.camMode === 2) { S.camMode = 0; $('camMode').textContent = CAM_LABEL[0]; }
+    closeDlg('intro'); $('card').classList.remove('loading');
     $('start').disabled = false; $('start').textContent = 'Back to drawing';
-    $('note').textContent = 'Hand tracking runs in your browser. The video never leaves your device.';
+    $('note').textContent = 'Hand tracking runs in your browser. The video never leaves your device unless you save or share it.';
     hud('none'); S.gesture = 'none';
-    sfx.save();
-    if (!S.started) { S.started = true; requestAnimationFrame(loop); }
+    sfx.save(); begin();
   } catch (err) {
     console.warn(err);
     $('card').classList.remove('loading');
@@ -372,9 +965,10 @@ $('start').onclick = async () => {
     $('note').classList.add('err');
   }
 };
+function begin() { if (!S.started) { S.started = true; lastT = performance.now(); requestAnimationFrame(loop); } }
 
 const BONES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
-function drawHand(P, g) {
+function drawHand(P) {
   uctx.save();
   uctx.strokeStyle = 'rgba(255,255,255,.28)'; uctx.lineWidth = 1.5;
   uctx.beginPath(); for (const [a, b] of BONES) { uctx.moveTo(P[a].x, P[a].y); uctx.lineTo(P[b].x, P[b].y); } uctx.stroke();
@@ -385,26 +979,39 @@ function drawHand(P, g) {
   uctx.restore();
 }
 
-function loop() {
+let lastT = 0;
+function loop(now) {
   requestAnimationFrame(loop);
+  const dt = Math.min(0.1, (now - lastT) / 1000 || 0); lastT = now;
   // camera backdrop
   cctx.clearRect(0, 0, W, H);
   const ca = CAM_ALPHA[S.camMode];
-  if (ca > 0 && video.readyState >= 2) {
+  if (ca > 0 && S.camLive && video.readyState >= 2) {
     const vw = video.videoWidth, vh = video.videoHeight, s = Math.max(W / vw, H / vh);
     cctx.save(); cctx.globalAlpha = ca; cctx.translate(W, 0); cctx.scale(-1, 1);
     cctx.drawImage(video, (W - vw * s) / 2, (H - vh * s) / 2, vw * s, vh * s); cctx.restore();
   }
   uctx.clearRect(0, 0, W, H);
-  if (landmarker && video.readyState >= 2 && video.currentTime !== lastVideoT && $('intro').classList.contains('hidden')) {
+  drawGuide();
+  if (landmarker && video.readyState >= 2 && video.currentTime !== lastVideoT && !dlgOpen()) {
     lastVideoT = video.currentTime;
     const res = landmarker.detectForVideo(video, performance.now());
     S.hand = res.landmarks && res.landmarks[0] ? res.landmarks[0] : null;
     S.raw = S.hand ? classify(S.hand) : 'none';
     settle(S.raw);
   }
-  if (S.hand && S.gesture !== 'none') act(S.hand);
-  else if (S.gesture === 'none' && S.cur) endStroke();
+  if (S.hand && S.gesture !== 'none' && !document.body.classList.contains('mouse')) act(S.hand);
+  else if (S.gesture === 'none' && S.cur && !document.body.classList.contains('mouse')) endStroke();
+  // the line being drawn, and its mirror copies, live
+  if (S.cur && S.cur.pts.length > 1) {
+    drawStroke(uctx, S.cur, S.glow);
+    if (S.mirror) for (const f of mirrorTransforms()) drawStroke(uctx, { ...S.cur, pts: S.cur.pts.map(f) }, S.glow);
+  }
+  if (S.mirror) {
+    uctx.save(); uctx.strokeStyle = 'rgba(255,255,255,.08)'; uctx.setLineDash([4, 10]); uctx.beginPath();
+    for (let k = 0; k < (S.mirror === 2 ? 1 : S.mirror); k++) { const a = S.mirror === 2 ? Math.PI / 2 : k * Math.PI * 2 / S.mirror - Math.PI / 2; uctx.moveTo(W / 2, H / 2); uctx.lineTo(W / 2 + Math.cos(a) * 2000, H / 2 + Math.sin(a) * 2000); if (S.mirror === 2) { uctx.moveTo(W / 2, H / 2); uctx.lineTo(W / 2, -2000); } }
+    uctx.stroke(); uctx.restore();
+  }
   // sparks
   for (let i = S.particles.length - 1; i >= 0; i--) {
     const p = S.particles[i];
@@ -413,25 +1020,31 @@ function loop() {
     uctx.save(); uctx.globalAlpha = p.life * 0.8; uctx.fillStyle = p.color; uctx.shadowColor = p.color; uctx.shadowBlur = 10;
     uctx.beginPath(); uctx.arc(p.x, p.y, p.r, 0, 7); uctx.fill(); uctx.restore();
   }
+  gameTick(dt);
+  recFrame();
 }
 
 function act(L) {
   const P = L.map(toScreen);
-  drawHand(P, S.gesture);
+  drawHand(P);
   const g = S.gesture;
   if (g === 'draw') {
     const tip = P[8];
+    const span = Math.hypot(P[0].x - P[9].x, P[0].y - P[9].y);
     // fresh gesture: let the finger settle before the line starts
-    if (!S.smooth || performance.now() - S.since < 180) { S.smooth = { ...tip }; }
+    if (!S.smooth || performance.now() - S.since < 180) { S.smooth = { ...tip }; S.depthRef = span; }
     else {
       const d = Math.hypot(tip.x - S.smooth.x, tip.y - S.smooth.y);
       const k = Math.min(0.85, 0.3 + d / 90);           // steadier when slow, keeps up when fast
       S.smooth.x += (tip.x - S.smooth.x) * k; S.smooth.y += (tip.y - S.smooth.y) * k;
-      if (!S.cur) beginStroke();
-      addPoint(S.smooth.x, S.smooth.y);
+      if (!S.cur) { beginStroke(); S.depthRef = span; }
+      let w = 1;
+      if (S.depth) { const want = Math.min(2.6, Math.max(0.35, (span / (S.depthRef || span)) ** 1.6)); S.wSmooth += (want - S.wSmooth) * 0.25; w = S.wSmooth; }
+      addPoint(S.smooth.x, S.smooth.y, w);
     }
+    const ring = S.size / 2 * (S.depth ? S.wSmooth : 1) + 7;
     uctx.save(); uctx.strokeStyle = S.color; uctx.fillStyle = S.color; uctx.shadowColor = S.color; uctx.shadowBlur = 12;
-    uctx.globalAlpha = 0.6; uctx.lineWidth = 1.5; uctx.beginPath(); uctx.arc(S.smooth.x, S.smooth.y, S.size / 2 + 7, 0, 7); uctx.stroke();
+    uctx.globalAlpha = 0.6; uctx.lineWidth = 1.5; uctx.beginPath(); uctx.arc(S.smooth.x, S.smooth.y, ring, 0, 7); uctx.stroke();
     uctx.globalAlpha = 1; uctx.beginPath(); uctx.arc(S.smooth.x, S.smooth.y, 3.2, 0, 7); uctx.fill(); uctx.restore();
     return;
   }
@@ -452,7 +1065,7 @@ function act(L) {
       if (Math.hypot(dx, dy) < 140) for (const p of s.pts) { p.x += dx; p.y += dy; }
       redraw();
       uctx.save(); uctx.setLineDash([8, 8]); uctx.strokeStyle = 'rgba(255,213,79,.45)'; uctx.lineWidth = s.size + 12; uctx.lineCap = uctx.lineJoin = 'round';
-      path(uctx, s.pts); uctx.stroke(); uctx.restore();
+      smoothPath(uctx, s.pts); uctx.stroke(); uctx.restore();
     }
     S.grab.last = at;
     uctx.save(); uctx.strokeStyle = 'rgba(255,213,79,.85)'; uctx.fillStyle = 'rgba(255,213,79,.12)'; uctx.lineWidth = 2;
@@ -460,31 +1073,32 @@ function act(L) {
   }
 }
 
-// ---------- mouse / touch ----------
+// ---------- mouse / touch / pen ----------
 $('mouse').onclick = () => {
   document.body.classList.add('mouse');
-  $('intro').classList.add('hidden');
+  closeDlg('intro');
   S.camMode = 2; $('camMode').textContent = CAM_LABEL[2];
-  hud('mouse');
-  if (!S.started) { S.started = true; requestAnimationFrame(loop); }
+  hud('mouse'); begin();
 };
-pad.onpointerdown = (e) => { pad.setPointerCapture(e.pointerId); beginStroke(); addPoint(e.clientX, e.clientY); hud('draw'); sfx.draw(); };
-pad.onpointermove = (e) => { if (S.cur) addPoint(e.clientX, e.clientY); };
-pad.onpointerup = pad.onpointercancel = () => { if (S.cur) { endStroke(); hud('mouse'); } };
+pad.onpointerdown = (e) => { pad.setPointerCapture(e.pointerId); beginStroke(); addPoint(e.clientX, e.clientY, pw(e)); hud('draw'); sfx.draw(); };
+pad.onpointermove = (e) => { if (S.cur) for (const ev of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) addPoint(ev.clientX, ev.clientY, pw(ev)); };
+pad.onpointerup = pad.onpointercancel = () => { if (S.cur) { endStroke(); hud('mouse'); sfx.lift(); } };
+// with a pen, pressure is the depth
+const pw = (e) => (S.depth && e.pointerType === 'pen' && e.pressure > 0 ? Math.min(2.6, Math.max(0.35, e.pressure * 2)) : 1);
 
 resize();
-if (new URLSearchParams(location.search).has('test')) window.__air = { S, classify, settle, act, toScreen, uctx };
+if (new URLSearchParams(location.search).has('test')) window.__air = { S, classify, settle, act, recognise, toSign, endStroke, beginStroke, addPoint, redraw, startGame, endGame, scoreTrace, finishTrace, cycleMirror, setBrush, compose };
 
 // ?demo: draws by itself, for the playground clip (paths are 0..1 of the screen)
 if (new URLSearchParams(location.search).has('demo')) {
-  $('intro').classList.add('hidden'); S.camMode = 2;
-  document.querySelector('.top').style.visibility = 'hidden'; $('hud').style.visibility = 'hidden';
+  closeDlg('intro'); S.camMode = 2;
+  for (const el of document.querySelectorAll('.top, .hud, .panel.l')) el.style.visibility = 'hidden';
   window.__demo = (paths, upto = Infinity) => {
     S.strokes.length = 0;
     let left = upto, tip = null;
     for (const p of paths) {
       if (left < 2) break;
-      const s = { color: S.color, size: S.size, pts: p.slice(0, left).map(([x, y]) => ({ x: x * W, y: y * H })) };
+      const s = { color: S.color, size: S.size, brush: 'neon', seed: 0.3, g: 1, pts: p.slice(0, left).map(([x, y]) => ({ x: x * W, y: y * H, w: 1 })) };
       S.strokes.push(s); left -= p.length; tip = s.pts[s.pts.length - 1];
     }
     redraw(); return tip && { x: tip.x / W, y: tip.y / H };
