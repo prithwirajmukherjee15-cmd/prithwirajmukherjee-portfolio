@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<title>Air draw · Prithwiraj Mukherjee</title>
+<meta name="description" content="Write in the air with your finger. Your webcam tracks your hand and the raised index finger is the pen.">
+<style>
+  :root { --ink: #ff4fd8; --bg: #08090c; --panel: rgba(18, 20, 26, .78); --line: rgba(255,255,255,.12); --txt: #eceef2; --mut: #9aa0ab; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--txt); font: 14px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  video, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  video { transform: scaleX(-1); filter: brightness(.55) saturate(.8); }
+  body.nocam video { display: none; }
+  #ink, #hand { pointer-events: none; }
+  #pad { touch-action: none; cursor: crosshair; }
+  body.cam #pad { pointer-events: none; }
+
+  .panel { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); width: 76px; padding: 12px 10px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(14px); display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 5; }
+  .panel h6 { margin: 0; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); font-weight: 600; }
+  .sw { display: grid; grid-template-columns: repeat(2, 22px); gap: 7px; }
+  .sw button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; background: var(--c); box-shadow: 0 0 10px var(--c); cursor: pointer; padding: 0; }
+  .sw button.on { border-color: #fff; }
+  input[type=range] { writing-mode: vertical-lr; direction: rtl; width: 22px; height: 84px; accent-color: #fff; }
+  .val { font-size: 10px; color: var(--mut); margin-top: -6px; }
+  .tool { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--txt); cursor: pointer; display: grid; place-items: center; }
+  .tool:hover { background: rgba(255,255,255,.14); }
+  .tool svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .top { position: fixed; left: 18px; top: 16px; display: flex; align-items: center; gap: 12px; z-index: 5; }
+  .top a { color: var(--txt); text-decoration: none; padding: 8px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+  .status { padding: 8px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--mut); backdrop-filter: blur(10px); }
+  .status b { color: var(--txt); font-weight: 600; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #666; margin-right: 7px; vertical-align: 1px; }
+  .dot.live { background: #39e58c; box-shadow: 0 0 8px #39e58c; }
+  .dot.draw { background: var(--ink); box-shadow: 0 0 8px var(--ink); }
+
+  .intro { position: fixed; inset: 0; display: grid; place-items: center; z-index: 10; background: radial-gradient(ellipse at center, rgba(8,9,12,.6), rgba(8,9,12,.95)); }
+  .intro .card { max-width: 440px; margin: 20px; padding: 28px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(16px); text-align: center; }
+  .intro h1 { margin: 0 0 8px; font-size: 34px; letter-spacing: -.02em; text-shadow: 0 0 18px var(--ink); }
+  .intro p { margin: 0 0 14px; color: var(--mut); }
+  .intro ul { text-align: left; color: var(--txt); margin: 0 0 20px; padding-left: 20px; }
+  .intro li { margin: 5px 0; }
+  .btn { display: inline-block; border: 0; border-radius: 999px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; background: #fff; color: #111; }
+  .btn.ghost { background: transparent; color: var(--txt); border: 1px solid var(--line); margin-left: 8px; }
+  .intro small { display: block; margin-top: 14px; color: var(--mut); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="cam" playsinline muted></video>
+  <canvas id="ink"></canvas>
+  <canvas id="hand"></canvas>
+  <canvas id="pad"></canvas>
+</div>
+
+<div class="top">
+  <a href="/playground/">‹ Playground</a>
+  <div class="status" id="status"><span class="dot" id="dot"></span><b id="mode">Starting</b></div>
+</div>
+
+<aside class="panel" aria-label="Brush">
+  <h6>Colour</h6>
+  <div class="sw" id="sw"></div>
+  <h6>Size</h6>
+  <input id="size" type="range" min="2" max="24" value="7" aria-label="Line thickness">
+  <div class="val" id="sizeV">7px</div>
+  <h6>Glow</h6>
+  <input id="glow" type="range" min="0" max="100" value="65" aria-label="Glow">
+  <div class="val" id="glowV">65%</div>
+  <button class="tool" id="undo" title="Undo (Z)"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button class="tool" id="clear" title="Clear (C)"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg></button>
+  <button class="tool" id="save" title="Save PNG (S)"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></button>
+</aside>
+
+<div class="intro" id="intro">
+  <div class="card">
+    <h1>Air draw</h1>
+    <p>Write in the air. Your webcam watches your hand and your raised index finger is the pen.</p>
+    <ul>
+      <li><b>Index finger up</b>: draw</li>
+      <li><b>Two fingers up</b>: move without drawing</li>
+      <li><b>Pinch</b> thumb and index: lift the pen</li>
+      <li><b>Open palm</b>, held for a second: clear</li>
+    </ul>
+    <button class="btn" id="start">Turn on camera</button><button class="btn ghost" id="mouse">Draw with mouse</button>
+    <small>The video never leaves your device: hand tracking runs in the browser.</small>
+  </div>
+</div>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const COLORS = ['#ff4fd8', '#4fe3ff', '#8bff5a', '#ffe14f', '#ff5a5a', '#a56bff', '#ff9a3c', '#ffffff'];
+const ink = $('ink'), hand = $('hand'), pad = $('pad'), video = $('cam');
+const ictx = ink.getContext('2d'), hctx = hand.getContext('2d');
+let W = 0, H = 0, DPR = Math.min(2, devicePixelRatio || 1);
+const brush = { color: COLORS[0], size: 7, glow: 0.65 };
+const strokes = [];
+let cur = null;
+
+// ---------- UI ----------
+for (const c of COLORS) {
+  const b = document.createElement('button');
+  b.style.setProperty('--c', c); b.title = c; b.ariaLabel = 'Colour ' + c;
+  if (c === brush.color) b.classList.add('on');
+  b.onclick = () => { brush.color = c; document.documentElement.style.setProperty('--ink', c); for (const x of $('sw').children) x.classList.toggle('on', x === b); };
+  $('sw').appendChild(b);
+}
+$('size').oninput = (e) => { brush.size = +e.target.value; $('sizeV').textContent = brush.size + 'px'; };
+$('glow').oninput = (e) => { brush.glow = e.target.value / 100; $('glowV').textContent = e.target.value + '%'; redraw(); };
+$('undo').onclick = () => { strokes.pop(); redraw(); };
+$('clear').onclick = () => { strokes.length = 0; redraw(); };
+$('save').onclick = save;
+addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase();
+  if (k === 'z') $('undo').click(); else if (k === 'c') $('clear').click(); else if (k === 's') save();
+});
+function setStatus(text, kind) { $('mode').textContent = text; $('dot').className = 'dot ' + (kind || ''); }
+
+// ---------- canvas ----------
+function resize() {
+  W = innerWidth; H = innerHeight;
+  for (const c of [ink, hand, pad]) { c.width = W * DPR; c.height = H * DPR; }
+  ictx.setTransform(DPR, 0, 0, DPR, 0, 0); hctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  redraw();
+}
+addEventListener('resize', resize);
+
+function drawStroke(ctx, s) {
+  const p = s.pts;
+  if (p.length < 2) return;
+  ctx.save();
+  ctx.lineCap = ctx.lineJoin = 'round';
+  // neon: a wide coloured glow, then the colour, then a hot white core
+  const pass = (width, color, blur, alpha) => {
+    ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width;
+    ctx.shadowColor = s.color; ctx.shadowBlur = blur;
+    ctx.beginPath(); ctx.moveTo(p[0].x * W, p[0].y * H);
+    for (let i = 1; i < p.length - 1; i++) {
+      const mx = (p[i].x + p[i + 1].x) / 2, my = (p[i].y + p[i + 1].y) / 2;
+      ctx.quadraticCurveTo(p[i].x * W, p[i].y * H, mx * W, my * H);
+    }
+    const l = p[p.length - 1]; ctx.lineTo(l.x * W, l.y * H);
+    ctx.stroke();
+  };
+  if (s.glow > 0) pass(s.size * 1.6, s.color, 28 * s.glow, 0.55 * s.glow);
+  pass(s.size, s.color, 12 * s.glow, 1);
+  pass(Math.max(1.2, s.size * 0.38), '#ffffff', 0, 0.85);
+  ctx.restore();
+}
+function redraw() {
+  ictx.clearRect(0, 0, W, H);
+  for (const s of strokes) { s.glow = brush.glow; drawStroke(ictx, s); }
+}
+function begin() { cur = { color: brush.color, size: brush.size, glow: brush.glow, pts: [] }; strokes.push(cur); }
+function end() { if (cur && cur.pts.length < 2) strokes.pop(); cur = null; }
+function add(x, y) {
+  const p = cur.pts, l = p[p.length - 1];
+  if (l && Math.hypot((x - l.x) * W, (y - l.y) * H) < 1.5) return;
+  p.push({ x, y });
+  redraw();
+}
+
+function save() {
+  const c = document.createElement('canvas'); c.width = ink.width; c.height = ink.height;
+  const g = c.getContext('2d'); g.fillStyle = '#08090c'; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(ink, 0, 0);
+  const a = document.createElement('a'); a.download = 'air-draw.png'; a.href = c.toDataURL('image/png'); a.click();
+}
+
+// ---------- mouse / touch fallback ----------
+function useMouse() {
+  document.body.classList.add('nocam'); document.body.classList.remove('cam');
+  $('intro').classList.add('hidden');
+  setStatus('Mouse mode', 'live');
+  pad.onpointerdown = (e) => { pad.setPointerCapture(e.pointerId); begin(); add(e.clientX / W, e.clientY / H); setStatus('Drawing', 'draw'); };
+  pad.onpointermove = (e) => { if (cur) add(e.clientX / W, e.clientY / H); };
+  pad.onpointerup = pad.onpointercancel = () => { end(); setStatus('Mouse mode', 'live'); };
+}
+$('mouse').onclick = useMouse;
+
+// ---------- hand tracking ----------
+const VISION = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+let landmarker = null, lastVideoT = -1;
+const sm = { x: 0, y: 0, ok: false };
+let palmSince = 0, pose = 'none';
+
+$('start').onclick = async () => {
+  $('start').textContent = 'Starting…'; $('start').disabled = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, facingMode: 'user' }, audio: false });
+    video.srcObject = stream; await video.play();
+    setStatus('Loading hand tracking');
+    const { FilesetResolver, HandLandmarker } = await import(VISION + '/vision_bundle.mjs');
+    const files = await FilesetResolver.forVisionTasks(VISION + '/wasm');
+    landmarker = await HandLandmarker.createFromOptions(files, {
+      baseOptions: { modelAssetPath: MODEL, delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 1,
+      minHandDetectionConfidence: 0.6, minTrackingConfidence: 0.5,
+    });
+    document.body.classList.add('cam');
+    $('intro').classList.add('hidden');
+    setStatus('Show your hand', 'live');
+    requestAnimationFrame(loop);
+  } catch (err) {
+    console.warn(err);
+    $('start').textContent = 'Camera unavailable';
+    setTimeout(useMouse, 900);
+  }
+};
+
+// map a landmark (normalised to the video frame) to the screen, mirrored and
+// matching object-fit: cover
+function toScreen(lm) {
+  const vw = video.videoWidth, vh = video.videoHeight;
+  const s = Math.max(W / vw, H / vh), dw = vw * s, dh = vh * s;
+  const x = (1 - lm.x) * dw - (dw - W) / 2, y = lm.y * dh - (dh - H) / 2;
+  return { x: x / W, y: y / H };
+}
+const up = (L, tip, pip) => L[tip].y < L[pip].y - 0.02;
+function classify(L) {
+  const index = up(L, 8, 6), middle = up(L, 12, 10), ring = up(L, 16, 14), pinky = up(L, 20, 18);
+  const scale = Math.hypot(L[0].x - L[9].x, L[0].y - L[9].y);
+  const pinch = Math.hypot(L[4].x - L[8].x, L[4].y - L[8].y) / scale < 0.32;
+  if (pinch) return 'pinch';
+  if (index && middle && ring && pinky) return 'palm';
+  if (index && middle) return 'hover';
+  if (index) return 'draw';
+  return 'none';
+}
+
+function loop() {
+  requestAnimationFrame(loop);
+  if (!landmarker || video.readyState < 2 || video.currentTime === lastVideoT) return;
+  lastVideoT = video.currentTime;
+  const res = landmarker.detectForVideo(video, performance.now());
+  hctx.clearRect(0, 0, W, H);
+  const L = res.landmarks && res.landmarks[0];
+  if (!L) { if (cur) end(); sm.ok = false; palmSince = 0; setStatus('Show your hand', 'live'); return; }
+
+  // faint skeleton dots
+  hctx.fillStyle = 'rgba(255,255,255,.55)';
+  for (const p of L) { const s = toScreen(p); hctx.beginPath(); hctx.arc(s.x * W, s.y * H, 2.2, 0, 7); hctx.fill(); }
+
+  const tip = toScreen(L[8]);
+  // smoothing: steadier when slow, responsive when fast
+  if (!sm.ok) { sm.x = tip.x; sm.y = tip.y; sm.ok = true; }
+  const d = Math.hypot((tip.x - sm.x) * W, (tip.y - sm.y) * H);
+  const k = Math.min(1, 0.25 + d / 60);
+  sm.x += (tip.x - sm.x) * k; sm.y += (tip.y - sm.y) * k;
+
+  pose = classify(L);
+  if (pose === 'palm') {
+    if (cur) end();
+    palmSince = palmSince || performance.now();
+    const held = (performance.now() - palmSince) / 1000;
+    setStatus(held > 0.3 ? `Hold to clear… ${Math.max(0, 1.2 - held).toFixed(1)}s` : 'Open palm', 'live');
+    if (held > 1.2 && strokes.length) { strokes.length = 0; redraw(); palmSince = 0; setStatus('Cleared', 'live'); }
+  } else palmSince = 0;
+
+  if (pose === 'draw') {
+    if (!cur) begin();
+    add(sm.x, sm.y);
+    setStatus('Drawing', 'draw');
+  } else {
+    if (cur) end();
+    if (pose !== 'palm') setStatus(pose === 'hover' ? 'Moving' : pose === 'pinch' ? 'Pen lifted' : 'Raise your index finger', 'live');
+  }
+
+  // the pen tip
+  hctx.save();
+  hctx.fillStyle = pose === 'draw' ? brush.color : 'rgba(255,255,255,.9)';
+  hctx.shadowColor = brush.color; hctx.shadowBlur = pose === 'draw' ? 18 : 6;
+  hctx.beginPath(); hctx.arc(sm.x * W, sm.y * H, pose === 'draw' ? brush.size * 0.7 + 3 : 6, 0, 7); hctx.fill();
+  hctx.restore();
+}
+
+resize();
+// ?demo writes a word by itself (used for the playground still)
+if (new URLSearchParams(location.search).has('demo')) {
+  $('intro').classList.add('hidden'); document.body.classList.add('nocam');
+  setStatus('Demo', 'live');
+  window.__demo = (paths) => { for (const p of paths) { begin(); for (const [x, y] of p) add(x, y); end(); } };
+}
+</script>
+</body>
+</html>
