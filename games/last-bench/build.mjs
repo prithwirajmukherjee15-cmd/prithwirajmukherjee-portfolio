@@ -2,7 +2,7 @@
 // Usage: node games/last-bench/build.mjs [--dev]   (--dev skips minification)
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, rmSync, mkdirSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, rmSync, mkdirSync, readdirSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,6 +13,8 @@ const dev = process.argv.includes('--dev');
 
 rmSync(assets, { recursive: true, force: true });
 mkdirSync(assets, { recursive: true });
+// static files (character models, animation clips) are copied as they are
+if (existsSync(join(here, 'public'))) cpSync(join(here, 'public'), outDir, { recursive: true });
 
 const res = await build({
   entryPoints: [join(here, 'src/main.js')],

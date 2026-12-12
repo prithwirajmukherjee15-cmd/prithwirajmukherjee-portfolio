@@ -8,6 +8,9 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import './style.css';
+import { Classroom } from './classroom/classroom.js';
+let LB = null;
+const lbHook = (n, ...a) => { try { LB && LB.ready !== undefined && LB[n] && LB[n](...a); } catch (err) { console.warn('classroom', n, err); } };
 function Ru(e) {
   let t = new Uint8Array(512),
     n = new Uint8Array(256),
@@ -526,6 +529,7 @@ function Wu() {
         (i.data[s + 3] = 255));
     }
   (r.putImageData(i, 0, 0),
+    (Wu.base = (() => { let c = document.createElement(`canvas`); c.width = e; c.height = 820; c.getContext(`2d`).drawImage(n, 0, 0); return c; })()),
     (r.fillStyle = `rgba(235,235,225,0.82)`),
     (r.font = `64px Kalam, cursive`),
     r.fillText(`Date: 30/11/2026`, 1408, 110),
@@ -2831,7 +2835,7 @@ var Id = -76,
       )),
         t.add(this.dust));
       let T = new THREE.Mesh(new THREE.PlaneGeometry(380, 152), new THREE.MeshStandardMaterial({ map: Wu(), roughness: 0.85 }));
-      (T.position.set(0, Id + 150, -518), t.add(T));
+      (T.position.set(0, Id + 150, -518), t.add(T), (this.board = T));
       let E = new THREE.MeshStandardMaterial({ color: `#5b3a20`, roughness: 0.6 });
       for (let [e, n, r, i] of [
         [392, 6, 0, 76],
@@ -3844,6 +3848,7 @@ var sf = {
         (this.topView = !1),
         (this.starter = Math.random() < 0.5 ? 0 : 1),
         (this.koCam = null),
+        lbHook(`matchStart`, this),
         this.setupHud(),
         cf.ambience(!0),
         this.startRound(),
@@ -3860,6 +3865,7 @@ var sf = {
     }
     startRound() {
       this.round++;
+      lbHook(`roundStart`, this);
       let { W: e, H: t } = this.desk,
         n = new _d(e, t),
         r = (e, t) => e + Math.random() * (t - e);
@@ -3918,7 +3924,8 @@ var sf = {
           : ((this.state = `aim`),
             this.opts.mode === `local` && this.toast(`${e.name}, your flick`)),
         this.frameAim(),
-        this.updateHud());
+        this.updateHud(),
+        lbHook(`turnStart`, this, !!e.ai));
     }
     frameAim() {
       let e = this.stage,
@@ -4011,6 +4018,7 @@ var sf = {
         cf.whoosh());
     }
     fire(e) {
+      lbHook(`flick`, this, !this.players[this.turn].ai);
       let t = this.world.bodies[this.turn],
         n = Sd(this.world, t, e, this.rng);
       (cf.flick(e.power),
@@ -4056,6 +4064,7 @@ var sf = {
         }
         if ((this.turnsTaken++, this.turnsTaken >= lf)) {
           cf.bell();
+          lbHook(`bell`, this);
           let n = Cd(this.world, e.x, e.y) < Cd(this.world, t.x, t.y) ? 0 : 1;
           ((this.state = `banner`),
             (this.stage.letterbox = !0),
@@ -4070,6 +4079,7 @@ var sf = {
     }
     endRound(e, t) {
       (this.wins[e]++, (this.state = `roundover`));
+      lbHook(`roundEnd`, this, e, t);
       let n = this.players[e],
         r = this.players[1 - e],
         i = {
@@ -4471,6 +4481,7 @@ var sf = {
         this.hidePowerTag(),
         pf(`bubble`).classList.remove(`show`),
         pf(`banner`).classList.remove(`show`),
+        lbHook(`matchEnd`, this),
         cf.ambience(!1));
     }
   },
@@ -5080,6 +5091,7 @@ async function Of() {
   } catch {}
   await Df(`Varnishing the desk…`);
   let e = new zd(Tf);
+  LB = new Classroom(e, { floorY: Id, base: `/play/pen-fight/people/`, boardBase: Wu.base, audio: cf });
   (yf.load(),
     cf.setMuted(!yf.data.settings.sound),
     await Df(`Polishing the pens…`));
@@ -5089,10 +5101,11 @@ async function Of() {
   });
   ((t.thumbs = e.thumbnails(Object.keys(Q))),
     t.home(),
-    (window.__lb = { stage: e, ui: t, save: yf }));
+    (window.__lb = { stage: e, ui: t, save: yf, classroom: LB }));
   let n = null;
   (Tf.addEventListener(`pointerdown`, (e) => {
     cf.unlock();
+    LB.cancelLook();
     let r = t.match;
     r &&
       (n === null
@@ -5149,10 +5162,12 @@ async function Of() {
       let r = Math.min(0.05, (n - a) / 1e3);
       ((a = n),
         t.match && t.match.update(r),
+        LB.update(r),
         e.render(r),
         requestAnimationFrame(o));
     };
-  (requestAnimationFrame(o),
+  (!/noclass/.test(location.search) && LB.load().catch((e) => console.warn(`Classroom failed to load`, e)),
+    requestAnimationFrame(o),
     Ef.classList.add(`done`),
     setTimeout(() => Ef.remove(), 900));
 }
