@@ -1,0 +1,20 @@
+{
+  "name": "Task board",
+  "short_name": "Task board",
+  "description": "Sticky notes with checklists, reminders, a focus timer and columns. Works offline.",
+  "id": "/play/task-board/",
+  "start_url": "/play/task-board/",
+  "scope": "/play/task-board/",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#f3efe6",
+  "icons": [
+    { "src": "/play/task-board/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/play/task-board/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/play/task-board/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "New note", "url": "/play/task-board/?new=1", "icons": [{ "src": "/play/task-board/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Weekly summary", "url": "/play/task-board/?summary=1", "icons": [{ "src": "/play/task-board/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
