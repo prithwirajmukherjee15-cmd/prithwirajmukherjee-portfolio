@@ -40,13 +40,13 @@ def build(mod):
     more = [card_info(ORDER[(i + 2) % 4]), card_info(ORDER[(i + 3) % 4])]
 
     # ---- head
-    s = sub1(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://prithwirajmukherjee.netlify.app/work/{slug}/">', s)
+    s = sub1(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://prithwirajmukherjee.vercel.app/work/{slug}/">', s)
     s = sub1(r"<title>.*?</title>", f"<title>{e(P['title_tag'])}</title>", s)
     s = sub1(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{a(P["summary_plain"])}">', s)
     s = sub1(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{a(P["title_tag"])}">', s)
     s = sub1(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{a(P["summary_plain"])}">', s)
-    s = re.sub(r'(<meta (?:property|name)="(?:og:image|twitter:image)" content=")[^"]*"', lambda m: m.group(1) + "https://prithwirajmukherjee.netlify.app" + P["hero_img"][0] + '"', s)
-    s = re.sub(r'(<meta property="og:url" content=")[^"]*"', lambda m: m.group(1) + f'https://prithwirajmukherjee.netlify.app/work/{slug}/"', s)
+    s = re.sub(r'(<meta (?:property|name)="(?:og:image|twitter:image)" content=")[^"]*"', lambda m: m.group(1) + "https://prithwirajmukherjee.vercel.app" + P["hero_img"][0] + '"', s)
+    s = re.sub(r'(<meta property="og:url" content=")[^"]*"', lambda m: m.group(1) + f'https://prithwirajmukherjee.vercel.app/work/{slug}/"', s)
 
     # ---- choose screen + hero
     pre, em, post = P["hook"]

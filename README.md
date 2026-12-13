@@ -4,7 +4,7 @@ A pixel-for-pixel copy of https://designedbybhupesh.in, reverse engineered with
 [REA](https://github.com/morluto/rea) and served by a small Express server that
 re-implements the original site's backend.
 
-**Live:** https://prithwirajmukherjee.netlify.app (labelled as an unofficial
+**Live:** https://prithwirajmukherjee.vercel.app (labelled as an unofficial
 copy and kept out of search engines until the content is replaced).
 
 > **Before you publish this as your own portfolio:** every name, photo, case
