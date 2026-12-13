@@ -140,7 +140,7 @@ const TOPICS: Topic[] = [
       [/\bwhat (kind of |type of )?(role|job|position)s?\b/, 4],
     ],
     answer:
-      "Yes. He's available for an **end-of-studies internship from January 2027**, in **brand marketing, product marketing and retail CX**. He's based in Angers, France, studying at ESSCA (2025–27).\n\nHis CV: " + CV + "\n\nThe best way to start a conversation is email (" + EMAIL + "), the **Contact** button on this site, or LinkedIn: " + LINKEDIN,
+      "Yes. He's available from **January 2027** for an end-of-studies internship, across **brand, product and growth marketing**. He's based in Angers, France, studying at ESSCA (2025–27).\n\nHis CV: " + CV + "\n\nThe best way to start a conversation is email (" + EMAIL + "), the **Contact** button on this site, or LinkedIn: " + LINKEDIN,
   },
   {
     id: "location",
