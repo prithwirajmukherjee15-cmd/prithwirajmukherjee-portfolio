@@ -32,7 +32,7 @@ const PROJECTS: Record<string, { name: string; short: string }> = {
   dropdial: {
     name: "DropDial",
     short:
-      "**DropDial**: a free, open-source file converter. Drag a file, press Shift, and a glass dial opens at the cursor; drop it on a slice to convert. 140+ file types, nothing uploaded. /work/dropdial",
+      "**DropDial**: taking a free file converter to market against the free websites people already use. Positioning, one message (Drag. Shift. Drop. Done.), the website and the launch, in 11 languages. /work/dropdial",
   },
   dapperden: {
     name: "Dapper Den",
@@ -199,9 +199,9 @@ const TOPICS: Topic[] = [
     open: "dropdial",
     keys: [[/\bdrop ?dial\b|\bfile convert\w*\b|\bconverter\b/, 6]],
     answer:
-      "**DropDial** is a free, open-source (MIT) file converter. Drag a file, press Shift, and a glass dial opens at the cursor. Drop it on a slice and it converts.\n- 140+ file types on Windows, macOS and Linux, and nothing is uploaded\n- 11 languages, 302 automated tests, releases 1.0 to 1.2\n- Built in Python/Qt with FFmpeg bundled\n\n**His role**: product, positioning, the website, launch copy, localisation and the open-source release. Site: dropdial-app.netlify.app\n\nFull case study: /work/dropdial",
+      "**DropDial** is a marketing project: taking a free, open-source file converter to market. The real competitor wasn't another app; it was the free converter websites people already use.\n- **Positioning**: not a better converter website, no website at all. Files never leave your computer\n- **Message**: one line, Drag. Shift. Drop. Done., carried through the site and the launch\n- **Website**: built as a conversion page that answers the four doubts before a download\n- **Launch**: release notes and copy in 11 languages, including right-to-left\n\nThe product behind it: drag a file, press Shift, and a dial opens at the cursor. 140+ file types on Windows, macOS and Linux. Site: dropdial-app.netlify.app\n\nFull case study: /work/dropdial",
     more:
-      "The case study (a 7-minute read) covers how he shaped the idea, positioned it and launched it as open source. Say \"open DropDial\" and I'll take you there.",
+      "The case study (a 7-minute read) covers the market, the positioning, the message, the website and the launch. Say \"open DropDial\" and I'll take you there.",
   },
   {
     id: "dapperden",
