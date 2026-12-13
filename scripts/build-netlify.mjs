@@ -27,7 +27,7 @@ let labeled = 0;
 for (const file of fs.readdirSync(out, { recursive: true })) {
   if (!String(file).endsWith(".html")) continue;
   // Last Bench and Air draw are Prithwiraj's: no clone notice on their pages.
-  if (/^play[\\/](pen-fight|air-draw)([\\/]|\.html$)/.test(String(file))) continue;
+  if (/^play[\\/](pen-fight|air-draw|task-board)([\\/]|\.html$)/.test(String(file))) continue;
   const p = path.join(out, String(file));
   let html = fs.readFileSync(p, "utf8");
   html = html.replace(/<head([^>]*)>/i, `<head$1>${meta}`);

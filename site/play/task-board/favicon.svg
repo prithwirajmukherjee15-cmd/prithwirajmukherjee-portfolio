@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Task board · Prithwiraj Mukherjee</title>
+  <defs>
+    <radialGradient id="p" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#ff9b7d"/><stop offset=".5" stop-color="#e4572e"/><stop offset="1" stop-color="#9c2c12"/></radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#f3efe6"/>
+  <g transform="rotate(-6 32 34)">
+    <path d="M12 14h40v32l-8 8H12z" fill="#ffd84d" stroke="#3a2a1c" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M44 54v-8h8" fill="#f0bd1c" stroke="#3a2a1c" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M19 30l5 5 9-10" fill="none" stroke="#24201a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M37 33h9M19 43h18" stroke="#24201a" stroke-width="3.2" stroke-linecap="round" opacity=".55"/>
+  </g>
+  <circle cx="32" cy="13" r="7" fill="url(#p)" stroke="#3a2a1c" stroke-width="1.6"/>
+</svg>
