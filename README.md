@@ -33,7 +33,7 @@ reported to them.
 | Feature | Route | Notes |
 | --- | --- | --- |
 | Guestbook wall (signature pad, generative card art) | `GET/POST /api/guestbook` | Stored in `data/guestbook.json`; starts empty |
-| Contact sheet | `POST /api/contact` | Appended to `data/contact.jsonl`; optional `CONTACT_WEBHOOK_URL` forwards each message |
+| Contact sheet | `POST /api/contact` | Emailed to Prithwiraj via Resend when `RESEND_API_KEY` is set, and stored (`data/contact.jsonl` locally, the Blob store on Vercel); optional `CONTACT_WEBHOOK_URL` forwards each message |
 | "Ask Scout" AI chat blob | `POST /api/chat` | Streams answers from Claude using the site's own page text as context; needs `ANTHROPIC_API_KEY` |
 | Scout's voice | `POST /api/speak` | Optional TTS proxy (`TTS_ENDPOINT`), must return `{ audio: base64, marks: [{ t, w }] }`; without it the chat stays silent |
 
@@ -61,6 +61,8 @@ Development with auto-reload: `pnpm dev`.
 | `ANTHROPIC_API_KEY` | unset | Enables the chat |
 | `CHAT_MODEL` | `claude-opus-5-5` | Model for the chat |
 | `CONTACT_EMAIL` | the original's address | Shown in chat fallback messages |
+| `RESEND_API_KEY` | unset | Email each contact message (resend.com) |
+| `CONTACT_EMAIL_TO` | Prithwiraj's Gmail | Inbox for contact messages |
 | `CONTACT_WEBHOOK_URL` | unset | Forward contact messages |
 | `TTS_ENDPOINT`, `TTS_API_KEY` | unset | Voice for the chat |
 | `DATA_DIR`, `SITE_DIR` | `data/`, `site/` | Storage locations |

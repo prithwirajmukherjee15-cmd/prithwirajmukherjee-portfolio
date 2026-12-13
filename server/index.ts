@@ -7,6 +7,7 @@ import {
   GUESTBOOK_PAGE,
   type GuestEntry,
   clean,
+  emailContact,
   forwardContact,
   makeContactMessage,
   makeGuestEntry,
@@ -102,6 +103,9 @@ async function startServer() {
     if ("error" in msg) return void res.status(400).json(msg);
     fs.appendFileSync(path.join(DATA_DIR, "contact.jsonl"), `${JSON.stringify(msg)}\n`);
     forwardContact(msg, process.env.CONTACT_WEBHOOK_URL).catch((err) => console.error("contact webhook failed", err));
+    emailContact(msg, { apiKey: process.env.RESEND_API_KEY, to: process.env.CONTACT_EMAIL_TO }).catch((err) =>
+      console.error("contact email failed", err),
+    );
     res.json({ ok: true });
   });
 
