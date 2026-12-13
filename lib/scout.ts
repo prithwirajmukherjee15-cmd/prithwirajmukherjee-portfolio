@@ -13,6 +13,8 @@
 import type { ChatTurn } from "./core.js";
 
 const LINKEDIN = "linkedin.com/in/prithwirajmukherjee38";
+const EMAIL = "prithwirajmukherjee15@gmail.com";
+const INSTAGRAM = "instagram.com/_prithwirajm";
 
 type Topic = {
   id: string;
@@ -136,7 +138,7 @@ const TOPICS: Topic[] = [
       [/\bwhat (kind of |type of )?(role|job|position)s?\b/, 4],
     ],
     answer:
-      "Yes, he's **open to work** in **brand marketing and retail CX**. He's based in Angers, France, finishing his Master in Management at ESSCA (2025–27).\n\nThe best way to start a conversation is the **Contact** button on this site, or LinkedIn: " + LINKEDIN,
+      "Yes, he's **open to work** in **brand marketing and retail CX**. He's based in Angers, France, finishing his Master in Management at ESSCA (2025–27).\n\nThe best way to start a conversation is email (" + EMAIL + "), the **Contact** button on this site, or LinkedIn: " + LINKEDIN,
   },
   {
     id: "location",
@@ -154,7 +156,7 @@ const TOPICS: Topic[] = [
       [/\blinkedin\b|\bsocials?\b|\binstagram\b|\btwitter\b/, 4],
     ],
     answer:
-      "Two easy ways:\n- The **Contact** button on any page sends him a message directly\n- LinkedIn: " + LINKEDIN + "\n\nHe usually picks things up from there.",
+      "Here's how to reach him:\n- Email: " + EMAIL + "\n- The **Contact** button on any page sends him a message directly\n- LinkedIn: " + LINKEDIN + "\n- Instagram: " + INSTAGRAM + "\n\nMedium and X are coming soon.",
   },
   {
     id: "skills",
@@ -263,7 +265,7 @@ const TOPICS: Topic[] = [
     id: "resume",
     keys: [[/\b(cv|resume|résumé|curriculum)\b/, 5]],
     answer:
-      "There's no résumé download on the site yet. To get his CV, send him a note with the **Contact** button or on LinkedIn: " +
+      "There's no résumé download on the site yet. To get his CV, email him at " + EMAIL + ", or use the **Contact** button or LinkedIn: " +
       LINKEDIN +
       "\n\nIn the meantime, I can walk you through his journey: just ask about his experience or education.",
   },
