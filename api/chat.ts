@@ -1,13 +1,13 @@
-import { chatMessages } from "../lib/core.js";
+import { clientIp, guardChat, lockResponse } from "../lib/guard.js";
 import { SSE_HEADERS, scoutStream } from "../lib/scout.js";
-import { limited, tooMany } from "../lib/vercel.js";
 
 // Scout answers from the portfolio knowledge base in lib/scout.ts, so it
-// needs no API key and never answers beyond what the site says.
+// needs no API key and never answers beyond what the site says. Injection
+// attempts, probing, payloads, tampering and flooding trigger a lockdown
+// (lib/guard.ts).
 export async function POST(req: Request) {
-  if (limited(req, "chat", 30)) return tooMany();
-  const body: any = await req.json().catch(() => null);
-  const messages = chatMessages(body?.messages);
-  if (!messages) return Response.json({ error: "Ask me something first." }, { status: 400 });
-  return new Response(scoutStream(messages), { headers: SSE_HEADERS });
+  const body: unknown = await req.json().catch(() => null);
+  const checked = guardChat(clientIp(req), body);
+  if ("lock" in checked) return lockResponse(checked.lock);
+  return new Response(scoutStream(checked.messages), { headers: SSE_HEADERS });
 }

@@ -6,13 +6,13 @@ import { fileURLToPath } from "node:url";
 import {
   GUESTBOOK_PAGE,
   type GuestEntry,
-  chatMessages,
   clean,
   forwardContact,
   makeContactMessage,
   makeGuestEntry,
 } from "../lib/core";
 import { scoutReply, chunks } from "../lib/scout";
+import { guardChat, lockHeaders, lockMessage } from "../lib/guard";
 
 /*
  * Serves the cloned portfolio (static pages in site/) and re-implements the
@@ -106,11 +106,15 @@ async function startServer() {
   });
 
   // Ask-Scout chat ----------------------------------------------------------
-  const chatLimit = limiter(40, 60 * 60 * 1000);
+  // Answers come from lib/scout.ts; attacks trigger a lockdown (lib/guard.ts).
   app.post("/api/chat", async (req, res) => {
-    if (!chatLimit(req)) return void res.status(429).json({ error: "That’s a lot of questions. Try again in a bit." });
-    const messages = chatMessages(req.body?.messages);
-    if (!messages) return void res.status(400).json({ error: "Ask me something first." });
+    const ip = String(req.headers["x-forwarded-for"] ?? req.socket.remoteAddress ?? "unknown").split(",")[0].trim();
+    const checked = guardChat(ip, req.body);
+    if ("lock" in checked) {
+      res.set(lockHeaders(checked.lock));
+      return void res.status(423).json({ error: lockMessage(checked.lock), lockout: checked.lock.seconds });
+    }
+    const messages = checked.messages;
 
     res.writeHead(200, {
       "Content-Type": "text/event-stream; charset=utf-8",

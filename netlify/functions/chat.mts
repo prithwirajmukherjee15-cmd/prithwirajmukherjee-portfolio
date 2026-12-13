@@ -1,13 +1,14 @@
 import type { Config } from "@netlify/functions";
-import { chatMessages } from "../../lib/core";
+import { clientIp, guardChat, lockResponse } from "../../lib/guard";
 import { SSE_HEADERS, scoutStream } from "../../lib/scout";
 
 // Scout answers from the portfolio knowledge base in lib/scout.ts: no API key.
+// Attacks trigger a lockdown (lib/guard.ts).
 export default async (req: Request) => {
-  const body: any = await req.json().catch(() => null);
-  const messages = chatMessages(body?.messages);
-  if (!messages) return Response.json({ error: "Ask me something first." }, { status: 400 });
-  return new Response(scoutStream(messages), { headers: SSE_HEADERS });
+  const body: unknown = await req.json().catch(() => null);
+  const checked = guardChat(clientIp(req), body);
+  if ("lock" in checked) return lockResponse(checked.lock);
+  return new Response(scoutStream(checked.messages), { headers: SSE_HEADERS });
 };
 
 export const config: Config = {
