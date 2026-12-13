@@ -68,9 +68,15 @@
       s.label = reason === "locked" ? s.label || "Lockdown in progress" : label;
       save(s);
       show({ blast: reason !== "locked" });
+      // The nuclear timeout wipes the conversation.
+      wipe();
     }
     return res;
   };
+
+  // Clears Scout's conversation (the widget listens for this event). Runs
+  // after the widget has finished handling the refused request.
+  const wipe = () => setTimeout(() => document.dispatchEvent(new CustomEvent("scout:wipe")), 60);
 
   // ── The on-screen effect ─────────────────────────────────────────────────
   const CSS = `
@@ -236,8 +242,9 @@ html.nk-lock,html.nk-lock body{overflow:hidden!important}
     root.querySelector("[data-k]").textContent = "✓ Radiation levels normal";
     root.querySelector(".nk-title").textContent = "All clear";
     root.querySelector("[data-t]").textContent = "00:00.0";
-    root.querySelector(".nk-copy").textContent = "Scout is back online. Ask about Prithwiraj's work, playground or background.";
+    root.querySelector(".nk-copy").textContent = "Scout is back online with a clean slate: the old chat was wiped. Ask about Prithwiraj's work, playground or background.";
     root.querySelector(".nk-sr").textContent = "All clear. Scout is back online.";
+    wipe();
     const done = root;
     setTimeout(() => {
       done.classList.add("is-out");
