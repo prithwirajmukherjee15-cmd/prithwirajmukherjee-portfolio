@@ -15,6 +15,7 @@ import type { ChatTurn } from "./core.js";
 const LINKEDIN = "linkedin.com/in/prithwirajmukherjee38";
 const EMAIL = "prithwirajmukherjee15@gmail.com";
 const INSTAGRAM = "instagram.com/_prithwirajm";
+const CV = "/cv";
 
 type Topic = {
   id: string;
@@ -88,7 +89,7 @@ const TOPICS: Topic[] = [
       [/\bprithwiraj\b|\bmukherjee\b/, 1],
     ],
     answer:
-      "**Prithwiraj Mukherjee** is a brand marketer, most recently a Brand Marketing Intern at **Sweat Supply**, a D2C streetwear brand.\n\nHe studied English Literature at Sister Nivedita University, worked in retail at Decathlon and in client operations at National Carbon Brush Products, and is now doing a Master in Management (Marketing & Retailing, CX) at **ESSCA** in France.\n\nHe's based in Angers, France, and open to work in **brand marketing and retail CX**. Want his full journey, or a look at his projects?",
+      "**Prithwiraj Mukherjee** is a brand marketer and a Programme Grande École (Marketing) student at **ESSCA** in Angers, France, with hands-on experience across brand marketing, B2B client operations and omnichannel retail.\n\n- He shaped the Fall '26 launch at **BAWSE** across the website, product pages, social and email\n- He onboarded international OEM clients at **National Carbon Brush Products**\n- He reached a **60% attach rate** at **Decathlon**\n\nHe's available for an **end-of-studies internship from January 2027**. Want his full journey, or a look at his projects?",
     more:
       "On the side he runs self-initiated projects, built with AI coding tools that he directs:\n- **DropDial**: an open-source file converter he took from product to launch\n- **Dapper Den**: a conversion audit and rebuild of a streetwear store\n- **Traackly**: a request tracker for manufacturers\n- **Svaagat Travels**: a travel portal with a full go-to-market plan\n\nAsk about any of them for the details.",
   },
@@ -99,36 +100,37 @@ const TOPICS: Topic[] = [
       [/\b(jobs?|worked|previous(ly)?|past roles?|internships?|employment)\b/, 3],
     ],
     answer:
-      "Here's his journey so far:\n- **2021–24**: BA English Literature, Sister Nivedita University (editorial committee, papers on popular culture)\n- **2022**: Omnichannel Sales Advisor, summer internship at **Decathlon**, covering the in-store and digital customer experience\n- **2024–25**: Client Operations Associate at **National Carbon Brush Products**, onboarding new clients from first call to paperwork\n- **2025–27**: Master in Management, Marketing & Retailing (CX), Programme Grande École, **ESSCA**, France\n- **2026**: Brand Marketing Intern at **Sweat Supply**, D2C streetwear, remote alongside the master's\n- **Now**: open to work in brand marketing and retail CX",
+      "Here's his journey so far:\n- **2021–24**: BA (Hons) English Literature, Sister Nivedita University, Kolkata\n- **May–Jul 2022**: Omnichannel Sales Advisor Intern at **Decathlon**, Kolkata\n- **Jul 2024 – Jun 2025**: Client Operations Associate at **National Carbon Brush Products**, Kolkata\n- **2025–27**: Programme Grande École (Marketing & Retailing CX) at **ESSCA**, Angers\n- **May–Aug 2026**: Brand Marketing Intern at **BAWSE Official** (remote), including its training-wear division, Sweat Supply\n- **Next**: available for an end-of-studies internship from January 2027\n\nHis full CV: " + CV,
     more:
-      "Ask me about any step: Sweat Supply, Decathlon, National Carbon Brush Products, or his degrees. Or see how that experience shows up in his case studies.",
+      "Ask me about any step: BAWSE and Sweat Supply, Decathlon, National Carbon Brush Products, or his degrees. Or see how that experience shows up in his case studies.",
   },
   {
     id: "education",
     keys: [
       [/\b(educat\w*|study|studied|studies|studying|degree|universit\w*|college|school|master'?s?|mim|bachelor'?s?|ba|grande [ée]cole|academ\w*|qualif\w*)\b/, 3],
       [/\bessca\b|\bsister nivedita\b|\bsnu\b|\bliterature\b/, 4],
+      [/\b(grades?|gpa|marks|average|results at school|academic record)\b/, 6],
     ],
     answer:
-      "Two degrees:\n- **Master in Management, Marketing & Retailing (CX)**, Programme Grande École at **ESSCA**, France (2025–27)\n- **BA English Literature**, Sister Nivedita University (2021–24), where he sat on the editorial committee and wrote papers on popular culture",
+      "Two degrees:\n- **Programme Grande École (Marketing & Retailing CX)** at **ESSCA School of Management**, Angers (2025–27): M1 average 15.21/20 (Bien), GPA 3.7/4.0\n- **BA (Hons) English Literature**, Sister Nivedita University, Kolkata (2021–24)\n\nAt university he sat on an 18-member editorial and drafting committee, drafted and edited 5 departmental publications, and helped draw 1,000+ participants from 20+ universities to a national seminar on popular culture and literature.",
   },
   {
     id: "sweat",
-    keys: [[/\bsweat\s?supply\b|\bstreetwear brand\b|\bcurrent(ly)? (role|job|work)\b|\bwhere does he work\b|\blatest (role|job)\b/, 5]],
+    keys: [[/\bsweat\s?supply\b|\bbawse\b|\bfall '?26\b|\bstreetwear brand\b|\bcurrent(ly)? (role|job|work)\b|\bwhere does he work\b|\blatest (role|job)\b/, 5]],
     answer:
-      "His most recent role is **Brand Marketing Intern at Sweat Supply**, a D2C streetwear brand. It's a remote role he did in 2026, alongside his master's at ESSCA.",
+      "His most recent role: **Brand Marketing Intern at BAWSE Official**, Ludhiana (remote), May–Aug 2026.\n- Rebuilt the website with BAWSE's marketing, tech and founder's office: customer accounts, simpler CTAs and a redesigned landing page\n- Shaped the go-to-market copy for the **Fall '26 (Volume 01)** launch: the \"Contemporary Menswear\" campaign narrative and collection page\n- Restructured product page copy and layout for **Sweat Supply**, the training-wear division, and owned its social content\n- Wrote and designed the Fall '26 launch email, \"A New Beginning\"",
   },
   {
     id: "decathlon",
     keys: [[/\bdecathlon\b|\bretail (job|experience)\b|\bsales advisor\b/, 5]],
     answer:
-      "In 2022 he did a summer internship at **Decathlon** as an **Omnichannel Sales Advisor**, working on the customer experience both in store and online.",
+      "From May to July 2022 he was an **Omnichannel Sales Advisor Intern at Decathlon**, Kolkata.\n- Reached a **60% attach rate** by cross-selling gear, rentals and used equipment in store and online\n- Advised 30–50 customers per shift and turned stock-outs into online sales through click-and-collect\n- Coordinated a 5–6 person team at peak hours and kept floor signage in sync with online stock",
   },
   {
     id: "ncbp",
     keys: [[/\bnational carbon\b|\bcarbon brush\b|\bncbp\b|\bclient op(eration)?s\b|\bmanufactur\w* (job|role|experience)\b/, 5]],
     answer:
-      "From 2024 to 2025 he was a **Client Operations Associate at National Carbon Brush Products**, onboarding new clients from the first call to the paperwork.\n\nThat job is where **Traackly** came from: a railway order there was built to an outdated spec, and Traackly is his answer to that problem.",
+      "From July 2024 to June 2025 he was a **Client Operations Associate at National Carbon Brush Products**, Kolkata.\n- Onboarded domestic and international OEM clients through virtual application calls\n- Prepared agreements and kept client records in Tally ERP 9 and Zoho\n- Followed up with accounts and flagged high-impact change requests to Sales and Technical Support\n- Helped clients dispute chargebacks by gathering the right documentation\n\nThat job is where **Traackly** came from: a railway order there was built to an outdated spec, and Traackly is his answer to that problem.",
     open: "traackly",
   },
   {
@@ -138,7 +140,7 @@ const TOPICS: Topic[] = [
       [/\bwhat (kind of |type of )?(role|job|position)s?\b/, 4],
     ],
     answer:
-      "Yes, he's **open to work** in **brand marketing and retail CX**. He's based in Angers, France, finishing his Master in Management at ESSCA (2025–27).\n\nThe best way to start a conversation is email (" + EMAIL + "), the **Contact** button on this site, or LinkedIn: " + LINKEDIN,
+      "Yes. He's available for an **end-of-studies internship from January 2027**, in **brand marketing, product marketing and retail CX**. He's based in Angers, France, studying at ESSCA (2025–27).\n\nHis CV: " + CV + "\n\nThe best way to start a conversation is email (" + EMAIL + "), the **Contact** button on this site, or LinkedIn: " + LINKEDIN,
   },
   {
     id: "location",
@@ -147,7 +149,7 @@ const TOPICS: Topic[] = [
       [/\bangers\b/, 4],
     ],
     answer:
-      "He's based in **Angers, France**, where he's studying at ESSCA. His Sweat Supply internship was remote.",
+      "He's based in **Angers, France**, where he's studying at ESSCA. Before that he worked in Kolkata, and his BAWSE internship was remote.",
   },
   {
     id: "contact",
@@ -162,10 +164,9 @@ const TOPICS: Topic[] = [
     id: "skills",
     keys: [
       [/\b(skills?|strengths?|capable|capabilit\w*|good at|expertise|speciali[sz]\w*|what can he do|what does he do|superpower|offer)\b/, 4],
-      [/\b(tools|stack|software)\b/, 2],
     ],
     answer:
-      "Going by his roles on the case studies, his strengths are:\n- **Brand and product marketing**: positioning, messaging, launch copy and websites (DropDial, Traackly)\n- **Growth and conversion**: CRO audits, launch campaigns, reels, lifecycle email and measurement plans (Dapper Den)\n- **Go-to-market**: ICP, funnels, competitor benchmarks, 90-day launch plans and OKRs (Svaagat Travels)\n- **Product thinking**: PRDs, customer research and turning a real problem into a product (Traackly)\n- **Customer experience**: retail at Decathlon and client onboarding at National Carbon Brush Products\n\nHe also builds working prototypes by directing AI coding tools.",
+      "His strengths, from his CV and case studies:\n- **Brand and product marketing**: positioning, messaging, launch copy and websites (DropDial, Traackly)\n- **Growth and conversion**: CRO audits, launch campaigns, reels, lifecycle email and measurement plans (Dapper Den)\n- **Go-to-market**: ICP, funnels, competitor benchmarks, 90-day launch plans and OKRs (Svaagat Travels)\n- **Product thinking**: PRDs, customer research and turning a real problem into a product (Traackly)\n- **CX and conversion**: customer journey mapping, funnel design and KPIs, UX/CX audits, landing page and checkout optimisation\n\nAsk about his tools, languages or certifications too.",
   },
   {
     id: "ai",
@@ -262,18 +263,34 @@ const TOPICS: Topic[] = [
       "**Task board** turns tasks into sticky notes. Pin them, drag them and complete them, on a board, in columns or as a list.\n- Checklists, due dates, reminders and repeats\n- Say a note out loud, or run a focus timer on it\n- Add notes to your calendar, float them over your other apps, or email and share them\n- It installs as an app and works offline\n\nOpen it: /play/task-board/",
   },
   {
+    id: "languages",
+    keys: [[/\b(languages?|speak|speaks|french|hindi|bengali|bangla|english)\b/, 5]],
+    answer:
+      "He speaks:\n- **English**: professional\n- **Hindi**: native\n- **Bengali**: native\n- **French**: A2, still learning",
+  },
+  {
+    id: "tools",
+    keys: [[/\b(tools?|stack|software|excel|sql|analytics|hubspot|figma|canva|notion|zapier|semrush|marketo|wordpress|framer|looker|tag manager)\b/, 5]],
+    answer:
+      "The tools on his CV:\n- **Data**: Advanced Excel, SQL, Google Analytics, Tag Manager, Looker Studio\n- **SEO**: Semrush, Screaming Frog\n- **CRM and outreach**: HubSpot, Marketo, Apollo.io, Zoho, Tally ERP 9\n- **Design and web**: Figma, Framer, Canva, Miro, WordPress, Elementor\n- **Workflow and AI**: Notion, Airtable, Zapier, ChatGPT\n\nFor the case studies he also directed AI coding tools to build working products.",
+  },
+  {
+    id: "certs",
+    keys: [[/\b(certif\w*|courses?|speciali[sz]ation|coursera|illinois|emory|uc davis|packt)\b/, 5]],
+    answer:
+      "Certifications, all from 2026:\n- **Marketing Strategy: Consumer Insight to Positioning**, University of Illinois (Gies)\n- **AI for Marketing Specialization** (capstone), Emory University\n- **Content Marketing Specialization**, UC Davis\n- **Data Analytics for Marketing**, Packt",
+  },
+  {
     id: "resume",
     keys: [[/\b(cv|resume|résumé|curriculum)\b/, 5]],
     answer:
-      "There's no résumé download on the site yet. To get his CV, email him at " + EMAIL + ", or use the **Contact** button or LinkedIn: " +
-      LINKEDIN +
-      "\n\nIn the meantime, I can walk you through his journey: just ask about his experience or education.",
+      "Here's his CV: " + CV + "\n\nYou'll also find it under the **Résumé** button at the top of every page. Want the short version? Ask me about his experience or education.",
   },
   {
     id: "site",
     keys: [[/\b(this|the) (site|website|portfolio)\b.*\b(made|built|design\w*|created)\b|\bwho (made|built|designed) (this|the site|the website)\b|\bclone\b/, 5]],
     answer:
-      "Prithwiraj put this portfolio together. Its layout is adapted from an existing designer's portfolio, which is why the footer marks it as an unofficial clone. The work, the playground and everything I know are his own.",
+      "Prithwiraj put this portfolio together. The case studies, the playground and everything I know come from his own work.",
   },
   {
     id: "personal",
@@ -281,7 +298,7 @@ const TOPICS: Topic[] = [
       [/\b(hobb\w*|interests?|free time|passion\w*|personal|fun fact|likes?|favou?rite|age|old is he|married|family)\b/, 3],
     ],
     answer:
-      "The About page is still being written (\"Good stories take time\"), so I don't have personal details to share yet. One thing is clear from his background: he studied literature and wrote papers on popular culture, and his projects lean towards streetwear, travel and playful web toys.\n\nFor anything more personal, ask him directly with the Contact button.",
+      "Outside work he's into reading, video games, testing AI tools, building products, travelling and marketing news (he reads the TLDR newsletter).\n\nFor anything more personal, ask him directly with the Contact button.",
   },
 ];
 
