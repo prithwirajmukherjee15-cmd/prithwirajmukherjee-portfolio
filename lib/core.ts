@@ -1,10 +1,7 @@
 // Logic shared by the Express server (server/index.ts) and the Netlify
 // Functions (netlify/functions/*), so both hosts behave the same.
-import Anthropic from "@anthropic-ai/sdk";
 import crypto from "node:crypto";
 
-export const DEFAULT_CONTACT_EMAIL = "designs.bhupesh@gmail.com";
-export const DEFAULT_CHAT_MODEL = "claude-opus-5-5";
 export const GUESTBOOK_PAGE = 60;
 
 export function clean(value: unknown, max: number): string {
@@ -84,45 +81,6 @@ export async function forwardContact(msg: ContactMessage, hook: string | undefin
 
 export type ChatTurn = { role: "user" | "assistant"; content: string };
 
-/**
- * Streams the reply as the `data: {"text": …}` events the chat blob reads,
- * then `{"error": …}` on failure or refusal. The caller adds `[DONE]`.
- */
-export async function* chatEvents(
-  client: Anthropic,
-  model: string,
-  system: string,
-  messages: ChatTurn[],
-  signal?: AbortSignal,
-): AsyncGenerator<{ text: string } | { error: string }> {
-  try {
-    const stream = client.beta.messages.stream(
-      {
-        model,
-        max_tokens: 1024,
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
-        output_config: { effort: "low" },
-        system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
-        messages,
-      },
-      { signal },
-    );
-    for await (const event of stream) {
-      if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
-        yield { text: event.delta.text };
-      }
-    }
-    const final = await stream.finalMessage();
-    if (final.stop_reason === "refusal") yield { error: "refusal" };
-  } catch (err) {
-    if (err instanceof Anthropic.APIUserAbortError) return;
-    if (err instanceof Anthropic.APIError) console.error(`chat API error ${err.status}:`, err.message);
-    else console.error("chat failed", err);
-    yield { error: "failed" };
-  }
-}
-
 /** Keeps the last 8 well-formed turns, starting and ending with the user. */
 export function chatMessages(raw: unknown): ChatTurn[] | null {
   if (!Array.isArray(raw)) return null;
@@ -136,33 +94,4 @@ export function chatMessages(raw: unknown): ChatTurn[] | null {
   while (messages.length && messages[0].role !== "user") messages.shift();
   if (!messages.length || messages[messages.length - 1].role !== "user") return null;
   return messages;
-}
-
-export function htmlToText(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<svg[\s\S]*?<\/svg>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&#39;|&rsquo;|’/g, "'")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-export const CONTEXT_PAGES = ["/", "/about/", "/playground/", "/work/dropdial/", "/work/dapperden/", "/work/traackly/", "/work/svaagat/"];
-
-/** Builds the chat assistant's instructions from the site's own page text. */
-export function systemPrompt(pages: { path: string; html: string }[], contactEmail: string): string {
-  const text = pages
-    .map(({ path, html }) => `## Page ${path}\n${htmlToText(html).slice(0, 12000)}`)
-    .join("\n\n");
-  return [
-    "You are the friendly assistant on a product designer's portfolio website. Answer visitors' questions about the designer, their work, process, experience and availability, in the first person as the designer's helper.",
-    `Use only the portfolio content below. If something is not covered, say you don't know and suggest emailing ${contactEmail}.`,
-    "Keep answers short: two to four sentences, plain text, no markdown headings or bullet lists.",
-    "",
-    text,
-  ].join("\n");
 }

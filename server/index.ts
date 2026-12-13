@@ -1,23 +1,18 @@
-import Anthropic from "@anthropic-ai/sdk";
 import express, { type Request } from "express";
 import fs from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  CONTEXT_PAGES,
-  DEFAULT_CHAT_MODEL,
-  DEFAULT_CONTACT_EMAIL,
   GUESTBOOK_PAGE,
   type GuestEntry,
-  chatEvents,
   chatMessages,
   clean,
   forwardContact,
   makeContactMessage,
   makeGuestEntry,
-  systemPrompt,
 } from "../lib/core";
+import { scoutReply, chunks } from "../lib/scout";
 
 /*
  * Serves the cloned portfolio (static pages in site/) and re-implements the
@@ -34,8 +29,6 @@ const repoRoot = fs.existsSync(path.resolve(here, "..", "site")) ? path.resolve(
 const SITE_DIR = process.env.SITE_DIR ?? path.join(repoRoot, "site");
 const DATA_DIR = process.env.DATA_DIR ?? path.join(repoRoot, "data");
 
-const CONTACT_EMAIL = process.env.CONTACT_EMAIL ?? DEFAULT_CONTACT_EMAIL;
-const CHAT_MODEL = process.env.CHAT_MODEL ?? DEFAULT_CHAT_MODEL;
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
@@ -114,18 +107,8 @@ async function startServer() {
 
   // Ask-Scout chat ----------------------------------------------------------
   const chatLimit = limiter(40, 60 * 60 * 1000);
-  const anthropic = process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
-  const system = systemPrompt(
-    CONTEXT_PAGES.map((p) => {
-      const file = path.join(SITE_DIR, p, "index.html");
-      return { path: p, html: fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "" };
-    }),
-    CONTACT_EMAIL,
-  );
   app.post("/api/chat", async (req, res) => {
     if (!chatLimit(req)) return void res.status(429).json({ error: "That’s a lot of questions. Try again in a bit." });
-    if (!anthropic)
-      return void res.status(503).json({ error: `The assistant is offline right now. Email ${CONTACT_EMAIL} instead.` });
     const messages = chatMessages(req.body?.messages);
     if (!messages) return void res.status(400).json({ error: "Ask me something first." });
 
@@ -134,10 +117,10 @@ async function startServer() {
       "Cache-Control": "no-cache, no-transform",
       Connection: "keep-alive",
     });
-    const abort = new AbortController();
-    req.on("close", () => abort.abort());
-    for await (const event of chatEvents(anthropic, CHAT_MODEL, system, messages, abort.signal)) {
-      res.write(`data: ${JSON.stringify(event)}\n\n`);
+    // Scout answers from the portfolio knowledge base (lib/scout.ts): no API key.
+    const parts = chunks(scoutReply(messages));
+    for (let i = 0; i < parts.length; i += 3) {
+      res.write(`data: ${JSON.stringify({ text: parts.slice(i, i + 3).join("") })}\n\n`);
     }
     res.write("data: [DONE]\n\n");
     res.end();
@@ -190,7 +173,6 @@ async function startServer() {
   const port = Number(process.env.PORT) || 3000;
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
-    if (!anthropic) console.log("ANTHROPIC_API_KEY not set: /api/chat answers with an offline message.");
   });
 }
 
