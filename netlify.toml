@@ -6,12 +6,6 @@
 [functions]
   node_bundler = "esbuild"
 
-# Keep this unofficial copy out of search engines (see scripts/build-netlify.mjs).
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
 [[headers]]
   for = "/_astro/*"
   [headers.values]

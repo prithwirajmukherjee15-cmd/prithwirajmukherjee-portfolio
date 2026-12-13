@@ -1,5 +1,4 @@
-// Site build (Vercel and Netlify): copies site/ to dist-netlify/ and marks
-// every page noindex.
+// Site build (Vercel and Netlify): copies site/ to dist-netlify/.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -16,16 +15,5 @@ for (const file of fs.readdirSync(out, { recursive: true })) {
   fs.copyFileSync(path.join(out, rel), path.join(out, `${path.dirname(rel)}.html`));
 }
 
-// ---- NOINDEX -------------------------------------------------------------
-// Keeps search engines away for now (matches the X-Robots-Tag in vercel.json).
-const meta = '<meta name="robots" content="noindex, nofollow">';
-let pages = 0;
-for (const file of fs.readdirSync(out, { recursive: true })) {
-  if (!String(file).endsWith(".html")) continue;
-  const p = path.join(out, String(file));
-  const html = fs.readFileSync(p, "utf8").replace(/<head([^>]*)>/i, `<head$1>${meta}`);
-  fs.writeFileSync(p, html);
-  pages += 1;
-}
+const pages = fs.readdirSync(out, { recursive: true }).filter((f) => String(f).endsWith(".html")).length;
 console.log(`dist-netlify ready, ${pages} pages`);
-// ---- /NOINDEX -----------------------------------------------------------
