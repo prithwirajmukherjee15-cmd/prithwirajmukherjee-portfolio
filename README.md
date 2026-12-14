@@ -41,7 +41,6 @@
 - [Environment variables](#environment-variables)
 - [Deploying](#deploying)
 - [Editing the case studies](#editing-the-case-studies)
-- [Credits](#credits)
 
 ## What's inside
 
@@ -292,12 +291,6 @@ cd scripts/case-studies && python3 casegen.py p_dropdial p_dapperden p_traackly 
 ```
 
 More detail in [`scripts/case-studies/README.md`](scripts/case-studies/README.md).
-
-## Credits
-
-The layout and motion design are adapted from
-[designedbybhupesh.in](https://designedbybhupesh.in) by Bhupesh Parmar. All
-writing, case studies, the playground and Scout are my own.
 
 <div align="center">
 <br>
