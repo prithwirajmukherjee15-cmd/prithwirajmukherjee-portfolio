@@ -1,84 +1,310 @@
-# Portfolio (clone of designedbybhupesh.in)
+<div align="center">
 
-A pixel-for-pixel copy of https://designedbybhupesh.in, reverse engineered with
-[REA](https://github.com/morluto/rea) and served by a small Express server that
-re-implements the original site's backend.
+# Prithwiraj Mukherjee · Portfolio
 
-**Live:** https://prithwirajmukherjee.vercel.app (labelled as an unofficial
-copy and kept out of search engines until the content is replaced).
+**Brand marketer. I turn good products into stories people repeat.**
 
-> **Before you publish this as your own portfolio:** every name, photo, case
-> study, testimonial, résumé, song and 3D model in `site/` belongs to Bhupesh
-> Parmar and the people credited there. Replace them with your own content.
-> The contact email and chat fallback come from `CONTACT_EMAIL` (see below),
-> but the page text itself still says Bhupesh and must be edited in `site/`.
+[**prithwirajmukherjee.vercel.app**](https://prithwirajmukherjee.vercel.app) &nbsp;·&nbsp;
+[Case studies](#case-studies) &nbsp;·&nbsp;
+[Playground](#the-playground) &nbsp;·&nbsp;
+[Run it locally](#run-it-locally)
 
-## What's in here
+![Vercel](https://img.shields.io/badge/deployed_on-Vercel-000?logo=vercel&logoColor=white)
+![Node](https://img.shields.io/badge/node-22-339933?logo=nodedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/backend-TypeScript-3178C6?logo=typescript&logoColor=white)
+![three.js](https://img.shields.io/badge/games-three.js-000?logo=threedotjs&logoColor=white)
+![No AI key](https://img.shields.io/badge/chat-no_API_key_needed-4f46e5)
 
-| Path | What it is |
+<br>
+
+<img src="docs/readme/banner.jpg" alt="The portfolio's home page on a laptop and a phone" width="100%">
+
+</div>
+
+<br>
+
+## Contents
+
+- [What's inside](#whats-inside)
+- [A tour of the site](#a-tour-of-the-site)
+  - [The work](#the-work)
+  - [The journey so far](#the-journey-so-far)
+  - [Case studies](#case-studies)
+  - [Scout, the chat that can't be talked into anything](#scout-the-chat-that-cant-be-talked-into-anything)
+  - [Contact and "Leave a note"](#contact-and-leave-a-note)
+  - [Notes from people I've worked with](#notes-from-people-ive-worked-with)
+  - [The playground](#the-playground)
+  - [Small things](#small-things)
+- [How it's built](#how-its-built)
+- [Project structure](#project-structure)
+- [Run it locally](#run-it-locally)
+- [Environment variables](#environment-variables)
+- [Deploying](#deploying)
+- [Editing the case studies](#editing-the-case-studies)
+- [Credits](#credits)
+
+## What's inside
+
+| | |
 | --- | --- |
-| `site/` | The built pages, CSS, JS bundles and assets of the original site (all 10 routes: `/`, `/about`, `/playground`, `/work/*`, `/play/knight`, `/play/pen-fight`, 404) |
-| `server/index.ts` | Express server: static site + the APIs the pages call |
-| `scripts/mirror-site.py` | Crawler that re-downloads the site into `site/` |
-| `scripts/sanitize-site.py` | Removes the original owner's Google Analytics, Clarity and Vercel Insights |
-| `scripts/verify-site.mjs` | Playwright sweep: every page at 1440px and 390px, fails on any missing asset or page error |
-| `scripts/inspect-interactions.mjs` | Interaction audit: hovers and clicks every wired-up element on the original and on the copy and reports where they behave differently |
-| `scripts/build-netlify.mjs`, `netlify/functions/` | Netlify build (adds the unofficial-copy label) and the same APIs as Netlify Functions |
+| **Four marketing case studies** | DropDial, Dapper Den, Traackly and Svaagat Travels, each with an interactive scroll board and a long-form read |
+| **Scout** | A chat assistant that answers questions about the portfolio, with no AI service and no API key |
+| **Lockdown** | Prompt injection, probing or flooding Scout triggers a full-screen countdown that doubles with every strike |
+| **Contact form** | Messages land in my inbox through Resend, with a backup copy in Vercel Blob |
+| **Playground** | Four small things I built: a 3D pen fight, drawing in the air, a knight game and a task board |
+| **The browser tab** | The tab icon plays its own short animation every two minutes |
+| **Fast and findable** | Plain static pages with a few serverless functions, a sitemap and open indexing |
 
-The original owner's analytics IDs were stripped, so visits to this copy are not
-reported to them.
+## A tour of the site
 
-## Features and the backend behind them
+### The work
 
-| Feature | Route | Notes |
-| --- | --- | --- |
-| Guestbook wall (signature pad, generative card art) | `GET/POST /api/guestbook` | Stored in `data/guestbook.json`; starts empty |
-| Contact sheet | `POST /api/contact` | Emailed to Prithwiraj via Resend when `RESEND_API_KEY` is set, and stored (`data/contact.jsonl` locally, the Blob store on Vercel); optional `CONTACT_WEBHOOK_URL` forwards each message |
-| "Ask Scout" AI chat blob | `POST /api/chat` | Streams answers from Claude using the site's own page text as context; needs `ANTHROPIC_API_KEY` |
-| Scout's voice | `POST /api/speak` | Optional TTS proxy (`TTS_ENDPOINT`), must return `{ audio: base64, marks: [{ t, w }] }`; without it the chat stays silent |
+Each card leads with what the project did for the brand rather than the tools
+used: the positioning, the message, the launch.
 
-Everything else (Lenis smooth scroll, WebGL water surface, liquid-metal and
-reflective buttons, music blob with four tracks, contact-sheet shader,
-scroll-driven case-study boards, the Three.js knight game, pen-fight game,
-custom cursor, nudges) runs client-side from the original bundles in
-`site/_astro` and `site/play`.
+<img src="docs/readme/work.jpg" alt="The work section with the DropDial and Dapper Den cards" width="100%">
 
-## Run it
+### The journey so far
+
+University, retail, operations, a master's in France and brand marketing at
+BAWSE's athletic division, Sweat Supply, on one timeline.
+
+<img src="docs/readme/journey.jpg" alt="The journey timeline from Sister Nivedita University to the next chapter" width="100%">
+
+### Case studies
+
+Every case study opens with a choice: **Interactive**, a scroll-driven board
+with a cold-open intro, or **Read**, a long-form article with a contents rail.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/case-interactive.jpg" alt="DropDial case study, interactive mode"></td>
+    <td width="50%"><img src="docs/readme/case-read.jpg" alt="DropDial case study, read mode"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Interactive</sub></td>
+    <td align="center"><sub>Read</sub></td>
+  </tr>
+</table>
+
+| Case study | The brief, in one line |
+| --- | --- |
+| [**DropDial**](https://prithwirajmukherjee.vercel.app/work/dropdial/) | Taking a free, open-source file converter to market in 11 languages: positioning, message, website and launch |
+| [**Dapper Den**](https://prithwirajmukherjee.vercel.app/work/dapperden/) | A store that answers the next doubt first: auditing an Indian streetwear store's journey and rebuilding it as a working shop |
+| [**Traackly**](https://prithwirajmukherjee.vercel.app/work/traackly/) | Every change reaches the floor |
+| [**Svaagat Travels**](https://prithwirajmukherjee.vercel.app/work/svaagat/) | Four travel desks, one portal |
+
+### Scout, the chat that can't be talked into anything
+
+The smiling blob in the corner is **Scout**. It answers questions about my
+work, background and availability, and only from what the portfolio itself
+says. There is no language model behind it: Scout matches a question against
+hand-written topics (`lib/scout.ts`), so it can't make anything up and it
+costs nothing to run.
+
+Anyone who tries prompt injection, asks for its system prompt, sends code or
+floods it is locked out (`lib/guard.ts`). Lockouts last 30 s, 1 min, 2 min,
+5 min and then 10 min, and survive a page reload. The conversation is cleared
+when a lockout ends.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/scout.jpg" alt="Scout answering a question about Sweat Supply"></td>
+    <td width="50%"><img src="docs/readme/lockdown.jpg" alt="The full-screen lockdown countdown"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Asking about Sweat Supply</sub></td>
+    <td align="center"><sub>Trying to break it</sub></td>
+  </tr>
+</table>
+
+### Contact and "Leave a note"
+
+The contact sheet asks for a name, an email, a topic and a message, then
+delivers it in two ways at once: an email to my inbox through
+[Resend](https://resend.com) (replying goes straight to the sender) and a copy
+in Vercel Blob as a backup. The visitor sees an error only if both fail.
+
+**Leave a note**, under the testimonials, opens the same sheet with the topic
+fixed to *Leave a note* and a prompt that suits a testimonial.
+
+<img src="docs/readme/contact.jpg" alt="The contact sheet opened from Leave a note, with the topic locked" width="100%">
+
+### Notes from people I've worked with
+
+The testimonial cards are in place but locked until the real notes arrive:
+each card shakes gently, reads *Unlocking Soon* and has a red question mark
+where the photo will go.
+
+<img src="docs/readme/notes.jpg" alt="Four locked testimonial cards reading Unlocking Soon" width="100%">
+
+### The playground
+
+Four things I made for fun, each a full page of its own.
+
+<img src="docs/readme/playground.jpg" alt="The playground grid" width="100%">
+
+| | |
+| --- | --- |
+| [**Last Bench**](https://prithwirajmukherjee.vercel.app/play/pen-fight) | A 3D pen-flicking duel on a classroom desk, built with three.js (source in `games/last-bench/`) |
+| [**Air draw**](https://prithwirajmukherjee.vercel.app/play/air-draw) | Write in the air with your finger through the webcam: point to draw, sweep a palm to erase, pinch to move a line, record clips |
+| [**The Knight & the Princess**](https://prithwirajmukherjee.vercel.app/play/knight) | A small 3D adventure that runs in the browser |
+| [**Task board**](https://prithwirajmukherjee.vercel.app/play/task-board) | Sticky notes with checklists, reminders, a focus timer, voice notes, desktop pins and calendar export |
+
+### Small things
+
+**The browser tab.** The tab title reads *Portfolio*. Its icon plays a
+25-second animation: a stick figure slowly pushes a heavy block, gives it one
+last shove, the block bursts into an RGB glow and the letters P-O-R-T-F-O-L-I-O
+swing in one at a time, each hanging from a pin. The title marks the current
+letter as it goes. It plays again every two minutes, keeps running in a
+background tab, and stays still for visitors who prefer reduced motion
+(`site/_astro/TabAnim.v1.js`).
+
+<img src="docs/readme/tab-animation.gif" alt="The tab icon animation: a figure pushes a block, then PORTFOLIO swings in letter by letter" width="100%">
+
+**The loader.** The first time someone opens the site on a desktop, a short loader greets the visitor
+with a marketing joke, such as *"A/B testing this loading screen"* or
+*"Removing 'revolutionary' from the copy"*.
+
+**On a phone.** The pages and case studies are laid out for small screens.
+
+<img src="docs/readme/mobile.jpg" alt="Four mobile screens: home, a work card, the journey and a case study" width="100%">
+
+## How it's built
+
+The site is plain HTML, CSS and JavaScript in `site/`. There is no front-end
+framework to build. A few small TypeScript functions handle everything that
+needs a server.
+
+| Layer | What it uses |
+| --- | --- |
+| Pages | Static HTML and CSS, Lenis smooth scrolling, WebGL shaders for the water and liquid-metal effects |
+| Games | three.js, bundled with esbuild |
+| API | Vercel Functions in `api/` (Netlify Functions and an Express server do the same job) |
+| Chat | Rule-based answers (`lib/scout.ts`) and an abuse guard (`lib/guard.ts`) |
+| Email | Resend's REST API, called with `fetch` |
+| Storage | Vercel Blob for contact messages and the guestbook (local JSON files in development) |
+| Hosting | Vercel, deployed automatically from `main` |
+
+### API
+
+| Route | What it does |
+| --- | --- |
+| `POST /api/chat` | Scout's answer to a question, or a lockout |
+| `POST /api/contact` | Emails the message and stores a copy |
+| `GET` / `POST /api/guestbook` | Reads and signs the guestbook |
+| `POST /api/speak` | Optional voice for Scout through any TTS service you point it at |
+
+## Project structure
+
+```text
+.
+├── site/                    The website: every page, style, script and asset
+│   ├── index.html           Home
+│   ├── about/  playground/  Other pages
+│   ├── work/<slug>/         The four case studies
+│   ├── play/<game>/         Last Bench, Air draw, Knight, Task board
+│   ├── _astro/              Scripts and styles (TabAnim.v1.js, Scout's widget, …)
+│   ├── assets/              Images, project screenshots and reels
+│   ├── sitemap.xml  robots.txt  favicon.svg
+│   └── Prithwiraj-Mukherjee-CV.pdf
+├── api/                     Vercel Functions (chat, contact, guestbook, speak, 404)
+├── lib/
+│   ├── core.ts              Shared logic: validation, storage, email
+│   ├── scout.ts             Everything Scout knows
+│   ├── guard.ts             Lockdown rules
+│   └── vercel.ts            Blob storage helpers
+├── server/index.ts          Express server for local development
+├── netlify/functions/       The same API for Netlify
+├── games/last-bench/        Source for the pen-fight game
+├── scripts/
+│   ├── case-studies/        Generator for the case-study pages
+│   ├── build-netlify.mjs    Copies site/ into the deploy folder
+│   └── verify-site.mjs      Playwright check of every page on desktop and mobile
+├── docs/readme/             Images for this README
+└── vercel.json              Build, headers and routing
+```
+
+## Run it locally
+
+You need Node 22 and [pnpm](https://pnpm.io).
 
 ```bash
 pnpm install
-pnpm build
-pnpm start            # http://localhost:3000
 ```
-
-Development with auto-reload: `pnpm dev`.
-
-### Environment variables
-
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `PORT` | `3000` | Port |
-| `ANTHROPIC_API_KEY` | unset | Enables the chat |
-| `CHAT_MODEL` | `claude-opus-5-5` | Model for the chat |
-| `CONTACT_EMAIL` | the original's address | Shown in chat fallback messages |
-| `RESEND_API_KEY` | unset | Email each contact message (resend.com) |
-| `CONTACT_EMAIL_TO` | Prithwiraj's Gmail | Inbox for contact messages |
-| `CONTACT_WEBHOOK_URL` | unset | Forward contact messages |
-| `TTS_ENDPOINT`, `TTS_API_KEY` | unset | Voice for the chat |
-| `DATA_DIR`, `SITE_DIR` | `data/`, `site/` | Storage locations |
-
-## Known gaps
-
-- The original's chat system prompt and voice provider are server-side and
-  were not observable; the chat here is a re-implementation.
-- Three knight-game files (`Floor_C.jpg`, `golden-brown.mp3`, `track.mp3`) are
-  missing on the original site as well, so they 404 here too.
-- The playground's card order and the nudge text are randomised on every load,
-  exactly as on the original.
-
-## Verify
 
 ```bash
-pnpm start &
-pnpm test:e2e
+pnpm dev
 ```
+
+The site opens at http://localhost:3000 and reloads when the server code
+changes. Without any environment variables everything works except the email:
+contact messages are saved to `data/contact.jsonl` instead.
+
+For a production build:
+
+```bash
+pnpm build && pnpm start
+```
+
+Other scripts:
+
+| Command | What it does |
+| --- | --- |
+| `pnpm check` | Type-checks the server, functions and shared code |
+| `pnpm test:e2e` | Opens every page at 1440 px and 390 px and fails on any missing file or script error (run it while the server is up) |
+| `pnpm build:game` | Rebuilds Last Bench into `site/play/pen-fight/` |
+
+## Environment variables
+
+All of them are optional.
+
+| Variable | What it's for |
+| --- | --- |
+| `RESEND_API_KEY` | Sends each contact message by email. Without it, messages are only stored |
+| `CONTACT_EMAIL_TO` | The inbox that receives them (defaults to mine) |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob storage for messages and the guestbook (Vercel sets this when a Blob store is connected) |
+| `CONTACT_WEBHOOK_URL` | Also forwards every message to this URL |
+| `TTS_ENDPOINT`, `TTS_API_KEY` | A voice for Scout. The endpoint must return `{ audio: base64, marks: [{ t, w }] }` |
+| `PORT`, `DATA_DIR`, `SITE_DIR` | Local server settings (`3000`, `data/`, `site/`) |
+
+Keep keys in the Vercel dashboard or a local `.env` file, never in the repo.
+
+## Deploying
+
+Pushing to `main` deploys to Vercel. `vercel.json` runs
+`node scripts/build-netlify.mjs`, serves `dist-netlify/`, turns every file in
+`api/` into a function and sends unknown paths to the custom 404 page.
+
+`netlify.toml` and `netlify/functions/` make the same site deployable on
+Netlify.
+
+## Editing the case studies
+
+Each case study's words, images and tour steps live in one Python file in
+`scripts/case-studies/` (`p_dropdial.py`, `p_dapperden.py`, `p_traackly.py`,
+`p_svaagat.py`). After editing, rebuild all four so the "Next case study" links
+stay in sync:
+
+```bash
+cd scripts/case-studies && python3 casegen.py p_dropdial p_dapperden p_traackly p_svaagat
+```
+
+More detail in [`scripts/case-studies/README.md`](scripts/case-studies/README.md).
+
+## Credits
+
+The layout and motion design are adapted from
+[designedbybhupesh.in](https://designedbybhupesh.in) by Bhupesh Parmar. All
+writing, case studies, the playground and Scout are my own.
+
+<div align="center">
+<br>
+
+**Hiring a brand marketer from January 2027?**
+[Say hello](https://prithwirajmukherjee.vercel.app) ·
+[LinkedIn](https://www.linkedin.com/in/prithwirajmukherjee38) ·
+[CV](https://prithwirajmukherjee.vercel.app/Prithwiraj-Mukherjee-CV.pdf)
+
+</div>
