@@ -15,5 +15,25 @@ for (const file of fs.readdirSync(out, { recursive: true })) {
   fs.copyFileSync(path.join(out, rel), path.join(out, `${path.dirname(rel)}.html`));
 }
 
-const pages = fs.readdirSync(out, { recursive: true }).filter((f) => String(f).endsWith(".html")).length;
-console.log(`dist-netlify ready, ${pages} pages`);
+// Visitor counts: Vercel Web Analytics, which sets no cookies. Only Vercel
+// serves the script, so Netlify builds leave it out.
+// Opening any page with ?notrack hides your own visits on that browser;
+// ?notrack=0 counts them again.
+const analytics = `<script>
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+(function(){try{var q=new URLSearchParams(location.search);if(q.has("notrack")){if(q.get("notrack")==="0")localStorage.removeItem("va-disable");else localStorage.setItem("va-disable","1")}}catch(e){}})();
+window.va("beforeSend",function(e){try{if(localStorage.getItem("va-disable"))return null;var u=new URL(e.url);u.searchParams.delete("notrack");return Object.assign({},e,{url:u.toString()})}catch(x){return e}});
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+`;
+const htmlFiles = fs.readdirSync(out, { recursive: true }).map(String).filter((f) => f.endsWith(".html"));
+if (process.env.VERCEL) {
+  for (const rel of htmlFiles) {
+    const file = path.join(out, rel);
+    const html = fs.readFileSync(file, "utf8");
+    // Only the first </head>: some pages carry another one inside a string.
+    if (html.includes("</head>")) fs.writeFileSync(file, html.replace("</head>", `${analytics}</head>`));
+  }
+}
+
+console.log(`dist-netlify ready, ${htmlFiles.length} pages${process.env.VERCEL ? ", with analytics" : ""}`);
