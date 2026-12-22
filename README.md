@@ -35,12 +35,14 @@
   - [Notes from people I've worked with](#notes-from-people-ive-worked-with)
   - [The playground](#the-playground)
   - [Small things](#small-things)
+  - [Built like a campaign](#built-like-a-campaign)
 - [How it's built](#how-its-built)
 - [Project structure](#project-structure)
 - [Run it locally](#run-it-locally)
 - [Environment variables](#environment-variables)
 - [Deploying](#deploying)
 - [Editing the case studies](#editing-the-case-studies)
+- [Updating the link previews](#updating-the-link-previews)
 
 ## What's inside
 
@@ -52,7 +54,9 @@
 | **Contact form** | Messages land in my inbox through Resend, with a backup copy in Vercel Blob |
 | **Playground** | Four small things I built: a 3D pen fight, drawing in the air, a knight game and a task board |
 | **The browser tab** | The tab icon plays its own short animation every two minutes |
-| **Fast and findable** | Plain static pages with a few serverless functions, a sitemap and open indexing |
+| **Visitor analytics** | Visitors, pages, sources, countries, devices, UTM campaigns and CV opens, with no cookies |
+| **Link previews** | A designed preview card for every page shared on LinkedIn, WhatsApp or X, one per case study |
+| **Fast and findable** | Plain static pages with a few serverless functions, a sitemap, open indexing and a title Google can find by name |
 
 ## A tour of the site
 
@@ -170,6 +174,42 @@ with a marketing joke, such as *"A/B testing this loading screen"* or
 
 <img src="docs/readme/mobile.jpg" alt="Four mobile screens: home, a work card, the journey and a case study" width="100%">
 
+### Built like a campaign
+
+A portfolio is a launch, so this one is measured and made to travel like one.
+
+**Every share has a cover.** Paste any page into LinkedIn, WhatsApp or X and it
+opens with a designed preview card instead of a bare link. The home page card
+puts the name, the line and the proof up front. Each case study gets its own,
+drawn in that project's world: DropDial's dial with file types flying in, a
+Dapper Den drop poster that answers shoppers' doubts, a Traackly work order
+stamped *acknowledged*, and a Svaagat boarding pass from four sites to one
+portal. Every card is under 150 KB, because WhatsApp drops heavier previews.
+
+<img src="docs/readme/link-previews.jpg" alt="The five link preview cards: the home page card with name, headline, open-to-work label and logos, then the DropDial, Dapper Den, Traackly and Svaagat case-study cards" width="100%">
+
+**Every visit is counted.** [Vercel Web Analytics](https://vercel.com/docs/analytics)
+tracks visitors, pages, where people came from, countries, devices and UTM
+campaigns. It sets no cookies, so there's no consent banner. Tagging each link
+by where it's shared shows which channel brings people in:
+
+```text
+https://prithwirajmukherjee.vercel.app/?utm_source=linkedin&utm_campaign=jan-post
+```
+
+**CV opens count too.** A direct PDF link is invisible to page analytics, so
+every CV button opens `/cv` in a new tab. That page records the visit, then
+shows the PDF half a second later. CV opens divided by visitors is the
+portfolio's conversion rate.
+
+**My own visits don't.** Opening any page with `?notrack` stops counting that
+browser; `?notrack=0` turns it back on.
+
+**Findable by name.** Google reads the home page as *Prithwiraj Mukherjee —
+Brand Marketer*, with structured data that links the site to LinkedIn,
+Instagram and GitHub. The browser tab still reads *Portfolio* from the first
+moment, and its animation is unchanged.
+
 ## How it's built
 
 The site is plain HTML, CSS and JavaScript in `site/`. There is no front-end
@@ -184,6 +224,8 @@ needs a server.
 | Chat | Rule-based answers (`lib/scout.ts`) and an abuse guard (`lib/guard.ts`) |
 | Email | Resend's REST API, called with `fetch` |
 | Storage | Vercel Blob for contact messages and the guestbook (local JSON files in development) |
+| Analytics | Vercel Web Analytics, added to every page at build time on Vercel only |
+| Link previews | Open Graph and X card tags, with cards designed in HTML and rendered by `scripts/og/render.mjs` |
 | Hosting | Vercel, deployed automatically from `main` |
 
 ### API
@@ -206,6 +248,8 @@ needs a server.
 │   ├── play/<game>/         Last Bench, Air draw, Knight, Task board
 │   ├── _astro/              Scripts and styles (TabAnim.v1.js, Scout's widget, …)
 │   ├── assets/              Images, project screenshots and reels
+│   │   └── og/              Link preview cards (home and one per case study)
+│   ├── cv/                  Counts the visit, then opens the CV PDF
 │   ├── sitemap.xml  robots.txt  favicon.svg
 │   └── Prithwiraj-Mukherjee-CV.pdf
 ├── api/                     Vercel Functions (chat, contact, guestbook, speak, 404)
@@ -219,7 +263,8 @@ needs a server.
 ├── games/last-bench/        Source for the pen-fight game
 ├── scripts/
 │   ├── case-studies/        Generator for the case-study pages
-│   ├── build-netlify.mjs    Copies site/ into the deploy folder
+│   ├── build-netlify.mjs    Copies site/ into the deploy folder, adds analytics on Vercel
+│   ├── og/                  Link preview designs and their renderer
 │   └── verify-site.mjs      Playwright check of every page on desktop and mobile
 ├── docs/readme/             Images for this README
 └── vercel.json              Build, headers and routing
@@ -274,7 +319,9 @@ Keep keys in the Vercel dashboard or a local `.env` file, never in the repo.
 
 Pushing to `main` deploys to Vercel. `vercel.json` runs
 `node scripts/build-netlify.mjs`, serves `dist-netlify/`, turns every file in
-`api/` into a function and sends unknown paths to the custom 404 page.
+`api/` into a function and sends unknown paths to the custom 404 page. On
+Vercel (`VERCEL` is set) the build also adds the Web Analytics snippet to every
+page; Web Analytics itself is switched on in the project's Analytics tab.
 
 `netlify.toml` and `netlify/functions/` make the same site deployable on
 Netlify.
@@ -292,12 +339,26 @@ cd scripts/case-studies && python3 casegen.py p_dropdial p_dapperden p_traackly 
 
 More detail in [`scripts/case-studies/README.md`](scripts/case-studies/README.md).
 
+## Updating the link previews
+
+Each card is an HTML page in `scripts/og/` (`home.html`, `dropdial.html`,
+`dapperden.html`, `traackly.html`, `svaagat.html`) that uses the site's own
+fonts and images. Edit one, then render it to `site/assets/og/`:
+
+```bash
+node scripts/og/render.mjs
+```
+
+Pass a name to render just one, such as `node scripts/og/render.mjs dropdial`.
+LinkedIn keeps the first preview it saw for a link; paste the URL into
+[Post Inspector](https://www.linkedin.com/post-inspector/) to refresh it.
+
 <div align="center">
 <br>
 
 **Hiring a brand marketer from January 2027?**
 [Say hello](https://prithwirajmukherjee.vercel.app) ·
 [LinkedIn](https://www.linkedin.com/in/prithwirajmukherjee38) ·
-[CV](https://prithwirajmukherjee.vercel.app/Prithwiraj-Mukherjee-CV.pdf)
+[CV](https://prithwirajmukherjee.vercel.app/cv)
 
 </div>
