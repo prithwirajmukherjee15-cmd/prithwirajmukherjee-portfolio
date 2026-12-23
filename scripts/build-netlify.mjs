@@ -1,4 +1,5 @@
 // Site build (Vercel and Netlify): copies site/ to dist-netlify/.
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -6,6 +7,17 @@ const src = "site";
 const out = "dist-netlify";
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(src, out, { recursive: true });
+
+// The CV's address changes with its content: /cv opens the PDF with
+// ?v=<hash of the file>, so a phone or browser that saved an older CV
+// fetches the new one instead of reopening its copy.
+const cvPdf = path.join(out, "Prithwiraj-Mukherjee-CV.pdf");
+const cvPage = path.join(out, "cv", "index.html");
+if (fs.existsSync(cvPdf) && fs.existsSync(cvPage)) {
+  const v = crypto.createHash("sha256").update(fs.readFileSync(cvPdf)).digest("hex").slice(0, 10);
+  const page = fs.readFileSync(cvPage, "utf8").replace(/(?<!\.app)\/Prithwiraj-Mukherjee-CV\.pdf/g, `/Prithwiraj-Mukherjee-CV.pdf?v=${v}`);
+  fs.writeFileSync(cvPage, page);
+}
 
 // The original host answers /about with the page itself; Netlify would 301 it
 // to /about/. A sibling about.html makes Netlify serve /about directly.
