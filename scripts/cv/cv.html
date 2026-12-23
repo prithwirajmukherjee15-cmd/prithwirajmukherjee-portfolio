@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prithwiraj Mukherjee — Brand Marketer — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=block" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:794px;height:1123px}
+body{font:400 8.9px/1.36 Manrope,sans-serif;color:#2a2f3a;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden;position:relative}
+a{color:inherit;text-decoration:none}
+b{font-weight:700;color:#0b0d12}
+.blue{color:#1426e6}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:212px;padding:24px 36px 0 40px;background:#fbfcfe;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:440px;border-radius:50%;background:radial-gradient(closest-side,#6f9bff 0%,#9fbcff 38%,#dfe8ff 70%,#fbfcfe00 100%);opacity:.9}
+.hero__kicker{position:relative;font:700 9px/1 Manrope;letter-spacing:.22em;text-transform:uppercase;color:#767d8b}
+.hero__name{position:relative;margin-top:8px;font:800 42px/.92 "Rethink Sans";letter-spacing:-.035em}
+.hero__line{position:relative;margin-top:9px;font:600 15px/1.2 "Rethink Sans";letter-spacing:-.01em;color:#0b0d12}
+.hero__line span{color:#8a90a0}
+.hero__sub{position:relative;margin-top:5px;max-width:470px;font-size:9px;line-height:1.38;color:#5b6170}
+.hero__pill{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 11px 5px 9px;border-radius:99px;background:#e9f8ef;color:#0e7a3c;font:700 9.4px/1 Manrope}
+.hero__pill i{width:7px;height:7px;border-radius:50%;background:#18a957;box-shadow:0 0 0 3px #18a95733}
+.hero__photo{position:absolute;right:56px;top:20px;width:118px;height:118px;border-radius:50%;border:5px solid #fff;box-shadow:0 14px 30px #1426e633;object-fit:cover;object-position:50% 20%}
+.hero__note{position:absolute;left:318px;top:26px;width:156px;padding:9px 11px 8px;background:#fff8d6;rotate:-4deg;box-shadow:0 6px 14px #1c22421f;font:400 10.4px/1.22 Kalam;color:#3a3420}
+.hero__note small{display:block;margin-top:4px;font:700 7.4px/1.25 Manrope;letter-spacing:.02em;color:#8a7d4c}
+.hero__note:before{content:"";position:absolute;left:50%;top:-6px;width:42px;height:12px;margin-left:-21px;background:#ffffffb0;rotate:3deg;box-shadow:0 1px 2px #0001}
+.stamp{position:absolute;right:22px;top:134px;padding:4px 8px 3px;border:2px solid #d9472f;outline:1px solid #d9472f;outline-offset:2px;border-radius:5px;color:#d9472f;rotate:-8deg;text-align:center;text-transform:uppercase;background:#fff}
+.stamp b{display:block;color:#d9472f;font:800 9px/1.05 Manrope;letter-spacing:.05em}
+.stamp em{font:600 6.4px/1 Manrope;font-style:normal;letter-spacing:.14em}
+
+/* ---------- contact bar ---------- */
+.bar{display:flex;align-items:center;gap:13px;height:30px;padding:0 36px 0 40px;background:#0b0d12;color:#d7dbe6;font:600 8.2px/1 Manrope}
+.bar a,.bar span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.bar svg{width:10px;height:10px;flex:none;stroke:#7ea2ff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar .web{margin-left:auto;color:#fff}
+.bar .web svg{stroke:#9fe6b8}
+
+/* ---------- journey ---------- */
+.journey{position:relative;display:flex;justify-content:space-between;padding:10px 46px 0 50px;height:64px}
+.journey:before{content:"";position:absolute;left:66px;right:66px;top:24px;border-top:2px dashed #c9d3ea}
+.stop{position:relative;width:86px;text-align:center}
+.stop__logo{display:grid;place-items:center;width:29px;height:29px;margin:0 auto;border-radius:50%;background:#fff;border:1.5px solid #e1e6f0;box-shadow:0 3px 8px #1c22421a;overflow:hidden}
+.stop__logo img{width:72%;height:72%;object-fit:contain}
+.stop__logo img.snu,.job__logo img.snu{width:118%;height:118%}
+.stop__logo--fill img{width:100%;height:100%;object-fit:cover}
+.stop__year{margin-top:3px;font:800 8.6px/1 "Rethink Sans";color:#1426e6}
+.stop__what{margin-top:2px;font:600 7.6px/1.2 Manrope;color:#5b6170}
+.stop--you .stop__logo{border:1.5px dashed #1426e6;background:#eef2ff;font:800 13px/1 "Rethink Sans";color:#1426e6;box-shadow:none}
+.stop--you .stop__what{color:#1426e6;font-weight:700}
+
+/* ---------- proof ---------- */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:0 36px 0 40px}
+.pp{position:relative;padding:6px 10px 6px;border-radius:9px;background:#f3f6ff;border:1px solid #e3e9fb;overflow:hidden}
+.pp__n{font:800 20px/1 "Rethink Sans";letter-spacing:-.03em;color:#1426e6}
+.pp__n small{font-size:13px}
+.pp__t{margin-top:2px;font:600 7.8px/1.25 Manrope;color:#3c4250}
+.pp__at{position:absolute;right:8px;top:8px;font:700 6.8px/1 Manrope;letter-spacing:.1em;text-transform:uppercase;color:#8a93ad}
+
+/* ---------- body ---------- */
+.body{display:grid;grid-template-columns:1fr 206px;gap:20px;padding:11px 36px 0 40px}
+h2{display:flex;align-items:center;gap:7px;margin:0 0 6px;font:800 10.2px/1 "Rethink Sans";letter-spacing:.14em;text-transform:uppercase;color:#0b0d12}
+h2:after{content:"";flex:1;height:1px;background:#e7eaf1}
+h2 i{font:400 11px/1 Kalam;letter-spacing:0;text-transform:none;color:#1426e6}
+.job{position:relative;padding-left:30px;margin-bottom:6px}
+.job__logo{position:absolute;left:0;top:0;width:23px;height:23px;border-radius:6px;background:#fff;border:1px solid #e3e7ef;display:grid;place-items:center;overflow:hidden}
+.job__logo img{width:80%;height:80%;object-fit:contain}
+.job__logo--wide img{width:90%;height:auto}
+.job__logo--fill img{width:100%;height:100%;object-fit:cover}
+.job__head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.job__role{font:800 10px/1.2 "Rethink Sans";color:#0b0d12}
+.job__when{flex:none;font:700 7.8px/1 Manrope;color:#767d8b;letter-spacing:.02em}
+.job__org{font:600 8px/1.25 Manrope;color:#1426e6;margin:0 0 2px}
+ul{list-style:none}
+li{position:relative;padding-left:10px;margin-bottom:1px}
+li:before{content:"";position:absolute;left:0;top:4.4px;width:4px;height:4px;border-radius:1px;background:#1426e6;rotate:45deg}
+li img.inl{height:9px;vertical-align:-1px;margin-right:2px}
+
+.side h2{margin-top:2px}
+.blk{margin-bottom:8px}
+.edu{position:relative;padding-left:30px;margin-bottom:7px}
+.edu .job__logo{width:22px;height:22px}
+.edu__t{font:800 9.4px/1.22 "Rethink Sans";color:#0b0d12}
+.edu__s{font-size:8.2px;line-height:1.3;color:#5b6170}
+.edu__g{display:inline-block;margin-top:2px;padding:2px 6px;border-radius:4px;background:#eef2ff;color:#1426e6;font:700 7.8px/1.2 Manrope}
+.chips{display:flex;flex-wrap:wrap;gap:3px}
+.chip{padding:2.5px 6px;border-radius:99px;border:1px solid #dfe4ee;background:#fff;font:600 7.7px/1.2 Manrope;color:#2a2f3a}
+.chip--b{background:#1426e6;border-color:#1426e6;color:#fff}
+.lab{font:700 7.6px/1 Manrope;letter-spacing:.12em;text-transform:uppercase;color:#8a90a0;margin:6px 0 4px}
+.lang{display:grid;grid-template-columns:62px 1fr 64px;align-items:center;gap:6px;margin-bottom:3.5px;font:700 8.4px/1 Manrope;color:#0b0d12}
+.lang em{font:600 7.6px/1 Manrope;font-style:normal;color:#767d8b;text-align:right}
+.meter{display:flex;gap:2px}
+.meter i{flex:1;height:5px;border-radius:2px;background:#e3e8f4}
+.meter i.on{background:#1426e6}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;padding-left:2px}
+.cert{position:relative;padding:5px 8px 5px 10px;border-left:2.5px solid #1426e6;background:#f6f8fd;border-radius:0 6px 6px 0;font-size:8.2px;line-height:1.25}
+.cert b{display:block;font-weight:700}
+.cert span{color:#767d8b;font-size:7.5px;font-weight:600}
+.tools{font:600 8px/1.5 Manrope;color:#3c4250}
+.likes{font-size:8.3px;color:#3c4250;line-height:1.5}
+
+/* ---------- projects ---------- */
+.projects{padding:4px 36px 0 40px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pc{position:relative;border-radius:10px;padding:9px 11px 8px;color:#c9cede;overflow:hidden;font-size:8px;line-height:1.33}
+.pc li{padding-left:9px;margin-bottom:2.5px}
+.pc li:before{background:var(--ac);top:4.6px;width:3.5px;height:3.5px}
+.pc b{color:#fff}
+.pc__tag{font:800 6.9px/1 Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
+.pc__t{margin:3px 0 4px;font:800 13px/1.02 "Rethink Sans";letter-spacing:-.02em;color:#fff}
+.pc__link{display:inline-flex;gap:8px;margin-top:4px;font:700 7.6px/1 Manrope;color:var(--ac)}
+.pc--sv{background:linear-gradient(160deg,#173a7a,#0c2250);--ac:#f2c14e}
+.pc--dd{background:#0d0d0d;--ac:#c6f31b}
+.pc--dd:before{content:"NEW DROP EVERY FRIDAY ✦ 240 GSM COTTON ✦ COD AVAILABLE ✦ EASY 15-DAY RETURNS";position:absolute;left:0;right:0;top:0;height:12px;padding-left:8px;background:#c6f31b;color:#0d0d0d;font:800 6.4px/12px Manrope;letter-spacing:.06em;white-space:nowrap;overflow:hidden}
+.pc--dd{padding-top:19px}
+.pc--tr{background:linear-gradient(160deg,#25294a,#171a33);--ac:#f6c344}
+.pc--tr:after{content:"ACKNOWLEDGED";position:absolute;right:-6px;bottom:12px;padding:2px 6px;border:1.5px solid #2fbf71;color:#2fbf71;font:800 8px/1 Manrope;letter-spacing:.08em;rotate:-12deg;opacity:.55}
+
+/* ---------- footer ---------- */
+.foot{position:absolute;left:40px;right:36px;bottom:12px;display:flex;align-items:center;gap:12px;padding-top:7px;border-top:1px solid #e7eaf1}
+.foot__qr{width:46px;height:46px;padding:4px;border:1px solid #e1e6f0;border-radius:8px;background:#fff;flex:none}
+.foot__qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.foot__t{font:400 12.5px/1.2 Kalam;color:#0b0d12}
+.foot__t span{color:#1426e6}
+.foot__s{margin-top:2px;font:600 8px/1.3 Manrope;color:#767d8b}
+.foot__arrow{position:absolute;left:58px;top:-2px;width:26px;height:16px;stroke:#1426e6;fill:none;stroke-width:1.6;stroke-linecap:round}
+.foot__sig{margin-left:auto;text-align:right;font:700 7.6px/1.4 Manrope;letter-spacing:.12em;text-transform:uppercase;color:#a0a6b4}
+.foot__sig b{display:block;margin-bottom:2px;font:800 13px/1 "Rethink Sans";letter-spacing:-.02em;text-transform:none;color:#0a4fe0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="hero__kicker">Brand Marketer · Angers, France</p>
+  <h1 class="hero__name"><span style="color:#0049cf">P</span><span style="color:#064fd4">r</span><span style="color:#0c54da">i</span><span style="color:#125adf">t</span><span style="color:#1860e4">h</span><span style="color:#1e65ea">w</span><span style="color:#246bef">i</span><span style="color:#2a71f4">r</span><span style="color:#3076fa">a</span><span style="color:#367cff">j</span><br><span style="color:#0049cf">M</span><span style="color:#074fd5">u</span><span style="color:#0e56db">k</span><span style="color:#145ce1">h</span><span style="color:#1b62e7">e</span><span style="color:#2269ed">r</span><span style="color:#286ff3">j</span><span style="color:#2f76f9">e</span><span style="color:#367cff">e</span></h1>
+  <p class="hero__line">I turn good products <span>into stories people repeat.</span></p>
+  <p class="hero__sub">Programme Grande École (Marketing) candidate at ESSCA with hands-on experience across brand marketing, B2B client operations and omnichannel retail.</p>
+  <span class="hero__pill"><i></i>Available for an end-of-studies internship from January 2027</span>
+  <img class="hero__photo" src="../../site/assets/avatar.webp" alt="Prithwiraj Mukherjee">
+  <div class="hero__note">“Real personal commitment … a genuine motivation.”<small>Prof. Saïd Elgani, ESSCA, recommendation letter (translated)</small></div>
+  <div class="stamp"><b>Avis très<br>favorable</b><em>ESSCA · 2026</em></div>
+</header>
+
+<nav class="bar">
+  <a href="mailto:prithwiraj.mukherjee@essca.eu"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>prithwiraj.mukherjee@essca.eu</a>
+  <a href="tel:+33754886990"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>+33 7 54 88 69 90</a>
+  <a href="https://www.linkedin.com/in/prithwirajmukherjee38"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>in/prithwirajmukherjee38</a>
+  <a href="https://github.com/prithwirajmukherjee15-cmd"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-1-2.5c3 0 6-1.5 6-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9c0 4.5 3 6 6 6a3 3 0 0 0-1 2.5V21"/></svg>prithwirajmukherjee15-cmd</a>
+  <a class="web" href="https://prithwirajmukherjee.vercel.app/?utm_source=cv&amp;utm_medium=pdf"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>prithwirajmukherjee.vercel.app</a>
+</nav>
+
+<section class="journey" aria-label="Journey so far">
+  <div class="stop"><span class="stop__logo"><img class="snu" src="../../site/assets/logos/snu.png" alt=""></span><p class="stop__year">2021</p><p class="stop__what">BA English Literature</p></div>
+  <div class="stop"><span class="stop__logo stop__logo--fill"><img src="../../site/assets/logos/decathlon.png" alt=""></span><p class="stop__year">2022</p><p class="stop__what">Retail at Decathlon</p></div>
+  <div class="stop"><span class="stop__logo"><img class="snu" src="../../site/assets/logos/snu.png" alt=""></span><p class="stop__year">2023</p><p class="stop__what">Editorial committee</p></div>
+  <div class="stop"><span class="stop__logo stop__logo--fill"><img src="../../site/assets/logos/ncbp.png" alt=""></span><p class="stop__year">2024</p><p class="stop__what">B2B client operations</p></div>
+  <div class="stop"><span class="stop__logo"><img src="../../site/assets/logos/essca.png" alt=""></span><p class="stop__year">2025</p><p class="stop__what">Master's in France</p></div>
+  <div class="stop"><span class="stop__logo"><img src="../../site/assets/logos/sweat-supply.png" alt=""></span><p class="stop__year">2026</p><p class="stop__what">Brand marketing</p></div>
+  <div class="stop stop--you"><span class="stop__logo">?</span><p class="stop__year">2027</p><p class="stop__what">Your team?</p></div>
+</section>
+
+<section class="proof" aria-label="Proof points">
+  <div class="pp"><span class="pp__at">Decathlon</span><p class="pp__n">60%</p><p class="pp__t">attach rate, cross-selling gear, rentals and used equipment</p></div>
+  <div class="pp"><span class="pp__at">SNU</span><p class="pp__n">1,000<small>+</small></p><p class="pp__t">participants from 20+ universities at a national seminar</p></div>
+  <div class="pp"><span class="pp__at">Dapper Den</span><p class="pp__n">26<small>/28</small></p><p class="pp__t">usability issues found in persona walkthroughs, then fixed</p></div>
+  <div class="pp"><span class="pp__at">Traackly</span><p class="pp__n">70</p><p class="pp__t">simulated manufacturers stress-tested the product's core rule</p></div>
+</section>
+
+<div class="body">
+  <main>
+    <h2>Work experience</h2>
+    <div class="job">
+      <span class="job__logo job__logo--wide"><img src="../../site/assets/logos/bawse.png" alt=""></span>
+      <div class="job__head"><p class="job__role">Brand Marketing Intern</p><p class="job__when">May 2026 – Aug 2026</p></div>
+      <p class="job__org">BAWSE Official · Ludhiana (Remote)</p>
+      <ul>
+        <li>Rebuilt the website with BAWSE's marketing, tech and founder's office, adding <b>customer accounts</b>, <b>simpler CTAs</b> and a <b>redesigned landing page</b> to remove key pain points</li>
+        <li>Shaped GTM copy for the <b>Fall '26 (Volume 01)</b> launch: the <b>“Contemporary Menswear”</b> campaign narrative and collection page</li>
+        <li><img class="inl" src="../../site/assets/logos/sweat-supply.png" alt="">Restructured <b>product page (PDP)</b> copy and layout for <b>Sweat Supply</b>, the training-wear division, and owned its social content: captions, post design and image editing</li>
+        <li>Wrote and designed the Fall '26 launch email campaign, <b>“A New Beginning”</b></li>
+      </ul>
+    </div>
+    <div class="job">
+      <span class="job__logo job__logo--fill"><img src="../../site/assets/logos/ncbp.png" alt=""></span>
+      <div class="job__head"><p class="job__role">Client Operations Associate</p><p class="job__when">Jul 2024 – Jun 2025</p></div>
+      <p class="job__org">National Carbon Brush Products · Kolkata</p>
+      <ul>
+        <li>Onboarded <b>domestic and international OEM clients</b> via virtual application calls, filing account documents on time</li>
+        <li>Prepared agreements for signature and maintained <b>all client records</b> in <b>Tally ERP 9</b> and <b>Zoho</b></li>
+        <li>Kept accounts responsive with timely follow-ups and flagged high-impact change requests to Sales and Technical Support</li>
+        <li>Helped clients <b>dispute chargebacks</b> by gathering the documentation needed to prove charges were valid</li>
+      </ul>
+    </div>
+    <div class="job">
+      <span class="job__logo job__logo--fill"><img src="../../site/assets/logos/decathlon.png" alt=""></span>
+      <div class="job__head"><p class="job__role">Omnichannel Sales Advisor Intern</p><p class="job__when">May 2022 – Jul 2022</p></div>
+      <p class="job__org">Decathlon · Kolkata</p>
+      <ul>
+        <li>Reached a <b>60% attach rate</b> by cross-selling gear, rentals and used equipment in-store and online</li>
+        <li>Advised <b>30–50 customers per shift</b> and converted stock-outs into online sales through <b>click-and-collect</b></li>
+        <li>Coordinated a <b>5–6 person team</b> at peak hours and kept floor signage in sync with online stock</li>
+      </ul>
+    </div>
+    <h2>Positions of responsibility</h2>
+    <div class="job">
+      <span class="job__logo"><img class="snu" src="../../site/assets/logos/snu.png" alt=""></span>
+      <div class="job__head"><p class="job__role">Editorial and Drafting Committee Member</p><p class="job__when">Mar 2023 – Sep 2023</p></div>
+      <p class="job__org">Sister Nivedita University · Kolkata</p>
+      <ul>
+        <li>Drafted and edited <b>5 departmental publications</b> as part of an <b>18-member committee</b>, coordinating content and deadlines for department events and seminars</li>
+        <li>Supported the marketing and organisation of <b>2 UG and PG seminars</b> on “Popular Culture in Textual Practice” and the <b>4th Annual National Seminar on Popular Culture and Literature</b></li>
+        <li>Helped draw <b>1,000+ participants</b> from <b>20+ universities</b> to the national seminar, and took part in Salam Shakespeare 2.0 and 4.0</li>
+      </ul>
+    </div>
+
+    <h2>Certifications</h2>
+    <div class="certs"><div class="cert"><b>Marketing Strategy: Consumer Insight to Positioning</b><span>Univ. of Illinois (Gies) · 2026</span></div><div class="cert"><b>AI for Marketing Specialization (Capstone)</b><span>Emory University · 2026</span></div><div class="cert"><b>Content Marketing Specialization</b><span>UC Davis · 2026</span></div><div class="cert"><b>Data Analytics for Marketing</b><span>Packt · 2026</span></div></div>
+  </main>
+
+  <aside class="side">
+    <div class="blk">
+      <h2>Education</h2>
+      <div class="edu"><span class="job__logo"><img src="../../site/assets/logos/essca.png" alt=""></span>
+        <p class="edu__t">Programme Grande École, Marketing &amp; Retailing CX</p>
+        <p class="edu__s">ESSCA School of Management, Angers · 2025–2027</p>
+        <span class="edu__g">M1: 15.21/20 (Bien) · GPA 3.7/4.0</span></div>
+      <div class="edu"><span class="job__logo"><img class="snu" src="../../site/assets/logos/snu.png" alt=""></span>
+        <p class="edu__t">BA (Hons) English Literature</p>
+        <p class="edu__s">Sister Nivedita University, Kolkata · 2021–2024</p></div>
+    </div>
+    <div class="blk">
+      <h2>Skills</h2>
+      <p class="lab">Marketing &amp; GTM</p>
+      <div class="chips"><span class="chip chip--b">Product marketing</span><span class="chip chip--b">Go-to-market strategy</span><span class="chip chip--b">Positioning &amp; messaging</span><span class="chip">Competitive analysis</span><span class="chip">Segmentation (ICP, JTBD)</span><span class="chip">Market research</span><span class="chip">Copywriting</span><span class="chip">Email marketing</span></div>
+      <p class="lab">CX &amp; conversion</p>
+      <div class="chips"><span class="chip">Customer journey mapping</span><span class="chip">Funnel design &amp; KPIs</span><span class="chip">CRO</span><span class="chip">UX/CX audits</span><span class="chip">Landing page &amp; checkout optimisation</span></div>
+      <p class="lab">Tools</p>
+      <p class="tools">Advanced Excel · SQL · Google Analytics · Tag Manager · Looker Studio · Semrush · Screaming Frog · HubSpot · Marketo · Apollo.io · Zoho · Tally ERP 9 · Figma · Framer · Canva · Miro · WordPress · Elementor · Notion · Airtable · Zapier · ChatGPT</p>
+    </div>
+    <div class="blk">
+      <h2>Languages</h2>
+      <div class="lang">English<span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><em>Professional</em></div>
+      <div class="lang">Hindi<span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><em>Native</em></div>
+      <div class="lang">Bengali<span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><em>Native</em></div>
+      <div class="lang">French<span class="meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><em>A2, in progress</em></div>
+    </div>
+    <div class="blk">
+      <h2>Interests</h2>
+      <p class="likes">Reading · Video games · Testing AI tools · Product building · Travelling · Marketing news (TLDR newsletter)</p>
+    </div>
+  </aside>
+</div>
+
+<section class="projects">
+  <h2>Projects <i>— each one has a full case study on my site</i></h2>
+  <div class="pgrid">
+    <article class="pc pc--sv">
+      <p class="pc__tag">Travel · GTM teardown</p>
+      <p class="pc__t">Svaagat Travels</p>
+      <ul>
+        <li>Built a full-stack booking demo (React, FastAPI, MongoDB) uniting holidays, hotels, flights and forex, with <b>3 pricing tiers</b>, loyalty points and Stripe checkout</li>
+        <li>Benchmarked MakeMyTrip, Cleartrip and Booking.com; built a <b>7-stage funnel model</b> and a <b>90-day launch plan</b> with a Q1 OKR tree</li>
+      </ul>
+      <p class="pc__link"><a href="https://prithwirajmukherjee.vercel.app/work/svaagat?utm_source=cv&amp;utm_medium=pdf">Case study →</a><a href="https://github.com/prithwirajmukherjee15-cmd/Svaagat-Travels">GitHub →</a></p>
+    </article>
+    <article class="pc pc--dd">
+      <p class="pc__tag">D2C streetwear · CX &amp; conversion</p>
+      <p class="pc__t">Dapper Den</p>
+      <ul>
+        <li>Rebuilt a store around shoppers' unanswered doubts (shipping, COD, fit, returns): <b>115 products</b>, 6 fandom collections, a <b>UPI-first 3-step checkout</b></li>
+        <li>Ran 6 persona walkthroughs, found <b>28 issues and fixed 26</b>; planned a <b>₹1 lakh</b> email and WhatsApp launch with payback analysis</li>
+      </ul>
+      <p class="pc__link"><a href="https://prithwirajmukherjee.vercel.app/work/dapperden?utm_source=cv&amp;utm_medium=pdf">Case study →</a><a href="https://github.com/prithwirajmukherjee15-cmd/DapperDen-Clothing">GitHub →</a></p>
+    </article>
+    <article class="pc pc--tr">
+      <p class="pc__tag">B2B SaaS · Product &amp; PRD</p>
+      <p class="pc__t">Traackly</p>
+      <ul>
+        <li>Wrote the PRD and shipped it on one rule: an edit after approval <b>locks “Mark done”</b> until the next person acknowledges it</li>
+        <li>Stress-tested with <b>70 simulated manufacturers</b> (53 Indian SMBs, 17 abroad); none disputed the rule, and their <b>top 3 requests</b> became the roadmap</li>
+      </ul>
+      <p class="pc__link"><a href="https://prithwirajmukherjee.vercel.app/work/traackly?utm_source=cv&amp;utm_medium=pdf">Case study →</a><a href="https://github.com/prithwirajmukherjee15-cmd/Traackly">GitHub →</a></p>
+    </article>
+  </div>
+</section>
+
+<footer class="foot">
+  <span class="foot__qr"><img src="qr.svg" alt="QR code to the portfolio"></span>
+  <div>
+    <p class="foot__t">Scan me: <span>4 case studies, a playground, and a chatbot you can't talk into anything.</span></p>
+    <p class="foot__s">prithwirajmukherjee.vercel.app · one page here, the whole story there</p>
+  </div>
+  <p class="foot__sig"><b>Prithwiraj Mukherjee</b>Brand Marketer</p>
+</footer>
+
+</body>
+</html>
