@@ -43,6 +43,7 @@
 - [Deploying](#deploying)
 - [Editing the case studies](#editing-the-case-studies)
 - [Updating the link previews](#updating-the-link-previews)
+- [Updating the CV](#updating-the-cv)
 
 ## What's inside
 
@@ -265,6 +266,7 @@ needs a server.
 │   ├── case-studies/        Generator for the case-study pages
 │   ├── build-netlify.mjs    Copies site/ into the deploy folder, adds analytics on Vercel
 │   ├── og/                  Link preview designs and their renderer
+│   ├── cv/                  The one-page CV design and its PDF renderer
 │   └── verify-site.mjs      Playwright check of every page on desktop and mobile
 ├── docs/readme/             Images for this README
 └── vercel.json              Build, headers and routing
@@ -352,6 +354,23 @@ node scripts/og/render.mjs
 Pass a name to render just one, such as `node scripts/og/render.mjs dropdial`.
 LinkedIn keeps the first preview it saw for a link; paste the URL into
 [Post Inspector](https://www.linkedin.com/post-inspector/) to refresh it.
+
+## Updating the CV
+
+The CV is designed like the site: one A4 page that opens on four core-skill
+cards, a journey line with company logos ending in *"2027 · Your team?"*,
+project cards in each case study's colours and a QR code to the portfolio.
+Its text stays real, selectable text, so applicant tracking systems can read
+it, and every link carries `utm_source=cv`, so visits from the CV show up in
+the analytics.
+
+Edit `scripts/cv/cv.html`, then print it to `site/Prithwiraj-Mukherjee-CV.pdf`:
+
+```bash
+node scripts/cv/render.mjs
+```
+
+The script stops with an error if the content no longer fits on one page.
 
 <div align="center">
 <br>
