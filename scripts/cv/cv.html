@@ -14,7 +14,7 @@ b{font-weight:700;color:#0b0d12}
 .blue{color:#1426e6}
 
 /* ---------- hero ---------- */
-.hero{position:relative;height:178px;padding:24px 36px 0 40px;background:#fbfcfe;overflow:hidden}
+.hero{position:relative;height:172px;padding:24px 36px 0 40px;background:#fbfcfe;overflow:hidden}
 .hero:before{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:440px;border-radius:50%;background:radial-gradient(closest-side,#6f9bff 0%,#9fbcff 38%,#dfe8ff 70%,#fbfcfe00 100%);opacity:.9}
 .hero__kicker{position:relative;font:700 9px/1 Manrope;letter-spacing:.22em;text-transform:uppercase;color:#767d8b}
 .hero__name{position:relative;margin-top:9px;font:800 44px/1 "Rethink Sans";letter-spacing:-.035em;white-space:nowrap}
@@ -33,7 +33,7 @@ b{font-weight:700;color:#0b0d12}
 .bar .web svg{stroke:#9fe6b8}
 
 /* ---------- journey ---------- */
-.journey{position:relative;display:flex;justify-content:space-between;padding:10px 46px 0 50px;height:64px}
+.journey{position:relative;display:flex;justify-content:space-between;padding:9px 46px 0 50px;height:58px}
 .journey:before{content:"";position:absolute;left:66px;right:66px;top:24px;border-top:2px dashed #c9d3ea}
 .stop{position:relative;width:86px;text-align:center}
 .stop__logo{display:grid;place-items:center;width:29px;height:29px;margin:0 auto;border-radius:50%;background:#fff;border:1.5px solid #e1e6f0;box-shadow:0 3px 8px #1c22421a;overflow:hidden}
@@ -46,15 +46,18 @@ b{font-weight:700;color:#0b0d12}
 .stop--you .stop__what{color:#1426e6;font-weight:700}
 
 /* ---------- proof ---------- */
-.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:0 36px 0 40px}
-.pp{position:relative;padding:6px 10px 6px;border-radius:9px;background:#f3f6ff;border:1px solid #e3e9fb;overflow:hidden}
-.pp__n{font:800 20px/1 "Rethink Sans";letter-spacing:-.03em;color:#1426e6}
-.pp__n small{font-size:13px}
-.pp__t{margin-top:2px;font:600 7.8px/1.25 Manrope;color:#3c4250}
-.pp__at{position:absolute;right:8px;top:8px;font:700 6.8px/1 Manrope;letter-spacing:.1em;text-transform:uppercase;color:#8a93ad}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:11px 36px 0 40px}
+.pp{position:relative;padding:7px 10px 7px;border-radius:9px;background:#f3f6ff;border:1px solid #e3e9fb;overflow:hidden}
+.pp:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#0049cf,#367cff)}
+.pp__k{font:800 7.4px/1 Manrope;letter-spacing:.14em;text-transform:uppercase;color:#1426e6}
+.pp__at{position:absolute;right:9px;top:8px;font:700 6.6px/1 Manrope;letter-spacing:.1em;text-transform:uppercase;color:#8a93ad}
+.pp__n{margin-top:5px;font:800 21px/1 "Rethink Sans";letter-spacing:-.03em;color:#0b0d12;white-space:nowrap}
+.pp__n small{font-size:12px;letter-spacing:-.01em;color:#1426e6}
+.pp__n--q{font-size:13.2px;line-height:21px;letter-spacing:-.02em;color:#1426e6}
+.pp__t{margin-top:3px;font:600 7.8px/1.28 Manrope;color:#3c4250}
 
 /* ---------- body ---------- */
-.body{display:grid;grid-template-columns:1fr 206px;gap:20px;padding:11px 36px 0 40px}
+.body{display:grid;grid-template-columns:1fr 206px;gap:20px;padding:9px 36px 0 40px}
 h2{display:flex;align-items:center;gap:7px;margin:0 0 6px;font:800 10.2px/1 "Rethink Sans";letter-spacing:.14em;text-transform:uppercase;color:#0b0d12}
 h2:after{content:"";flex:1;height:1px;background:#e7eaf1}
 h2 i{font:400 11px/1 Kalam;letter-spacing:0;text-transform:none;color:#1426e6}
@@ -148,6 +151,13 @@ li img.inl{height:9px;vertical-align:-1px;margin-right:2px}
   <a class="web" href="https://prithwirajmukherjee.vercel.app/?utm_source=cv&amp;utm_medium=pdf"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>prithwirajmukherjee.vercel.app</a>
 </nav>
 
+<section class="proof" aria-label="What I do">
+  <div class="pp"><p class="pp__k">Brand launch</p><span class="pp__at">BAWSE</span><p class="pp__n">4 <small>channels</small></p><p class="pp__t">Fall '26 launch across website, product pages, social and email</p></div>
+  <div class="pp"><p class="pp__k">Positioning &amp; copy</p><span class="pp__at">BAWSE</span><p class="pp__n pp__n--q">“Contemporary Menswear”</p><p class="pp__t">Campaign narrative and collection page for the Fall '26 launch</p></div>
+  <div class="pp"><p class="pp__k">Go-to-market</p><span class="pp__at">Svaagat</span><p class="pp__n">90<small>-day</small></p><p class="pp__t">launch plan with a Q1 OKR tree and a <span style="white-space:nowrap">7-stage</span> funnel model</p></div>
+  <div class="pp"><p class="pp__k">CX &amp; conversion</p><span class="pp__at">Dapper Den</span><p class="pp__n">26<small>/28</small></p><p class="pp__t">usability issues fixed in a store rebuilt around shoppers' doubts</p></div>
+</section>
+
 <section class="journey" aria-label="Journey so far">
   <div class="stop"><span class="stop__logo"><img class="snu" src="../../site/assets/logos/snu.png" alt=""></span><p class="stop__year">2021</p><p class="stop__what">BA English Literature</p></div>
   <div class="stop"><span class="stop__logo stop__logo--fill"><img src="../../site/assets/logos/decathlon.png" alt=""></span><p class="stop__year">2022</p><p class="stop__what">Retail at Decathlon</p></div>
@@ -156,13 +166,6 @@ li img.inl{height:9px;vertical-align:-1px;margin-right:2px}
   <div class="stop"><span class="stop__logo"><img src="../../site/assets/logos/essca.png" alt=""></span><p class="stop__year">2025</p><p class="stop__what">Master's in France</p></div>
   <div class="stop stop--wide"><span class="stop__logo stop__logo--ss"><img src="../../site/assets/logos/sweat-supply.png" alt=""></span><p class="stop__year">2026</p><p class="stop__what">Sweat Supply <span class="by">by</span> <img class="wm" src="../../site/assets/logos/bawse.png" alt="BAWSE"></p></div>
   <div class="stop stop--you"><span class="stop__logo">?</span><p class="stop__year">2027</p><p class="stop__what">Your team?</p></div>
-</section>
-
-<section class="proof" aria-label="Proof points">
-  <div class="pp"><span class="pp__at">Decathlon</span><p class="pp__n">60%</p><p class="pp__t">attach rate, cross-selling gear, rentals and used equipment</p></div>
-  <div class="pp"><span class="pp__at">SNU</span><p class="pp__n">1,000<small>+</small></p><p class="pp__t">participants from 20+ universities at a national seminar</p></div>
-  <div class="pp"><span class="pp__at">Dapper Den</span><p class="pp__n">26<small>/28</small></p><p class="pp__t">usability issues found in persona walkthroughs, then fixed</p></div>
-  <div class="pp"><span class="pp__at">Traackly</span><p class="pp__n">70</p><p class="pp__t">simulated manufacturers stress-tested the product's core rule</p></div>
 </section>
 
 <div class="body">
