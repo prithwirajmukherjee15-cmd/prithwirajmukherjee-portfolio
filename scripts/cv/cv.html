@@ -8,28 +8,22 @@
 @page{size:A4;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:794px;height:1123px}
-body{font:400 8.9px/1.36 Manrope,sans-serif;color:#2a2f3a;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden;position:relative}
+body{font:400 9.3px/1.38 Manrope,sans-serif;color:#2a2f3a;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden;position:relative}
 a{color:inherit;text-decoration:none}
 b{font-weight:700;color:#0b0d12}
 .blue{color:#1426e6}
 
 /* ---------- hero ---------- */
-.hero{position:relative;height:212px;padding:24px 36px 0 40px;background:#fbfcfe;overflow:hidden}
+.hero{position:relative;height:178px;padding:24px 36px 0 40px;background:#fbfcfe;overflow:hidden}
 .hero:before{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:440px;border-radius:50%;background:radial-gradient(closest-side,#6f9bff 0%,#9fbcff 38%,#dfe8ff 70%,#fbfcfe00 100%);opacity:.9}
 .hero__kicker{position:relative;font:700 9px/1 Manrope;letter-spacing:.22em;text-transform:uppercase;color:#767d8b}
-.hero__name{position:relative;margin-top:8px;font:800 42px/.92 "Rethink Sans";letter-spacing:-.035em}
+.hero__name{position:relative;margin-top:9px;font:800 44px/1 "Rethink Sans";letter-spacing:-.035em;white-space:nowrap}
 .hero__line{position:relative;margin-top:9px;font:600 15px/1.2 "Rethink Sans";letter-spacing:-.01em;color:#0b0d12}
 .hero__line span{color:#8a90a0}
-.hero__sub{position:relative;margin-top:5px;max-width:470px;font-size:9px;line-height:1.38;color:#5b6170}
+.hero__sub{position:relative;margin-top:5px;max-width:540px;font-size:9px;line-height:1.38;color:#5b6170}
 .hero__pill{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 11px 5px 9px;border-radius:99px;background:#e9f8ef;color:#0e7a3c;font:700 9.4px/1 Manrope}
 .hero__pill i{width:7px;height:7px;border-radius:50%;background:#18a957;box-shadow:0 0 0 3px #18a95733}
-.hero__photo{position:absolute;right:56px;top:20px;width:118px;height:118px;border-radius:50%;border:5px solid #fff;box-shadow:0 14px 30px #1426e633;object-fit:cover;object-position:50% 20%}
-.hero__note{position:absolute;left:318px;top:26px;width:156px;padding:9px 11px 8px;background:#fff8d6;rotate:-4deg;box-shadow:0 6px 14px #1c22421f;font:400 10.4px/1.22 Kalam;color:#3a3420}
-.hero__note small{display:block;margin-top:4px;font:700 7.4px/1.25 Manrope;letter-spacing:.02em;color:#8a7d4c}
-.hero__note:before{content:"";position:absolute;left:50%;top:-6px;width:42px;height:12px;margin-left:-21px;background:#ffffffb0;rotate:3deg;box-shadow:0 1px 2px #0001}
-.stamp{position:absolute;right:22px;top:134px;padding:4px 8px 3px;border:2px solid #d9472f;outline:1px solid #d9472f;outline-offset:2px;border-radius:5px;color:#d9472f;rotate:-8deg;text-align:center;text-transform:uppercase;background:#fff}
-.stamp b{display:block;color:#d9472f;font:800 9px/1.05 Manrope;letter-spacing:.05em}
-.stamp em{font:600 6.4px/1 Manrope;font-style:normal;letter-spacing:.14em}
+.hero__photo{position:absolute;right:50px;top:24px;width:128px;height:128px;border-radius:50%;border:5px solid #fff;box-shadow:0 14px 30px #1426e633;object-fit:cover;object-position:50% 20%}
 
 /* ---------- contact bar ---------- */
 .bar{display:flex;align-items:center;gap:13px;height:30px;padding:0 36px 0 40px;background:#0b0d12;color:#d7dbe6;font:600 8.2px/1 Manrope}
@@ -73,6 +67,11 @@ h2 i{font:400 11px/1 Kalam;letter-spacing:0;text-transform:none;color:#1426e6}
 .job__role{font:800 10px/1.2 "Rethink Sans";color:#0b0d12}
 .job__when{flex:none;font:700 7.8px/1 Manrope;color:#767d8b;letter-spacing:.02em}
 .job__org{font:600 8px/1.25 Manrope;color:#1426e6;margin:0 0 2px}
+.job__logo--ss,.stop__logo--ss{background:#fff}.job__logo--ss img{width:100%;height:100%;object-fit:contain}.stop__logo--ss img{width:84%;height:84%}
+.job__org--by{display:flex;align-items:center;gap:3px;flex-wrap:wrap}.job__org--by .by,.stop__what .by{color:#8a90a0;font-weight:600}
+.job__org--by .wm{height:8.4px;width:auto;vertical-align:middle;margin-top:-1px}.job__org--by .sep{color:#b3b8c4;margin:0 2px}
+.stop--wide{width:112px}.stop--wide .stop__what{white-space:nowrap}
+.stop__what .wm{height:6.6px;width:auto;vertical-align:-.5px;margin-left:1px}
 ul{list-style:none}
 li{position:relative;padding-left:10px;margin-bottom:1px}
 li:before{content:"";position:absolute;left:0;top:4.4px;width:4px;height:4px;border-radius:1px;background:#1426e6;rotate:45deg}
@@ -104,7 +103,7 @@ li img.inl{height:9px;vertical-align:-1px;margin-right:2px}
 /* ---------- projects ---------- */
 .projects{padding:4px 36px 0 40px}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.pc{position:relative;border-radius:10px;padding:9px 11px 8px;color:#c9cede;overflow:hidden;font-size:8px;line-height:1.33}
+.pc{position:relative;border-radius:10px;padding:9px 11px 8px;color:#c9cede;overflow:hidden;font-size:8.4px;line-height:1.34}
 .pc li{padding-left:9px;margin-bottom:2.5px}
 .pc li:before{background:var(--ac);top:4.6px;width:3.5px;height:3.5px}
 .pc b{color:#fff}
@@ -134,13 +133,11 @@ li img.inl{height:9px;vertical-align:-1px;margin-right:2px}
 
 <header class="hero">
   <p class="hero__kicker">Brand Marketer · Angers, France</p>
-  <h1 class="hero__name"><span style="color:#0049cf">P</span><span style="color:#064fd4">r</span><span style="color:#0c54da">i</span><span style="color:#125adf">t</span><span style="color:#1860e4">h</span><span style="color:#1e65ea">w</span><span style="color:#246bef">i</span><span style="color:#2a71f4">r</span><span style="color:#3076fa">a</span><span style="color:#367cff">j</span><br><span style="color:#0049cf">M</span><span style="color:#074fd5">u</span><span style="color:#0e56db">k</span><span style="color:#145ce1">h</span><span style="color:#1b62e7">e</span><span style="color:#2269ed">r</span><span style="color:#286ff3">j</span><span style="color:#2f76f9">e</span><span style="color:#367cff">e</span></h1>
+  <h1 class="hero__name"><span style="color:#0049cf">P</span><span style="color:#064fd4">r</span><span style="color:#0c54da">i</span><span style="color:#125adf">t</span><span style="color:#1860e4">h</span><span style="color:#1e65ea">w</span><span style="color:#246bef">i</span><span style="color:#2a71f4">r</span><span style="color:#3076fa">a</span><span style="color:#367cff">j</span>&nbsp;<span style="color:#0049cf">M</span><span style="color:#074fd5">u</span><span style="color:#0e56db">k</span><span style="color:#145ce1">h</span><span style="color:#1b62e7">e</span><span style="color:#2269ed">r</span><span style="color:#286ff3">j</span><span style="color:#2f76f9">e</span><span style="color:#367cff">e</span></h1>
   <p class="hero__line">I turn good products <span>into stories people repeat.</span></p>
   <p class="hero__sub">Programme Grande École (Marketing) candidate at ESSCA with hands-on experience across brand marketing, B2B client operations and omnichannel retail.</p>
   <span class="hero__pill"><i></i>Available for an end-of-studies internship from January 2027</span>
   <img class="hero__photo" src="../../site/assets/avatar.webp" alt="Prithwiraj Mukherjee">
-  <div class="hero__note">“Real personal commitment … a genuine motivation.”<small>Prof. Saïd Elgani, ESSCA, recommendation letter (translated)</small></div>
-  <div class="stamp"><b>Avis très<br>favorable</b><em>ESSCA · 2026</em></div>
 </header>
 
 <nav class="bar">
@@ -157,7 +154,7 @@ li img.inl{height:9px;vertical-align:-1px;margin-right:2px}
   <div class="stop"><span class="stop__logo"><img class="snu" src="../../site/assets/logos/snu.png" alt=""></span><p class="stop__year">2023</p><p class="stop__what">Editorial committee</p></div>
   <div class="stop"><span class="stop__logo stop__logo--fill"><img src="../../site/assets/logos/ncbp.png" alt=""></span><p class="stop__year">2024</p><p class="stop__what">B2B client operations</p></div>
   <div class="stop"><span class="stop__logo"><img src="../../site/assets/logos/essca.png" alt=""></span><p class="stop__year">2025</p><p class="stop__what">Master's in France</p></div>
-  <div class="stop"><span class="stop__logo"><img src="../../site/assets/logos/sweat-supply.png" alt=""></span><p class="stop__year">2026</p><p class="stop__what">Brand marketing</p></div>
+  <div class="stop stop--wide"><span class="stop__logo stop__logo--ss"><img src="../../site/assets/logos/sweat-supply.png" alt=""></span><p class="stop__year">2026</p><p class="stop__what">Sweat Supply <span class="by">by</span> <img class="wm" src="../../site/assets/logos/bawse.png" alt="BAWSE"></p></div>
   <div class="stop stop--you"><span class="stop__logo">?</span><p class="stop__year">2027</p><p class="stop__what">Your team?</p></div>
 </section>
 
@@ -172,13 +169,13 @@ li img.inl{height:9px;vertical-align:-1px;margin-right:2px}
   <main>
     <h2>Work experience</h2>
     <div class="job">
-      <span class="job__logo job__logo--wide"><img src="../../site/assets/logos/bawse.png" alt=""></span>
+      <span class="job__logo job__logo--ss"><img src="../../site/assets/logos/sweat-supply.png" alt=""></span>
       <div class="job__head"><p class="job__role">Brand Marketing Intern</p><p class="job__when">May 2026 – Aug 2026</p></div>
-      <p class="job__org">BAWSE Official · Ludhiana (Remote)</p>
+      <p class="job__org job__org--by">Sweat Supply <span class="by">by</span> <img class="wm" src="../../site/assets/logos/bawse.png" alt="BAWSE"> <span class="sep">·</span> BAWSE Official, Ludhiana (Remote)</p>
       <ul>
         <li>Rebuilt the website with BAWSE's marketing, tech and founder's office, adding <b>customer accounts</b>, <b>simpler CTAs</b> and a <b>redesigned landing page</b> to remove key pain points</li>
         <li>Shaped GTM copy for the <b>Fall '26 (Volume 01)</b> launch: the <b>“Contemporary Menswear”</b> campaign narrative and collection page</li>
-        <li><img class="inl" src="../../site/assets/logos/sweat-supply.png" alt="">Restructured <b>product page (PDP)</b> copy and layout for <b>Sweat Supply</b>, the training-wear division, and owned its social content: captions, post design and image editing</li>
+        <li>Restructured <b>product page (PDP)</b> copy and layout for <b>Sweat Supply</b>, the training-wear division, and owned its social content: captions, post design and image editing</li>
         <li>Wrote and designed the Fall '26 launch email campaign, <b>“A New Beginning”</b></li>
       </ul>
     </div>
