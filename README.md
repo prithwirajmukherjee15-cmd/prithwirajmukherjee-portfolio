@@ -36,6 +36,7 @@
   - [The playground](#the-playground)
   - [Small things](#small-things)
   - [Built like a campaign](#built-like-a-campaign)
+  - [The one-page CV](#the-one-page-cv)
 - [How it's built](#how-its-built)
 - [Project structure](#project-structure)
 - [Run it locally](#run-it-locally)
@@ -56,6 +57,7 @@
 | **Playground** | Four small things I built: a 3D pen fight, drawing in the air, a knight game and a task board |
 | **The browser tab** | The tab icon plays its own short animation every two minutes |
 | **Visitor analytics** | Visitors, pages, sources, countries, devices, UTM campaigns and CV opens, with no cookies |
+| **One-page CV** | A creative A4 CV in the site's style, with real text that applicant tracking systems can read |
 | **Link previews** | A designed preview card for every page shared on LinkedIn, WhatsApp or X, one per case study |
 | **Fast and findable** | Plain static pages with a few serverless functions, a sitemap, open indexing and a title Google can find by name |
 
@@ -136,11 +138,16 @@ fixed to *Leave a note* and a prompt that suits a testimonial.
 
 ### Notes from people I've worked with
 
-The testimonial cards are in place but locked until the real notes arrive:
-each card shakes gently, reads *Unlocking Soon* and has a red question mark
-where the photo will go.
+The first note comes from Professor Saïd Elgani, who taught me Information
+Systems Management at ESSCA. It quotes his recommendation letter in English,
+with a *Read the original* button that switches to his exact French, and
+carries the letter's strongest words as a stamp: *Avis très favorable*. The
+ESSCA logo stands in for a photo.
 
-<img src="docs/readme/notes.jpg" alt="Four locked testimonial cards reading Unlocking Soon" width="100%">
+The other three cards stay locked until their notes arrive: each reads
+*Unlocking Soon* and has a red question mark where the photo will go.
+
+<img src="docs/readme/notes.jpg" alt="The notes board: Professor Elgani's card with an Avis très favorable stamp, next to three locked cards reading Unlocking Soon" width="100%">
 
 ### The playground
 
@@ -210,6 +217,29 @@ browser; `?notrack=0` turns it back on.
 Brand Marketer*, with structured data that links the site to LinkedIn,
 Instagram and GitHub. The browser tab still reads *Portfolio* from the first
 moment, and its animation is unchanged.
+
+### The one-page CV
+
+The CV is designed like a launch page, and it still fits on one A4 page:
+
+- **Core skills first.** Four cards under the name show brand launch,
+  positioning and copy, go-to-market, and CX and conversion, each backed by a
+  real result.
+- **A journey line with logos.** It runs from Sister Nivedita University to
+  Decathlon, National Carbon Brush Products, ESSCA and Sweat Supply by BAWSE,
+  and ends on *"2027 · Your team?"*
+- **Projects as mini posters**, in the colours of their case studies, each
+  linking to the case study and its GitHub repository.
+- **A QR code to the portfolio** and links tagged `utm_source=cv`, so visits
+  that start from the CV show up in the analytics.
+
+The text is real, selectable text, not an image, so applicant tracking systems
+can read it.
+
+<p align="center"><img src="docs/readme/cv.jpg" alt="The one-page CV: name and photo, four core-skill cards, a journey line with company logos, work experience, education and skills, project cards and a QR code" width="70%"></p>
+
+[Open the CV](https://prithwirajmukherjee.vercel.app/cv) ·
+[How to update it](#updating-the-cv)
 
 ## How it's built
 
@@ -357,14 +387,8 @@ LinkedIn keeps the first preview it saw for a link; paste the URL into
 
 ## Updating the CV
 
-The CV is designed like the site: one A4 page that opens on four core-skill
-cards, a journey line with company logos ending in *"2027 · Your team?"*,
-project cards in each case study's colours and a QR code to the portfolio.
-Its text stays real, selectable text, so applicant tracking systems can read
-it, and every link carries `utm_source=cv`, so visits from the CV show up in
-the analytics.
-
-Edit `scripts/cv/cv.html`, then print it to `site/Prithwiraj-Mukherjee-CV.pdf`:
+The CV's design and words live in `scripts/cv/cv.html`, with its photo
+and QR code next to it ([what it looks like](#the-one-page-cv)). Edit `scripts/cv/cv.html`, then print it to `site/Prithwiraj-Mukherjee-CV.pdf`:
 
 ```bash
 node scripts/cv/render.mjs
